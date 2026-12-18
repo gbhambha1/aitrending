@@ -45,6 +45,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate Anthropic API key configuration
+        env:
+          TOKEN: ${{ secrets.ANTHROPIC_API_KEY_AI }}
+        run: |
+          case "$TOKEN" in
+            sk-ant-api?*) ;;
+            *) echo "::error::Set ANTHROPIC_API_KEY_AI to an Anthropic API key in this repository's Actions secrets."; exit 1 ;;
+          esac
+
       - name: Record starting commit
         id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -123,22 +132,6 @@ jobs:
           # metacharacters is passed to Python as data, not executed.
           read -r -a LINK_ARGS <<< "$LINKS"
           python analyze_link.py "${LINK_ARGS[@]}" | tee -a fetch_output.txt
-
-      - name: Check API key secret shape (safe - prefix and length only)
-        env:
-          TOKEN: ${{ secrets.ANTHROPIC_API_KEY_AI }}
-        run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::error::ANTHROPIC_API_KEY_AI secret is EMPTY or missing — check the secret name under Settings > Secrets and variables > Actions"
-            exit 1
-          fi
-          echo "key length: ${#TOKEN}"
-          echo "key prefix: ${TOKEN:0:11}"
-          case "$TOKEN" in
-            sk-ant-api*) echo "prefix looks like an Anthropic API key (expected)" ;;
-            sk-ant-oat*) echo "::error::This looks like a Claude Code OAUTH token, not an API key. Store it as CLAUDE_CODE_OAUTH_TOKEN and switch the workflow input back."; exit 1 ;;
-            *) echo "::warning::Unexpected key prefix — expected sk-ant-api..." ;;
-          esac
 
       - name: Summarize new videos (Claude)
         uses: anthropics/claude-code-action@v1
@@ -235,7 +228,11 @@ jobs:
           fi
 
       - name: Fallback commit if Claude left changes uncommitted
-        if: always()
+        if: always() && steps.base.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.ref_name }}
+          BASE: ${{ steps.base.outputs.sha }}
         run: |
           git config user.name "ai-trends-pipeline[bot]"
           git config user.email "actions@users.noreply.github.com"
@@ -243,15 +240,22 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           git status --short | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          TARGET="${{ github.ref_name }}"
-          BASE="${{ steps.base.outputs.sha }}"
+          github_url="${GITHUB_SERVER_URL%/}"
+          push_changes() {
+            # Claude may have replaced origin with a short-lived app credential.
+            # Use the clean repository URL and the job token only for this push.
+            git -c "http.$github_url/.extraheader=" -c credential.helper= \
+              -c "credential.helper=!gh auth git-credential" \
+              push "$github_url/$GITHUB_REPOSITORY.git" "HEAD:$TARGET"
+          }
           if [ -n "$(git log --oneline "$BASE"..HEAD)" ]; then
-            git push origin "HEAD:$TARGET" && echo "pushed Claude's unpushed commits to $TARGET" >> "$GITHUB_STEP_SUMMARY"
+            push_changes
+            echo "pushed Claude's unpushed commits to $TARGET" >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ -n "$(git status --porcelain -- AI-TRENDS.md state.json channels.json transcripts/)" ]; then
             git add AI-TRENDS.md state.json channels.json transcripts/
             git commit -m "Pipeline: automated AI-trends update (fallback commit)"
-            git push origin "HEAD:$TARGET"
+            push_changes
             echo "fallback commit pushed to $TARGET" >> "$GITHUB_STEP_SUMMARY"
           fi
 
