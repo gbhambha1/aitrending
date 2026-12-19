@@ -7,10 +7,10 @@
 # to hit, so there is no DST gate job — the exact minute does not matter and
 # the schedule never needs a seasonal edit.
 #
-# Required repo secrets. The Anthropic key is deliberately named with an _AI
-# suffix so it never collides with the financial pipeline's ANTHROPIC_API_KEY —
-# the two repos hold separate secrets and can use separate keys.
-#   ANTHROPIC_API_KEY_AI      Anthropic API key (sk-ant-api...)
+# Required repo secrets. Claude runs on a Claude subscription, not API billing,
+# so no Anthropic API key is needed.
+#   CLAUDE_CODE_OAUTH_TOKEN   Subscription token from `claude setup-token`
+#                             (sk-ant-oat...). Valid for one year.
 #   GMAIL_APP_PASSWORD        Gmail app password (16 chars)
 #   WEBSHARE_PROXY_USERNAME   Residential proxy user  \  without proxy creds
 #   WEBSHARE_PROXY_PASSWORD   Residential proxy pass  /  the fetch finds nothing
@@ -45,13 +45,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate Anthropic API key configuration
+      - name: Validate Claude subscription token configuration
         env:
-          TOKEN: ${{ secrets.ANTHROPIC_API_KEY_AI }}
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           case "$TOKEN" in
-            sk-ant-api?*) ;;
-            *) echo "::error::Set ANTHROPIC_API_KEY_AI to an Anthropic API key in this repository's Actions secrets."; exit 1 ;;
+            sk-ant-oat?*) ;;
+            sk-ant-api?*) echo "::error::CLAUDE_CODE_OAUTH_TOKEN holds an Anthropic API key. Replace it with the subscription token printed by 'claude setup-token'."; exit 1 ;;
+            *) echo "::error::Set CLAUDE_CODE_OAUTH_TOKEN in this repository's Actions secrets to the subscription token printed by 'claude setup-token'."; exit 1 ;;
           esac
 
       - name: Record starting commit
@@ -136,10 +137,11 @@ jobs:
       - name: Summarize new videos (Claude)
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY_AI }}
+          # Runs on the Claude subscription of whoever ran `claude setup-token`.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
-          # Alternative (bill a Claude Pro/Max subscription instead):
-          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}  # from `claude setup-token`
+          # Alternative (pay-as-you-go API billing instead):
+          # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY_AI }}  # key from the Claude Console
           claude_args: '--max-turns 60 --allowedTools "Bash,Read,Edit,Write,Glob,Grep"'
           prompt: |
             You are running the AI-trends pipeline for this repo.
@@ -309,7 +311,7 @@ jobs:
 
           Run log: $RUN_URL
 
-          Common causes: expired ANTHROPIC_API_KEY_AI, Anthropic credit exhausted,
+          Common causes: expired CLAUDE_CODE_OAUTH_TOKEN, Claude subscription usage limit reached,
           expired or exhausted proxy credentials, or YouTube blocking the
           runner IP during the fetch step.
           EOF
