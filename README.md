@@ -174,7 +174,7 @@ Settings → Secrets and variables → Actions → **New repository secret**
 
 | Secret | Required | What it is |
 |---|---|---|
-| `ANTHROPIC_API_KEY_AI` | Yes | Anthropic API key (`sk-ant-api...`) — note the `_AI` suffix |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Yes | Claude subscription token (`sk-ant-oat...`) printed by `claude setup-token` |
 | `GMAIL_APP_PASSWORD` | Yes | Gmail **app password** — 16 characters, *not* your normal password |
 | `WEBSHARE_PROXY_USERNAME` | Either this pair… | Webshare **Residential** proxy username (Proxy → Settings) |
 | `WEBSHARE_PROXY_PASSWORD` | …or the key below | Webshare Residential proxy password |
@@ -184,9 +184,9 @@ Settings → Secrets and variables → Actions → **New repository secret**
 Secrets do **not** carry over from other repositories — even if the values are identical to
 `ytstock`'s, they must be added here separately.
 
-The Anthropic key is named **`ANTHROPIC_API_KEY_AI`**, not `ANTHROPIC_API_KEY`, so it can never be
-confused with the financial pipeline's key. The two repos can hold entirely separate API keys —
-useful for billing them apart, or revoking one without touching the other.
+Claude runs on a Claude subscription through **`CLAUDE_CODE_OAUTH_TOKEN`**, so there is no Anthropic API key
+and no separate API bill. Generate the token by running `claude setup-token` in a terminal with
+Claude Code installed. It lasts one year, and the same token can be saved in more than one repo.
 
 ### The Gmail app password
 

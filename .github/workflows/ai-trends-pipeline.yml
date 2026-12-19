@@ -7,10 +7,10 @@
 # to hit, so there is no DST gate job — the exact minute does not matter and
 # the schedule never needs a seasonal edit.
 #
-# Required repo secrets. The Anthropic key is deliberately named with an _AI
-# suffix so it never collides with the financial pipeline's ANTHROPIC_API_KEY —
-# the two repos hold separate secrets and can use separate keys.
-#   ANTHROPIC_API_KEY_AI      Anthropic API key (sk-ant-api...)
+# Required repo secrets. Claude runs on a Claude subscription, not API billing,
+# so no Anthropic API key is needed.
+#   CLAUDE_CODE_OAUTH_TOKEN   Subscription token from `claude setup-token`
+#                             (sk-ant-oat...). Valid for one year.
 #   GMAIL_APP_PASSWORD        Gmail app password (16 chars)
 #   WEBSHARE_PROXY_USERNAME   Residential proxy user  \  without proxy creds
 #   WEBSHARE_PROXY_PASSWORD   Residential proxy pass  /  the fetch finds nothing
@@ -44,6 +44,16 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      - name: Validate Claude subscription token configuration
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          case "$TOKEN" in
+            sk-ant-oat?*) ;;
+            sk-ant-api?*) echo "::error::CLAUDE_CODE_OAUTH_TOKEN holds an Anthropic API key. Replace it with the subscription token printed by 'claude setup-token'."; exit 1 ;;
+            *) echo "::error::Set CLAUDE_CODE_OAUTH_TOKEN in this repository's Actions secrets to the subscription token printed by 'claude setup-token'."; exit 1 ;;
+          esac
 
       - name: Record starting commit
         id: base
@@ -124,29 +134,14 @@ jobs:
           read -r -a LINK_ARGS <<< "$LINKS"
           python analyze_link.py "${LINK_ARGS[@]}" | tee -a fetch_output.txt
 
-      - name: Check API key secret shape (safe - prefix and length only)
-        env:
-          TOKEN: ${{ secrets.ANTHROPIC_API_KEY_AI }}
-        run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::error::ANTHROPIC_API_KEY_AI secret is EMPTY or missing — check the secret name under Settings > Secrets and variables > Actions"
-            exit 1
-          fi
-          echo "key length: ${#TOKEN}"
-          echo "key prefix: ${TOKEN:0:11}"
-          case "$TOKEN" in
-            sk-ant-api*) echo "prefix looks like an Anthropic API key (expected)" ;;
-            sk-ant-oat*) echo "::error::This looks like a Claude Code OAUTH token, not an API key. Store it as CLAUDE_CODE_OAUTH_TOKEN and switch the workflow input back."; exit 1 ;;
-            *) echo "::warning::Unexpected key prefix — expected sk-ant-api..." ;;
-          esac
-
       - name: Summarize new videos (Claude)
         uses: anthropics/claude-code-action@v1
         with:
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY_AI }}
+          # Runs on the Claude subscription of whoever ran `claude setup-token`.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
-          # Alternative (bill a Claude Pro/Max subscription instead):
-          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}  # from `claude setup-token`
+          # Alternative (pay-as-you-go API billing instead):
+          # anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY_AI }}  # key from the Claude Console
           claude_args: '--max-turns 60 --allowedTools "Bash,Read,Edit,Write,Glob,Grep"'
           prompt: |
             You are running the AI-trends pipeline for this repo.
@@ -235,7 +230,11 @@ jobs:
           fi
 
       - name: Fallback commit if Claude left changes uncommitted
-        if: always()
+        if: always() && steps.base.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.ref_name }}
+          BASE: ${{ steps.base.outputs.sha }}
         run: |
           git config user.name "ai-trends-pipeline[bot]"
           git config user.email "actions@users.noreply.github.com"
@@ -243,15 +242,22 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           git status --short | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          TARGET="${{ github.ref_name }}"
-          BASE="${{ steps.base.outputs.sha }}"
+          github_url="${GITHUB_SERVER_URL%/}"
+          push_changes() {
+            # Claude may have replaced origin with a short-lived app credential.
+            # Use the clean repository URL and the job token only for this push.
+            git -c "http.$github_url/.extraheader=" -c credential.helper= \
+              -c "credential.helper=!gh auth git-credential" \
+              push "$github_url/$GITHUB_REPOSITORY.git" "HEAD:$TARGET"
+          }
           if [ -n "$(git log --oneline "$BASE"..HEAD)" ]; then
-            git push origin "HEAD:$TARGET" && echo "pushed Claude's unpushed commits to $TARGET" >> "$GITHUB_STEP_SUMMARY"
+            push_changes
+            echo "pushed Claude's unpushed commits to $TARGET" >> "$GITHUB_STEP_SUMMARY"
           fi
           if [ -n "$(git status --porcelain -- AI-TRENDS.md state.json channels.json transcripts/)" ]; then
             git add AI-TRENDS.md state.json channels.json transcripts/
             git commit -m "Pipeline: automated AI-trends update (fallback commit)"
-            git push origin "HEAD:$TARGET"
+            push_changes
             echo "fallback commit pushed to $TARGET" >> "$GITHUB_STEP_SUMMARY"
           fi
 
@@ -305,7 +311,7 @@ jobs:
 
           Run log: $RUN_URL
 
-          Common causes: expired ANTHROPIC_API_KEY_AI, Anthropic credit exhausted,
+          Common causes: expired CLAUDE_CODE_OAUTH_TOKEN, Claude subscription usage limit reached,
           expired or exhausted proxy credentials, or YouTube blocking the
           runner IP during the fetch step.
           EOF
