@@ -1,0 +1,28 @@
+Title: What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford
+Channel: Stanford Online
+Published: 2026-12-21
+URL: https://www.youtube.com/watch?v=2h8Fy23XQv0
+------------------------------------------------------------
+One question that people
+can ask is, well, the field is moving so quickly-- what should I study? [MUSIC PLAYING] There are a few
+skills that I think will always stay
+important, and those ones are just knowing
+how to communicate, knowing how to solve problems,
+and having a strong math foundation. So Shervin and I-- 15 years ago we didn't study
+machine learning or LLMs, but yet here we are. We were lucky to just
+like the field of math, and I think this has
+really contributed to us being more comfortable
+with the concepts that are powering these models. So I'll give you an example. When you take the example of
+LLMs, at the end of the day, a lot of it has to do with
+matrix multiplications or things that involve linear algebra. On the vision side,
+you have a lot of it that has to do with differential
+equations and a lot of also technical topics there. So I would say that having a
+strong technical foundation would be very useful. There's this very
+cliché piece of advice-- follow your passion-- that I think has never been
+more applicable than today, because all these
+tools, what they do is that they empower you to
+go to the last mile alone, and you can do that much more
+autonomously than before. So in other words, now is
+the perfect time to build, now is the perfect
+time to learn, and the perfect time to explore
+all the ideas you have in mind. [AUDIO LOGO]

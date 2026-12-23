@@ -278,6 +278,189 @@
       "url": "https://www.youtube.com/watch?v=iuZPTE5qsJY",
       "transcript_file": "transcripts/fireship/2026-08-19_The summer Math fell to the machines_iuZPTE5qsJY.txt",
       "status": "ok"
+    },
+    "RMt6D0oxBDg": {
+      "title": "Staying Sharp: How to Use AI for Learning | Stanford CS193T Lecture 8 with Cynthia Bailey",
+      "published": "2026-12-09",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=RMt6D0oxBDg",
+      "transcript_file": "transcripts/stanfordonline/2026-12-09_Staying Sharp How to Use AI for Learning  Stanford CS193T Lecture 8 with Cynthia_RMt6D0oxBDg.txt",
+      "status": "ok"
+    },
+    "2h8Fy23XQv0": {
+      "title": "What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford",
+      "published": "2026-12-21",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=2h8Fy23XQv0",
+      "transcript_file": "transcripts/stanfordonline/2026-12-21_What Should You Study as AI Moves Fast Advice from Afshine  Shervine Amidi at St_2h8Fy23XQv0.txt",
+      "status": "ok"
+    },
+    "gx4J9WvG1cY": {
+      "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics",
+      "published": "2026-12-11",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY",
+      "transcript_file": "transcripts/stanfordonline/2026-12-11_Stanford CME295 Transformers  LLMs  Autumn 2026  Lecture 9 - Trending Topics_gx4J9WvG1cY.txt",
+      "status": "ok"
+    },
+    "QCv-HMzsJ9U": {
+      "title": "AI & Copyright: Training Data, Fair Use & Creators | Stanford CS193T Lecture 9 with Cynthia Bailey",
+      "published": "2026-12-10",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=QCv-HMzsJ9U",
+      "transcript_file": "transcripts/stanfordonline/2026-12-10_AI  Copyright Training Data Fair Use  Creators  Stanford CS193T Lecture 9 with C_QCv-HMzsJ9U.txt",
+      "status": "ok"
+    },
+    "TyXdoxxVgYU": {
+      "title": "Stanford CS153 Frontier Systems | Nano Banana: How Frontier Models Get Built with Robert Riachi",
+      "published": "2026-12-08",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=TyXdoxxVgYU",
+      "transcript_file": "transcripts/stanfordonline/2026-12-08_Stanford CS153 Frontier Systems  Nano Banana How Frontier Models Get Built with _TyXdoxxVgYU.txt",
+      "status": "ok"
+    },
+    "Ot1dzVRdrNA": {
+      "title": "Happy holidays from all of us at NVIDIA.",
+      "published": "2026-12-18",
+      "channel": "NVIDIA",
+      "url": "https://www.youtube.com/watch?v=Ot1dzVRdrNA",
+      "status": "no_transcript"
+    },
+    "T7MbX0Lcnrc": {
+      "title": "Advancing Autonomous Vehicle Safety with NVIDIA Halos",
+      "published": "2026-12-09",
+      "channel": "NVIDIA",
+      "url": "https://www.youtube.com/watch?v=T7MbX0Lcnrc",
+      "transcript_file": "transcripts/nvidia/2026-12-09_Advancing Autonomous Vehicle Safety with NVIDIA Halos_T7MbX0Lcnrc.txt",
+      "status": "ok"
+    },
+    "7af1WflDD2U": {
+      "title": "Architecting Networks at Gigascale: Networking for the Million-GPU AI Factory",
+      "published": "2026-12-09",
+      "channel": "NVIDIA",
+      "url": "https://www.youtube.com/watch?v=7af1WflDD2U",
+      "transcript_file": "transcripts/nvidia/2026-12-09_Architecting Networks at Gigascale Networking for the Million-GPU AI Factory_7af1WflDD2U.txt",
+      "status": "ok"
+    },
+    "UbFxwXOqi9Y": {
+      "title": "Powering SI Factories: Unlocking Grid Capacity, Innovation, and Energy Independence",
+      "published": "2026-12-11",
+      "channel": "NVIDIA",
+      "url": "https://www.youtube.com/watch?v=UbFxwXOqi9Y",
+      "transcript_file": "transcripts/nvidia/2026-12-11_Powering SI Factories Unlocking Grid Capacity Innovation and Energy Independence_UbFxwXOqi9Y.txt",
+      "status": "ok"
+    },
+    "rlro5E4qhkw": {
+      "title": "Your Spark, Your Story: Gerardo Delgado Cabrera | NVIDIA RTX Spark",
+      "published": "2026-12-08",
+      "channel": "NVIDIA",
+      "url": "https://www.youtube.com/watch?v=rlro5E4qhkw",
+      "transcript_file": "transcripts/nvidia/2026-12-08_Your Spark Your Story Gerardo Delgado Cabrera  NVIDIA RTX Spark_rlro5E4qhkw.txt",
+      "status": "ok"
+    },
+    "9cAkSBXcPUk": {
+      "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+      "published": "2026-12-08",
+      "channel": "Two Minute Papers",
+      "url": "https://www.youtube.com/watch?v=9cAkSBXcPUk",
+      "transcript_file": "transcripts/TwoMinutePapers/2026-12-08_This Free AI Just Made AI Subscriptions Look Ridiculous_9cAkSBXcPUk.txt",
+      "status": "ok"
+    },
+    "WsdgTvE8N4A": {
+      "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane",
+      "published": "2026-12-16",
+      "channel": "Two Minute Papers",
+      "url": "https://www.youtube.com/watch?v=WsdgTvE8N4A",
+      "transcript_file": "transcripts/TwoMinutePapers/2026-12-16_DeepSeeks New AI This Is Where It Gets Insane_WsdgTvE8N4A.txt",
+      "status": "ok"
+    },
+    "BsfkD3cw1fU": {
+      "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
+      "published": "2026-12-10",
+      "channel": "Two Minute Papers",
+      "url": "https://www.youtube.com/watch?v=BsfkD3cw1fU",
+      "transcript_file": "transcripts/TwoMinutePapers/2026-12-10_NVIDIAs AI Just Made Game Physics Insanely Fast_BsfkD3cw1fU.txt",
+      "status": "ok"
+    },
+    "1jPdehG3Hms": {
+      "title": "Claude AI Solved The Secret Of Black Holes",
+      "published": "2026-11-23",
+      "channel": "Two Minute Papers",
+      "url": "https://www.youtube.com/watch?v=1jPdehG3Hms",
+      "transcript_file": "transcripts/TwoMinutePapers/2026-11-23_Claude AI Solved The Secret Of Black Holes_1jPdehG3Hms.txt",
+      "status": "ok"
+    },
+    "OvlxQGTuwow": {
+      "title": "OpenAI\u2019s GPT 6.3 Astra Is Getting Harder To Control",
+      "published": "2026-12-15",
+      "channel": "Two Minute Papers",
+      "url": "https://www.youtube.com/watch?v=OvlxQGTuwow",
+      "transcript_file": "transcripts/TwoMinutePapers/2026-12-15_OpenAIs GPT 63 Astra Is Getting Harder To Control_OvlxQGTuwow.txt",
+      "status": "ok"
+    },
+    "VkgAyJrsYdA": {
+      "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
+      "published": "2026-12-22",
+      "channel": "Yannic Kilcher",
+      "url": "https://www.youtube.com/watch?v=VkgAyJrsYdA",
+      "transcript_file": "transcripts/YannicKilcher/2026-12-22_Native Position Reindexing for Sparse Attention Paper Review_VkgAyJrsYdA.txt",
+      "status": "ok"
+    },
+    "7GZkLqD6qJg": {
+      "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
+      "published": "2026-12-17",
+      "channel": "AI Explained",
+      "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
+      "transcript_file": "transcripts/aiexplained-official/2026-12-17_Astra-63 Model 7 and Hyper-Acceleration_7GZkLqD6qJg.txt",
+      "status": "ok"
+    },
+    "S402tNrNeg4": {
+      "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+      "published": "2026-12-07",
+      "channel": "AI Explained",
+      "url": "https://www.youtube.com/watch?v=S402tNrNeg4",
+      "transcript_file": "transcripts/aiexplained-official/2026-12-07_The NSA Steps In as US Govt Grasps Seriousness of AI_S402tNrNeg4.txt",
+      "status": "ok"
+    },
+    "sPGzM3ktJVE": {
+      "title": "The wild world of tech in 2027...",
+      "published": "2026-11-27",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=sPGzM3ktJVE",
+      "transcript_file": "transcripts/fireship/2026-11-27_The wild world of tech in 2027_sPGzM3ktJVE.txt",
+      "status": "ok"
+    },
+    "Jatwf_XOncE": {
+      "title": "17 million lines of AI slop just cracked a 167-year-old math problem...",
+      "published": "2026-11-25",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=Jatwf_XOncE",
+      "transcript_file": "transcripts/fireship/2026-11-25_17 million lines of AI slop just cracked a 167-year-old math problem_Jatwf_XOncE.txt",
+      "status": "ok"
+    },
+    "kQf7sUyjQ_o": {
+      "title": "OpenAI just crashed Anthropic's trillion-dollar party...",
+      "published": "2026-12-14",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=kQf7sUyjQ_o",
+      "transcript_file": "transcripts/fireship/2026-12-14_OpenAI just crashed Anthropics trillion-dollar party_kQf7sUyjQ_o.txt",
+      "status": "ok"
+    },
+    "I0wufgGa6VI": {
+      "title": "Computers have 11 years left to learn how to count...",
+      "published": "2026-12-18",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=I0wufgGa6VI",
+      "transcript_file": "transcripts/fireship/2026-12-18_Computers have 11 years left to learn how to count_I0wufgGa6VI.txt",
+      "status": "ok"
+    },
+    "_uakNjlJ718": {
+      "title": "Did AI just crack the 49 year old math that secures the internet?",
+      "published": "2026-12-02",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=_uakNjlJ718",
+      "transcript_file": "transcripts/fireship/2026-12-02_Did AI just crack the 49 year old math that secures the internet__uakNjlJ718.txt",
+      "status": "ok"
     }
   },
   "analyzed": {
@@ -445,6 +628,116 @@
       "analyzed_at": "2026-08-29T13:09:48Z",
       "title": "The Billion Dollar AI Gap Is Collapsing",
       "channel": "Two Minute Papers"
+    },
+    "S402tNrNeg4": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "The NSA Steps In, as US Govt Grasps Seriousness of AI",
+      "channel": "AI Explained"
+    },
+    "7GZkLqD6qJg": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
+      "channel": "AI Explained"
+    },
+    "Jatwf_XOncE": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "17 million lines of AI slop just cracked a 167-year-old math problem...",
+      "channel": "Fireship"
+    },
+    "sPGzM3ktJVE": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "The wild world of tech in 2027...",
+      "channel": "Fireship"
+    },
+    "_uakNjlJ718": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Did AI just crack the 49 year old math that secures the internet?",
+      "channel": "Fireship"
+    },
+    "kQf7sUyjQ_o": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "OpenAI just crashed Anthropic's trillion-dollar party...",
+      "channel": "Fireship"
+    },
+    "I0wufgGa6VI": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Computers have 11 years left to learn how to count...",
+      "channel": "Fireship"
+    },
+    "rlro5E4qhkw": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Your Spark, Your Story: Gerardo Delgado Cabrera | NVIDIA RTX Spark",
+      "channel": "NVIDIA"
+    },
+    "T7MbX0Lcnrc": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Advancing Autonomous Vehicle Safety with NVIDIA Halos",
+      "channel": "NVIDIA"
+    },
+    "7af1WflDD2U": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Architecting Networks at Gigascale: Networking for the Million-GPU AI Factory",
+      "channel": "NVIDIA"
+    },
+    "UbFxwXOqi9Y": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Powering SI Factories: Unlocking Grid Capacity, Innovation, and Energy Independence",
+      "channel": "NVIDIA"
+    },
+    "TyXdoxxVgYU": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Stanford CS153 Frontier Systems | Nano Banana: How Frontier Models Get Built with Robert Riachi",
+      "channel": "Stanford Online"
+    },
+    "RMt6D0oxBDg": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Staying Sharp: How to Use AI for Learning | Stanford CS193T Lecture 8 with Cynthia Bailey",
+      "channel": "Stanford Online"
+    },
+    "QCv-HMzsJ9U": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "AI & Copyright: Training Data, Fair Use & Creators | Stanford CS193T Lecture 9 with Cynthia Bailey",
+      "channel": "Stanford Online"
+    },
+    "gx4J9WvG1cY": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics",
+      "channel": "Stanford Online"
+    },
+    "2h8Fy23XQv0": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford",
+      "channel": "Stanford Online"
+    },
+    "1jPdehG3Hms": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Claude AI Solved The Secret Of Black Holes",
+      "channel": "Two Minute Papers"
+    },
+    "9cAkSBXcPUk": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+      "channel": "Two Minute Papers"
+    },
+    "BsfkD3cw1fU": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
+      "channel": "Two Minute Papers"
+    },
+    "OvlxQGTuwow": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "OpenAI\u2019s GPT 6.3 Astra Is Getting Harder To Control",
+      "channel": "Two Minute Papers"
+    },
+    "WsdgTvE8N4A": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "DeepSeek\u2019s New AI: This Is Where It Gets Insane",
+      "channel": "Two Minute Papers"
+    },
+    "VkgAyJrsYdA": {
+      "analyzed_at": "2026-12-23T21:29:02Z",
+      "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
+      "channel": "Yannic Kilcher"
     }
   }
 }

@@ -1,0 +1,32 @@
+Title: Advancing Autonomous Vehicle Safety with NVIDIA Halos
+Channel: NVIDIA
+Published: 2026-12-09
+URL: https://www.youtube.com/watch?v=T7MbX0Lcnrc
+------------------------------------------------------------
+We design our cars for use in real life, and 
+that means that we also try to understand what   happens in real life, so we can protect 
+people in real-life situations. Volvo   Cars started its partnership with NVIDIA 
+back in 2017, and at that time we started   to partner around high-performance compute 
+because we wanted the ability to run large   AI models. In order to do that robustly, we 
+also built this on Halos OS, the operating   system layer that sits on top of the silicon 
+that enables us to build a robust platform. The most important areas for automakers to focus 
+on when it comes to safety certification are to   build the safety case throughout the whole 
+lifecycle. TÜV Rheinland is cooperating with   NVIDIA as an assessor of the safety within the 
+Halos SAFE framework and of the Halos AI Systems   Inspection Lab. It's not anymore like in the 
+past, that the safety assessment happens at   the end of the development. You need to create a 
+lot of data. SIL testing data, simulation is very   important, and also the real-world testing, 
+and you do that over the whole lifecycle. dSPACE is working together with 
+NVIDIA on Halos SAFE. In the past,   there were always different types of solutions. 
+Now we are getting a complete setup. I always   call this a software factory. So what we deliver 
+into the software factory are the kind of machines   for tests and validation to ensure that 
+the customers get a complete solution for   the setup of the validation and the testing, 
+and also the development of the AV vehicles. When we talk about robotized or automated 
+mobility solutions, everything starts and ends   with safety. One part of it is to make sure 
+you build a safety culture in your company.   And we see Halos as an instrument to help 
+build a culture. It's a good way to provide   follow-up to processes that we need to document, 
+evaluate, and also a way to force everyone to be   transparent about everything that happens, 
+because transparency is a key to success. What we've recently announced with NVIDIA 
+is a deepening of our partnership, a deep   collaboration around making autonomy safe. And 
+that includes a hundred years of safety expertise,   of knowing what happens in reality and how to 
+build robust solutions, including our data,   with NVIDIA and the Halos SAFE framework to 
+make sure that we build safe autonomy together.

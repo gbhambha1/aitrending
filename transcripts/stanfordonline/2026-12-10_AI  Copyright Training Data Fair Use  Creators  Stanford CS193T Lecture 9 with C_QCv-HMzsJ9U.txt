@@ -1,0 +1,985 @@
+Title: AI & Copyright: Training Data, Fair Use & Creators | Stanford CS193T Lecture 9 with Cynthia Bailey
+Channel: Stanford Online
+Published: 2026-12-10
+URL: https://www.youtube.com/watch?v=QCv-HMzsJ9U
+------------------------------------------------------------
+Welcome, everyone. We have made it to our final
+lecture of the quarter. And I look forward
+to getting started. So today we are going to
+start with a little bit of a current events tie-in. And then we're going
+to move on to talking about copyright and IP. And then I really feel like we
+could not end our time together without addressing what AI
+looks like in the future. We talk a lot about
+how to use AI now, but it's a rapidly
+changing technology in a way that I think is very
+difficult for the human brain to wrap around beyond just a
+surface understanding of rapidly changing technology. And so we'll talk about that. And then I want to leave
+you with some suggestions for other classes that you
+could take on this campus if you're interested
+in furthering your learning on this topic. So we're going to start with
+talking about a man, David Harold Blackwell. And this, before I even
+tell you who he is, I'll share with you
+this quote from him. "Basically, I'm not
+interested in doing research and I never have been. I'm interested in
+understanding, which is quite a different thing. And often to understand
+something you have to work it out yourself, because no
+one else has done it." So it's a way of understanding
+research as something that is driven from within
+and your own human curiosity, independent of getting there
+first or something like that. And I did feel this quote,
+when I encountered it, was especially on point. I don't know how
+many of you heard, but a mathematician who has
+been working at Anthropic announced that, by
+prompting Claude, they have found a proof for
+the Riemann hypothesis, which has been the holy
+grail of mathematics as an open question for longer
+than any of us have been alive. And so AI was able to
+generate this proof. And it was generated in
+a kind of code language that allows it to be
+automatically checked. So we have-- and
+this is something that mathematicians
+do all the time, is write their proofs
+in this code language to verify their
+correctness using software that verifies correctness. So there's a very high
+confidence in the mathematics community that this
+proof is correct, even though when it is
+transformed into a human readable format, it would
+be about 250,000 pages. And this having happened
+just November 20, and here we are on
+December 1, there hasn't been enough time for
+anyone to read all of that, much less understand it. So I think it highlights this
+gap between research proving something is true and it
+reaching a human understanding. That was just an eerie
+foreshadowing of that gap here in Blackwell's comments. So why did I say that we were
+starting with the current events and then I read you
+this quote from someone who has passed away? And that is because NVIDIA's
+Blackwell chips have very much been in the news. So you remember we had
+this little yellow tag in lecture 1 of this course. When we were talking about what
+does it mean to train a model, we talked about the pre-training
+phase that needs incredible amounts of training data and
+requires a data center with tens of thousands or hundreds of
+thousands of GPU running 24/7 to two to four months. And so I want to revisit that
+and talk about what is the GPU. So GPU stands for
+graphics processing unit. And that is because
+these processors-- so it's a specialty
+processor, just like the CPU, or compute, that is
+in perhaps your watch or on your laptop or your phone. But it's a specialty
+one that was originally designed to be hyper-optimized
+to the vast volume of linear algebra computations,
+specifically the kind that need to be done for graphics. So you think if you're trying
+to render a Pixar movie or play in real time Grand
+Theft Auto VI or something with very intense,
+realistic graphics, then you want a
+specialty processor, not just a regular
+computer CPU to do that. And it turns out that training
+AI models, specifically neural nets, requires the same
+structure of computation and linear algebra
+that graphics do. And that's why NVIDIA's
+graphics chips are so good for AI model training. So I have some pictures
+here on the slide, a picture of a data center. So this was a gigantic
+warehouse-sized room with these racks of computers
+that are just stacked, dozens and hundreds, and
+thousands, and hundreds of thousands of these chips,
+that the amount of electricity that has to course through
+them to make them operate is quite a lot. That's why data centers have
+such enormous electricity requirements. And as that electricity
+passes through the hardware, it gets very hot. That's why data centers have
+such enormous cooling and water requirements. But this gold square
+here, and then this diagram of how things
+are laid out on it, this is what we're talking
+about, an NVIDIA chip. And NVIDIA's current
+top-of-the-line GPU chips are called Blackwell. And, in fact, Blackwell chips
+and their near competitors are so good at what they do that
+the US government has designated them a special security
+threat if they were to go to certain adversary nations. So there is this US Export
+Administration Regulation cited there that bans
+their sale or export to 21 designated adversary
+nations, including Russia, Iran, and China. And, as you may have
+heard in the news-- unless you've (LAUGHING)
+been living off the grid for the
+last three weeks-- (NORMALLY) some controversy
+has arisen around this. It was reported that
+NVIDIA's CEO, Jensen Huang, had an affair with a
+woman, Alice Huang, who is the owner of a company
+that, among other things, owns and manages data centers. And she is allegedly connected
+to Chinese intelligence. And Blackwell chips-- this was
+just reported in the last three days or so-- were found in one of her
+company's data centers in Shanghai, China. So quite a messy situation. Frankly, so messy
+that I don't really want to talk about it that much. So instead, I would like to
+talk about the name, Blackwell. So these Blackwell chips
+have such extraordinary value that they have caused the
+stock market to tumble [LAUGHS] NVIDIA's stock down and then up
+by 30 percentage points, a just singularly valuable commodity. And NVIDIA named them after this
+man, David Harold Blackwell. He's a mathematician,
+statistician, and game theory expert. He was born in 1919 and
+passed away recently in 2010. He did all his
+education in mathematics at University of Illinois
+Urbana-Champaign. And his PhD dissertation
+was on Markov chains, which is not the same
+kind of algorithm as the neural nets and LLMs
+that we've been focusing on in this class, but is still
+very much in the mix of what makes modern AI possible-- still very relevant,
+very widely used. He also wrote the first textbook
+on Bayesian methods, also a widely-used AI algorithm. I could lift off
+more contributions, but if you are not embedded
+in a curriculum on this campus in math, statistics,
+or computer science, the terms may not mean much. But if you are such a
+student or you know one, trust me, some of
+the things I would-- nuggets I would drop
+about his contributions would absolutely
+be familiar things, like dynamic programming. If anyone has taken CS-161,
+you know exactly what that is. Fun fact, it was just a year-- so it wouldn't normally
+bear mentioning, but since it is our
+home court here, he was a visiting professor
+at Stanford from 1950 to 1951. And then he was a longtime
+professor, over 30 years, at our rival. But we beat them in the game
+this year, so it's fine, we can talk about them lovingly. He was at UC-Berkeley. So I want to revisit this point
+about him starting his professor career at Berkeley in 1954. Because, in fact,
+he ought to have started as a professor at
+Berkeley 12 years earlier. He interviewed, he was
+selected of all the people they interviewed to be the one
+who was hired by the department chair. It had gone up the
+approval chain. The university
+president had approved. And then his offer
+was rescinded. And the reason is shocking. I mean, it's hard for
+me to process still. The department chair
+withdrew his support after the department
+chair's wife, who had a tradition of hosting
+dinners for all the department faculty and their
+spouses in their home, said that she would
+never allow and-- this is the real quote--
+slur for a Black person into their home. So his offer was rescinded and
+he was not hired by Berkeley in 1942. So not the only strike on
+the record of white women as allies, but a very
+disappointing and sad one. So instead he spent the next two
+years working temporary jobs. Then he did get a great
+job at a great university, Howard University
+in Washington, DC, one of the premier Historically
+Black Colleges and Universities, where he taught for 10 years. After that-- 2 plus 10-- 12 years passing, he
+was hired at Berkeley. I want to just dwell a
+little longer on this, though, to say that the story
+doesn't turn happy, then, in 1954, when he does
+get an unrescinded job offer from Berkeley. The family's struggle continued. So David and his wife, who
+really is the hero of this chapter-- like, I
+truly can't imagine-- drove with their children-- they
+eventually had eight children, I believe. What I have heard from
+surviving family members is that they were about five
+or six children at this time. They drove from Howard
+University in Washington, DC to California to take this job
+using the famous Green-Book to navigate non-discriminatory
+travel accommodations. So just traveling
+across the country to take the job
+entailed grappling with significant danger
+and discrimination. And then, when they arrived,
+housing discrimination prevented them from securing
+the usual faculty housing. And this is where
+Annlizabeth is, as I said, (CHUCKLING) truly an
+incredible hero of this story. (NORMALLY) For the first two
+months of him being a professor at Berkeley, one of the top
+universities in the entire world-- most prestigious,
+incredibly prestigious job you could have-- he and his family were
+camping in Tilden Park. How many of you have
+heard of Tilden Park? This is a nature preserve
+and recreation area in the hills behind Berkeley. They were camping
+because they could not get housing in Berkeley. So I want you to
+think of Blackwell as one of the giants
+on whose shoulders we stand anytime we use AI. And I want you to
+think specifically about what he and his family
+and many, many people like him experienced, and continue
+to experience today, and how AI actually plays
+into the preservation-- and even exacerbation
+and amplification-- of racial discrimination
+because of how it is baked into
+the training data. So as we use AI,
+or choose not to, or whatever choices
+we make around AI-- developing, using,
+abstaining-- I hope we think from
+time to time how can we make those choices in a way
+that honor this man's life and legacy. So, speaking of standing
+on the shoulders of giants, I want to pause also to
+recognize the work that humans have done that goes into this
+training data that builds AI. So specifically talking
+about copyright. Quoted here is the copyright
+clause from the US Constitution. Copyright is written into
+the original language of the Constitution, or at
+least this vague idea of it. One thing I always
+try to remind people, that I became very familiar
+with after my time working as staff in the US Senate,
+is that the concept that underlies the
+principle of copyright is in the Constitution, but the
+details of it are in statute. In other words, laws,
+acts of Congress that can be changed at any time
+by new acts of Congress. So if we don't like the
+things that copyright includes or excludes,
+it is absolutely in our power to change them. We would just have to pass
+a bill in Congress, just like any other bill. It would not take a
+constitutional amendment to change exactly how we
+implement copyright, including its scope and its enforcement. It would not take a
+constitutional amendment to do that. So how does copyright
+relate to AI? Well, as we just talked about
+with the Blackwell chips and pre-training, you need
+mountains of training data to feed into and do especially
+the pre-training step of creating an AI model. And so AI companies
+are generally looking to get their hands
+on any and every material that they can. To scale up the
+size of the model, you need to scale up the amount
+of training data that you have. There's a direct correlation
+relationship there. So that includes a lot
+of copyrighted works. And, in fact,
+there are about 150 copyright infringement-related
+lawsuits against AI companies for including copyrighted
+works in their training data. Vast majority of those
+cases are still pending. At least one of these
+high-profile cases was decided at the federal court
+just a few miles away from us in San Francisco. It was decided in
+favor of AI companies, saying that training
+is a fair use. Fair use being this copyright
+protection-exempt category-- or I should say copyright
+infringement exemption category-- that includes
+things like education. If I want to educate
+you about a work of art, I'm allowed to put a
+work of art in my slides in order to help
+me explain to you aspects of that piece of art. And that would be
+considered a fair use. And so generally these
+fair use exemptions are things that are fairly
+non-profitable, or at least not competing with
+the original work, and have some sort of
+positive social good. So at least one
+was decided saying that using copyright works for
+training by these AI companies is just as fair use as
+some of the other things I just mentioned. And then some of the other
+cases have gone the other way. So Anthropic entered into
+a very notable settlement, a total of 1.5 billion, which
+sounds like a giant number, although in light of
+their trillion-dollar IPO now seems maybe not so large. But they had a lawsuit against
+authors of entire books that were used in training. And they settled that
+for $1.5 billion. The group of authors
+was quite large, so if you just divide it out,
+it's about 3,000 per eligible book. But that doesn't include
+attorney's fees and stuff like that. One thing I just
+want to note is I will be focusing
+on copyright law as it exists in
+the United States. Copyright law as a concept is a
+very international law concept. Exists in most countries,
+but the details of it vary country by country. Specifically, this concept of
+fair use-- that term, fair use-- is specific to United
+States copyright law and is not in part of the
+international understanding of copyright law. So these creators of these works
+are saying through their 150 lawsuits as one way
+of them speaking up, but not the only way, that
+they would not want their stuff to just be vacuumed up
+without their knowledge without any compensation. And the AI companies
+are pushing back. So Nick Clegg, he was a former
+UK deputy prime minister. But at the time that
+he gave this quote, he was most recently a kind of
+spokesperson on global policy affairs for Meta,
+who, of course, is another company, in addition
+to their social platforms, is very involved in AI. And he said, "I just don't
+know how you go around, asking everyone first." He said, I don't know
+how that would work. "And by the way, if you did it
+in Britain and no one else did it, you would basically kill
+the AI industry in this country overnight." So this is the kind
+of pushback that you get from AI companies
+who say, even if people who create
+copyright works don't like us training
+on it, kind of too bad, basically, because it would be
+infeasible for us to if we had to stop and, for each
+piece of training data that we want to use,
+figure out who owns it and ask them if it's
+OK if we train on it. So in thinking about how true
+is that argument that Nick Clegg puts forward-- how difficult
+would it be, really, for the companies logistically
+to go around asking for permission-- I think it's important
+to ground that in an understanding
+of what copyright protection encompasses. So here's quite
+a list of things. So I just want you to
+select all the things that you think are protected by
+copyright in the United States. So I think our intuition
+is that if you're going to think about what
+copyright really protects, it would be something that
+someone has put a lot of work into, so a really elaborate
+painting or an entire book. But did you know that,
+in the United States, copyright encompasses
+anything that you fix in some kind of medium? So if you're just out here
+talking to your friends, the words that you say are not
+copyrighted because they are not fixed into some medium,
+just some airwaves floating that haven't
+been recorded. But even something as
+tiny as a text message or DM that you may not have
+put nearly the kind of thought and effort into or expecting
+the kind of commercial reward from as, say, a book
+author, you technically own the copyright on any
+text message you send. For all the inanity that can
+be found in comments on YouTube videos, those are,
+bless their hearts, the intellectual property
+of anyone who said them and typed them and fixed
+them into that form. So here is our
+big answer reveal. And you can see all these things
+are protected by copyright. There are a few
+notable exceptions. So extremely short
+texts or DMs are not unique enough to be
+copyrighted to any one person. Any text that is published,
+created and published by the government itself-- so
+things such as congressional legislation-- is not copyrighted. Similarly, if the United
+States Geological Survey publishes a photo that their own
+staff took of a national park and they publish it as
+a government document, that photo, unlike
+the same photo if just sort of a regular
+civilian person took it-- that would be
+copyrighted-- it is not copyrighted if it is a product
+of the government itself. One thing I do want to caution
+our folks in here who may go out looking for training data is
+that some people think that as long as you find
+something on a .gov website-- any text, any images that you
+find that have a .gov URL will be free to use because they're
+not covered by copyright-- that is, in fact, overbroad. Because sometimes government
+websites publish things that they did not
+create themselves and that were copyrighted
+to someone else. So if you are setting up some
+automated system to collect training data for a model
+that you want to make one day, that would not be a reliable way
+to go about it, is saying, well, as long as I'm only poking
+around on a .gov website, then I'm guaranteed this is
+not copyrighted material. That is, in fact, a
+common misconception. Another thing that the
+Copyright Office announced just in, I believe, 2023,
+2024 time frame, is that works created
+by generative AI are not copyrightable to anyone. So if you type in a
+prompt, dear ChatGPT, please make me a realistic
+picture of a cowboy, that cowboy picture is not
+copyright that you own. And it's not copyright
+that OpenAI owns either, even though they made ChatGPT. That it is just simply not
+eligible for copyright. So that is the reason why
+an eight-page essay written by a human would be a green
+check, but written by ChatGPT is not copyrightable, similarly,
+T-shirt design and software code written by generative AI. The Copyright Office, in
+making that announcement, did leave the door open
+somewhat to the possibility of certain gray areas
+where, depending on the balance of how
+much work was done by you and how much was just sort of
+lightly aided by generative AI, that it would be
+possible in some of those cases would come
+down the other way, that you would still
+retain the copyright. But in the specific
+examples that had been submitted to
+them requesting copyright registration that were rejected,
+they found that in those cases the sophistication
+of the prompting did not merit the awarding
+of a copyright protection. So this creates some
+interesting challenges for us as a society, where things
+that are good and that we want and that benefit all of us
+with or without AI, but do also benefit AI, is how do we sustain
+those when AI may disrupt the business model for them. So one case study to
+look at is journalism. It's often observed that
+journalism is essential to the maintenance of
+democracy, to have an educated society, to have accountability
+for powerful people and institutions when they
+misbehave or there's corruption. And furthermore, journalists,
+including photojournalists, often endure serious
+personal risk or attacks when doing this
+reporting, especially the kind of reporting
+that is most valuable for the health of
+our society and democracy, which is reporting
+on corruption, powerful people,
+and institutions, or in dangerous environments
+like in war zones. And just to underscore,
+put an exclamation point on that risk they
+face, there are organizations that
+track harm and risk that comes to journalists. And over many years
+of recent past, the numbers have worked
+out to about an average of 80 journalists per year who
+are killed in the line of duty with the work that they do. So we often say,
+very metaphorically, that creatives put their
+blood, sweat, and tears into their work. But it's very literally true
+in the case of many journalists and what it takes to bring us
+the information that we rely on. And so the question
+is, how can we ensure the ongoing vitality
+of news and journalism? And then I would even enlarge
+that to include things like product reviews or other
+factual information that takes work by creators
+to bring to us, when the economic model
+shifts, where instead of people going to newyorktimes.com
+or washingtonpost.com or going directly
+to folks who go out and spend the money
+to buy products, spend the time to rigorously
+test them, and then provide those kind of very
+informative product reviews, when we don't go to
+them directly anymore, and we just go to
+ChatGPT and say, tell me about this
+news event; tell me which toaster I should buy. And ChatGPT-- and I don't
+mean to pick on them, this is kind of true of all AI
+models that you might go to with a question like this-- is drawing on all that work--
+the journalists' blood, sweat, and tears, the effort that
+these product review people put forward-- and is regurgitating
+that information in a way that, as long as the
+wording is not too closely similar, would not count as a
+copyright violation, but does undermine this whole
+financial model of how these people were being
+supported and bringing us the work. And so I think this is a
+question that we cannot escape answering as a society
+because we need these things to continue. And it is a fact that the
+way people are accessing this information is changing. So we should turn to the
+stakeholders here and ask them, what do you want? We've kind of heard
+from the AI companies, as represented by Nick
+Clegg and his quote, that it's simply too cumbersome
+to go around asking permission from everyone before you train. And a good way to find out-- or
+one way that I think is a good way-- is to go see what creatives
+said in their responses to the US Copyright Office's
+call for public comment. So this was an opportunity that
+was open for some months that anyone-- any citizen, any
+corporation, any organization, union, whatever-- could
+send in a comment. And there were over
+10,000 responses to this. But this was an open call for
+comment about AI and copyright. I should say that many creatives
+contributed to this 10,000 public comments, but it does
+also include comments from the major AI companies and
+industry representatives, and so on. So one person who responded
+to this is a novelist. Her name is Heidi Bond. More people, by far,
+would know her by the name Courtney Milan, which
+is the name that she writes as an author of novels. And she spoke for many. In fact, many of that 10,000
+were people who follow her on social media and that
+she encouraged to write in. She spoke for many creatives
+in naming the three C's and what they want. So those three C's are consent,
+credit, and compensation. Consent meaning that if
+you're a creative person, you should have the right
+to opt in or opt out of having your work
+included in training data, recognizing that many creative
+people would welcome it or they don't care either way,
+but it should be your choice and there should be consent
+about whether your work is included in training or not. There should be credit. And this ties in with
+this idea of transparency that we've talked about as a
+key pillar of responsible AI. Currently for the
+major model vendors-- even, I should say,
+many of the open weight, which we think of as the
+maximal amount of transparency that an AI company could have
+where they release their model weights publicly-- even many
+of those open-weight models, the training data that was used
+to train them is not disclosed. And certainly the top-tier
+of proprietary models from Anthropic, OpenAI,
+and Google are not. It does not disclose whether
+your training data is in there or not. So one thing that
+makes it difficult when there isn't that
+kind of transparency is if you would like to
+throw your hat in the ring of these 150 or so lawsuits
+against AI companies for various issues regarding
+copyright infringement is if you are an author,
+you don't necessarily have a way to know
+whether your book was included in the training
+data of the company or not. And so one thing they're
+asking for is maybe a company like
+OpenAI or Anthropic should have a website where you
+could go and paste in a URL, or paste in some text that is
+something that you own, and it would check some database
+to say, yes or no, is that something that was included
+in the training data or not. And then at least
+as an author, even if you didn't have a say to
+opt in or opt out of that, you would at least know. And so that is one thing
+that they are asking for. And then another
+is compensation, that if they are going
+to choose to opt in, then they should get some share
+of the enormous wealth that is becoming attached
+to companies-- again, very vividly put on display with
+their recent IPO valuations. So that's what many
+creatives are asking for. I should say, I don't mean
+to represent creatives as a monolith. There are a wide range of
+views among individuals. And then also they can
+coalesce differently depending on the type of creative work. So there are very different
+opinions from, say, actors and screenwriters. Even though they're both
+creatives working very closely together in the same industry,
+in Hollywood, the same city, on many of the same
+films, they actually have very different
+takes on certain nuances of intellectual property
+as it relates to AI. So, again, it's worth digging
+into those 10,000 public comments. Yes. My question is about-- you said that [? GPT, ?] OpenAI,
+ChatGPT, the other models, how [? valuable. ?] [INAUDIBLE]
+Because in that case, because if I click on
+each journalist's pulls, they will get a paid-for
+click, that would be based on advertising. And if you look at Google,
+Google's AI summary actually eats their
+own advertising revenue by search advertising. Because Google get
+paid when people click on the search ranks. Now, people don't click
+on the search links and they just look at the AI. So that, it actually
+eats their own. Their AI summary eats their
+own search advertising revenue. That's such a great question. Thanks for bringing that up. So the question is
+regarding generally the fact that often now when you
+do search for information of a factual nature
+in an AI model, it won't only generate
+some text response for you, it will also attach
+citations that you could click and go see what the
+source of that information was. And that actually was part
+of a negotiation between news organizations in particular and
+some of the major AI companies to say, hey, if you're going
+to be regurgitating facts that you used as grounding, the
+information in our hard work of creating news, the
+least you can do [CHUCKLES] is at least allow people
+to still click through. And we've talked
+already in this course-- and when we've talked about
+fact checking AI and output and making sure that we
+aren't getting hallucinations in our output, that clicking
+through to those citations has that value to
+us as users of AI. But as you rightly
+point out, it also has value to people who did
+that work, that they still have some channel
+through which eyeballs may funnel to their advertising
+model of sustaining themselves. So I also don't mean
+to uncritically endorse the advertising eyeballs
+model of supporting journalism and the share of information. I think there are very good
+arguments about how that's been a pretty toxic trend,
+even before the impacts of AI came on the scene, or at least
+our current understanding of generative AI. The subscription model, also
+people don't click on them. Because I actually don't. I'm lazy. I don't click on the links
+they give me at the bottom. Maybe there are other
+people that click on link. Based on a subscription
+model, actually they have less revenue in
+that case if people don't click on those things. Yeah. I think what you're
+describing is very much what many creators of information
+sources would argue, is that even when the
+availability of clicking the model is present, the
+reality is that very, very few users click through. And so, on balance, they
+are seeing very significant reductions in traffic. That was a common
+thing that I heard from when I was
+working in the Senate and having meetings with a
+lot of stakeholders in AI, is if the meeting
+was with someone who is in the business of
+creating information sources, they were very often in
+full panic mode about, as you described with
+Google, that people were just reading the AI summary and
+were no longer clicking through to their
+content anymore. So yeah, so that's
+a very real issue. So another case
+study I want to look at in the realm of copyright,
+but of IP more broadly, is in the area of deepfakes. So deepfakes, as you
+know, are realistic but fake video, image, or audio
+that AI generates or alters and makes it seem like something
+happened that didn't happen, or that someone said or did
+something that they didn't say. And one specific genre of
+that, or category of that, would be non-consensual
+intimate imagery. And so that would be nude
+and/or sexual deepfakes. And the non-consensual
+meaning that they were made without the subject's consent. And, related to this idea of
+whether people should be allowed to make deepfakes of you
+with or without your consent, of making of real
+people, whether or not they are of a sexual
+nature, is this thing called a right of publicity. And that is a
+person's legal right to control the commercial use
+of their name, image, likeness, voice, or other recognizable
+parts of their identity and stop others from using them
+without their consent. So our varsity
+athletes will be very familiar with that name, image,
+and likeness, NIL, phrase, and how there was
+a lot of conflict between student-athletes and
+universities over NIL rights. But, of course, student-athletes
+aren't the only constituency who have an interest in seeing that
+their image is not used in ways that could profit other
+people without profiting-- without them getting
+a cut of that. And so these are all
+related, but the Venn diagram overlap here is complicated. So, for example, even if we had
+a right of publicity nationwide for all people-- which by
+the way, we currently do not. So some large states like
+California and New York do have a right
+of publicity that says you have a legal
+right to control commercial use of your name,
+image, likeness, and voice. But it's not national. But even if it were national,
+that wouldn't necessarily stop all occurrences
+of abusive NCII because they often
+aren't commercial. And right of publicity only
+protects commercial use of the name, image, likeness. So, for example, if you have
+one high school student who makes NCII of another classmate
+and then distributes it with no fee, no attempt to
+make money of any kind, just purely out of malicious
+desire to humiliate the subject of the
+NCII, that would not be protected under
+a right of publicity because it's not a commercial
+use of the name, image, and likeness. So there are, of course,
+times where, say, NCII is made of
+a celebrity woman and then a fee is
+charged on some website to access that content. And so the categories
+can be overlapping. NCII can have a commercial
+purpose, but doesn't always. So this is a complicated
+and evolving area of law. And I guess the upside of that
+is the opportunity for you to get involved if
+this is something that you feel strongly about. There are actively
+pending legislation on this topic in
+the US Congress, including DEFIANCE
+Act and NO FAKES Act. The DEFIANCE Act, you may
+have heard in the news, Paris Hilton was at the US
+Capitol meeting with members of Congress just about
+10 days or so, I believe, advocating for the DEFIANCE Act
+as someone who herself has often been the target of NCII. So it's an active area of
+harm's happening, but also an active area where society
+and laws are trying to respond. So all of this is talking
+about where we are today. And we've spent so
+much of the quarter talking about how to use
+the tools as they are today. But you may remember one
+of the questions I asked of our three guest speakers
+back in week four was I was curious how they planned
+for building things with AI knowing that the capabilities of
+AI models change very rapidly. So if you plan to
+build something and it's going to take
+you a year to build it, AI will look very different
+in a year than it does now. And it just makes it--
+complicates that planning process. But I want to dig more deeply
+into this idea of growth and change of AI and what
+exponential growth means. So it has definitely
+been my experience as a teacher that matches
+a well-known quote from a physicist
+named Albert Bartlett. He was very focused on getting
+people to understand the concept of exponential growth, to the
+point that he had to talk about exponential growth that
+he gave over 1,700 times. And he said, "the greatest
+shortcoming of the human race is our inability to understand
+the exponential function." I'm not sure I'd say
+that's the greatest shortcoming of human race-- we're a species
+with many faults-- but it's definitely been my
+experience when I teach classes like CS-106B that I'm teaching
+to 450-plus students this quarter and we talk
+about Big-O analysis, which is performance
+analysis of software code. And coming up in that is this
+concept of exponential growth, that people just think that
+it means really, really fast. But it doesn't. That dramatically understates
+what exponential growth is in a way that I think,
+human brain, I don't know, it just seems like almost
+biologically not wired to understand, has been my
+experience as a teacher. So exponential
+growth specifically is when the rate of
+growth itself is growing. So imagine not that you're--
+so growing really fast would be that you get four inches
+taller every single day. And a lot of people
+would think that is such an unbelievably
+fast rate of growth, four inches taller every day,
+and growing exponentially. It drives me a little
+bit to distraction how often I hear on news
+media, television news, the phrase exponential growth
+being used in that casual way, to just mean
+blistering-fast growth. But if you think about it,
+growing four inches every day-- although an unbelievable
+amount of growth, a fast amount of growth for a
+human person to be growing that fast-- is still the same rate
+of growth every day. You're still adding
+four inches every day. Exponential growth is where
+you're not just growing, but the rate of
+growth is growing. So you grow four inches
+one day, and next day you add eight more inches
+on top of that, and the next day you
+add 16 more inches on top of the eight and the
+four that you already had. And the next day you grow
+almost an entire yard in one day, 32 inches,
+on top of the 16 and the eight and the four
+that you already grew. So in just a few days--
+less than a week-- you're now growing, adding
+32 inches in one day. That's what
+exponential growth is. So we have seen Moore's law-- or
+exponential growth in the field of computer science. Over about six decades, we
+have experienced something in computer hardware
+called Moore's law, which is that, in a very
+rough sense, computers get twice as fast or twice
+as powerful every two years. And so from year one to year
+two, their speed grows four. And/or from two years, the
+speed goes four inches, and in the next two years eight,
+and then the next two years 16. So that kind of
+doubling, over doubling, over doubling that I
+described with a human growing in their height is what we have
+seen in the speed of computer hardware. I have an asterisk there. Don't come at me about slightly
+misstating Moore's law. Just trying to get
+across that this is an example of
+exponential growth. So what that means is
+that if you buy a laptop and you just don't
+bother to take it out of the box for two years, you
+will need two of those laptops to equal what you
+could get brand new at the end of those two years. It has half the value it had
+before because in that two years computers have gotten twice
+as fast, twice as good. And that growth has been
+going for six decades. That's why when you look back
+at the 1960s and '70s where, when a big company had
+a mainframe computer, it would take up an entire
+room, and that entire room worth of computer had far less
+power than what is currently on my watch, let alone my
+phone, let alone my laptop, that's where that kind of
+improvement is coming from. So what does exponential
+growth of AI capability mean? Because, I should speak
+to this, AI capabilities are not following
+Moore's law exactly, but the pattern is that
+they are also experiencing exponential growth. And, if anything,
+people have observed that AI is growing
+faster rate of-- so under the umbrella of
+exponential growth, there's still
+gradations within that. And the increase
+in AI capability is growing faster than
+hardware itself underlying it, doubling about every five
+to six months instead of every 18 to 24 months
+like we saw with Moore's law. So I will say that,
+with Moore's law, it was very straightforward
+to quantify. You can just measure
+the spec of the computer and see exactly what the
+number is for Moore's law. But how capable is
+an AI model is just inherently more difficult to
+measure or quantify than that. But signs point
+towards something like doubling every
+five to six months. So what does that look like? Well, in July 2024, it was
+widely known that AI models like ChatGPT-- and this was before regular
+people were talking much about Anthropic-- are good at writing text, but,
+man, they're terrible at math. That was kind of the
+consensus in 2024. And a common example was
+you could ask ChatGPT a question like, 1.11 and
+1.9, which one is bigger? And it seems like maybe we can
+guess that the AI model was reading this as 1.11 and 1.9. And 11 is like bigger than 9. I mean, it's just taking
+something that even a lot of elementary school kids could
+answer correctly as a math problem-- just, of these
+two- and three-digit numbers, which one is bigger-- and it couldn't do that. And then, as I already talked
+about at the very beginning of today's class, we have
+that, just this month, about 10 days ago, the holy
+grail of all mathematics-- a problem people
+have been wondering about for around a century-- was solved by AI. And people are talking
+about maybe pure math as a discipline just
+basically vanishes overnight, that professors sitting around
+and grad students trying to prove things doesn't make
+sense anymore because AI will just beat them to it. So that's two years. And then I want you
+to remind yourself, if this is four inches
+worth of growth, what is the change in
+capability from here to here-- and we'll just call that
+amount of change four amount of change-- it's not going to be
+in the next two years four more amount of change. It's going to be eight
+amount of change. So whatever the gap is between
+I literally can't tell you which number is bigger and
+I solved Riemann hypothesis, that amount of improvement will
+happen again, but twice as much. Or another way of
+thinking about is it took two years to have
+that amount of improvement and it will only take one
+year to have that same amount of improvement again. And it becomes hard to even say
+what that much more improvement on top of the holy grail of math
+problems even means anymore. But that's the future I
+want you to think about. I challenge you to
+really confront today, is what does it mean if
+exponential growth holds and it takes only one year to
+have this degree of change. And then, after that
+one year, it only takes six months to have
+this magnitude of change happen again. And after those
+six months, it only takes three months to have
+this magnitude of change happen a third time. And then it only takes
+a month and a half. And then it only
+takes three weeks. I just don't think
+we're really grappling with what that means
+when we're just thinking about how models work today. And that was something
+I confronted constantly in Congress, like someone
+was proposing a bill that would help educate the
+public about the danger of deepfake misinformation by
+giving the public tips about how to spot deepfake
+videos and images. And one of the tips was look
+at the number of fingers. Because do you all remember when
+getting the number of fingers wrong on a human was the
+go-to sign of fake AI content? And that was the case
+when 2023, 24, when I was working in the Senate. And I tried to tell people,
+look, Congress works slowly. By the time we draft the bill,
+that would then have to pass. And what the bill
+says is that we're going to allocate appropriate
+funds to go out and audition a bunch of advertising
+agencies to say, who wants this contract to make
+this ad that will tell people-- this PSA to tell people
+about the fingers. And then that
+contract audition has to be open for some
+amount of time. And then you have
+to pick a winner. And then the agency has
+to actually do that work. And then you have to
+put the ad on the air. By the time all that
+happens, the finger thing is not going to be
+a thing anymore. And I think this
+is the challenge that we face, is once
+we identify something, that adaptation can take longer
+than the relevance of that issue that we've identified. And that pace will
+continue to pick up. And the challenge will
+get more and more. So, speaking of fake videos,
+this is a rich area of-- I think if you
+really want to stare in the face of what this
+growth and capability looks like, there's nothing
+quite so vivid as looking at, say, AI-generated video from
+2023, comparing that to 2025. A famous thing that kind of
+almost reached like official benchmark status was deepfake
+videos with the prompt "Will Smith eating spaghetti." I'm not showing
+that example here because, as far as I can
+tell, Will Smith never consented to having those
+deepfakes made of him or becoming the de
+facto benchmark on that. And so it feels a
+little disrespectful. But that's the
+kind of thing where the video of him
+eating spaghetti was almost unrecognizable
+as a human figure in 2023. And then, in 2025, was
+basically indistinguishable from actual video. So that's another
+very impressive area. But it is causing headaches
+for news organizations that aren't sure
+if a citizen says, hey, I captured this
+video of police brutality in my neighborhood. And the news would like to
+publicize that if it's true. But it's hard to tell
+if it's true or not. And law enforcement-- before
+I explain this law enforcement piece, I do just want to
+caution that this next case study is, I said,
+upsetting for some people. I sort of hope it's
+upsetting for all people because it is just upsetting. But do want to put
+out that caution. So when I was working in
+the Senate in 2023, 24, we as congressional
+staff were approached by this sort of
+government-adjacent nonprofit organization called NCMEC, the
+National Center for Missing and Exploited Children. And they operate this thing
+called the CyberTipline. And this is an entity that is
+the receiving point for reports of any child exploitation or
+child sexual assault material, or CSAM-- some people use the
+term child pornography, I think experts
+prefer the term CSAM-- that anytime that is found on
+any of the large social media platforms like Facebook,
+Instagram, or what have you, reports of that material are
+sent to the CyberTipline. So folks from NCMEC
+and the CyberTipline approached us as
+members of Congress with a very urgent
+plea and warning, which was that right around the
+end of 2023, beginning 2024, they were starting to
+have images reported to them that their experts
+could no longer tell the difference
+between whether it was AI or a real image
+because of the accuracy. There obviously had been lots of
+incidents of AI-generated CSAM prior to that 2023,
+24 time period, but the experts had always
+been easily able to tell. And the harm of that
+is that when reports are made for the CyberTipline,
+they make referrals of cases to law enforcement,
+who then go try to track down a real child
+who really needs rescuing. And they pour incredible
+amount of resources into that. And it's actually
+hugely impressive if you study the work they do. They have this
+encyclopedic understanding of every kind of brick
+and every kind of carpet. And they're able to zero in,
+like, OK, this house must be in Toledo, Ohio,
+because that's the only place where this
+brick wood is used or whatever. That's the kind
+of resources they bring to bear when they
+receive a report of this. And if those resources are
+being wasted on a lot of images where there is not a
+real child to rescue, that impedes progress
+on real cases that really do need rescue. Furthermore, even when
+the CSAM is AI-generated, that doesn't always mean it's
+a victimless crime in the sense that many of the
+CSAM images that were reported to
+the CyberTipline, according to their 2025
+report, were offenders using AI to create different scenarios
+with the same real victim child. So a child that had already
+been victimized and had images like this is now
+being re-victimized in other poses or scenarios
+with the assistance of AI. So yeah, AI work like what I did
+in the Senate is very exciting. But it can be very grim as well. So these are just some
+illustrative examples-- proving math theorems,
+video generation. But, of course, AI is broadly
+applicable across many domains, including many domains
+that many of us would like to continue to have
+a job market available to us to work in. And when we think about,
+with such a rapidly changing technology,
+how does that change our future and our ability to
+have a paycheck in a career that still exists and
+isn't wiped out by AI. And so if you were
+to raise your hand and ask me right now, what
+does this mean for our future, I think the very
+candid answer I have to give-- and be very humble
+and vulnerable as someone who is supposed to be an
+expert and know things-- is that I just have to
+admit, I really don't know. I think it's a very
+exciting time where a lot of things, like Riemann
+hypothesis, that seemed impossible are now possible. And that opening
+up of possibility can be very exciting. But change is also
+difficult. And I would really question anyone who
+presents themselves as very certain and correct
+about what the future holds. I think the reality is
+that there is uncertainty. So in that uncertainty, what
+do we do as individuals? And one thing that I hold to is
+just simply a love of humans. I have committed myself to just
+falling in love with humans individually and collectively
+again, and falling in love with the things that we create. I've set a personal goal
+for myself over the last, oh, about six months now-- five months that I've
+been working on this class and teaching it-- to attend more live
+performances of music, theater, dance, buy more
+art, visual art, directly from artists, to just spend
+time with people, talking, learning about them,
+listening to their stories. And I think that falling in
+love with humans and humanity was captured very well in one of
+my favorite books for many years that I reread this summer,
+East of Eden by John Steinbeck. And he says, "I
+feel that (humanity) is a very important thing--
+maybe more important than a star. This is not theology. I have no bent towards gods. But I have a new love for
+that glittering instrument, the human soul. It is a lovely and unique
+thing in the universe. It is always attacked
+and never destroyed." And that is because
+of free will. So that's us. And I think we can still be
+proud and unafraid of the future as long as we hold
+on to that glittering instrument within each of us and
+continue to recognize and value that instrument in others. So if you are interested
+in further developing your playing of your
+own internal instrument, they have some
+classes that I want to recommend to you as possible
+next directions, which is-- this first one on the
+list, SYMSYS 168A: AI 360: What's critical
+to know about AI. As I said, will be
+offered next quarter. It has no prereqs. I will myself be teaching
+a class, CS 121, Equity and Governance for
+AI, next quarter. It also has no prereqs. I think there are some
+listed. (WHISPERING) You can just ignore them. It's fine. (NORMALLY) And this
+course, 121, is really just sort of a love letter
+to my time in Washington, DC, where I learned and
+grew so much and did have a wonderful time, despite
+grim moments and meetings. And so sort of a crash course. If you were going to be an
+intern in a congressional office this summer, this
+would be like a boot camp of what you
+can expect and how to prepare for that experience. And then, relatedly, there is a
+class that is just wrapping up, but you could plan
+for it next fall, CS283: Governing
+Artificial Intelligence: Law, Policy, and Institutions. This one is particularly
+interesting in that it's co-taught by three instructors,
+one in computer science, one in the law school,
+and one in public policy. So you get those three
+perspectives mixed together in the class. And then the international
+politics, international policy, is offering a look
+at AI regulation in the EU and internationally. And that one will be
+offered in spring. If you, instead of leaning
+into the policy and law and governance side,
+would like to lean more into the technical side, we
+have some classes for that. If you really would just like
+to come in on the ground floor of computer science
+and learn how to code, our introductory classes
+are 106A and 106B. 106A has no prereqs. And then the follow on
+B just A has the prereq. And both of those courses are
+offered every quarter, fall, winter, and spring,
+so you can hop in at any time on that
+two-course series. After you take 106A, you would
+be a great candidate for two classes. CS106EA: Exploring Artificial
+Intelligence was offered in fall and will be offered
+again in winter. 106A would be a great
+preparation for that because it says some prior programming
+experience is recommended. But if you haven't taken 106A,
+you could just try to jump in, since that is-- it's not listing 106A as
+a prereq and it is just a recommendation. So there's that one. And that one you will
+actually get to train and edit your own models. So it's kind of taking some
+things we talked about on a more theory and principles
+side in this class and digging down deeper
+into the technical side. But still very much
+focused on an audience of non-technical
+people, non-CS majors. And then another one
+is our sister course. So we're 193T: Thinking With AI. And 193V is vibe coding with AI. And that was also
+offered this quarter and will be offered
+again in winter. And they do recommend
+106A as a prereq, but it is also focused on
+a non-CS major audience. And it will just take the
+little bit of vibe coding that we did in this class
+and do a quarter-long deeper dive on the practice of
+effective vibe coding. If you want to go beyond these
+that all have no prereqs or just kind of a light programming
+prereq and get deeper into AI, we have a lot of options. So these are some that I've
+curated that talk specifically about agentic AI and AI safety. Our foundational AI
+courses are 221 and 229. And you'll see those listed
+as prereqs for some of these. So these are-- they're really
+advanced even after you've taken a class like 221 or 229. But if you're interested
+in a technical application of a policy idea, that would be
+120, Introduction to AI safety. And then we have three
+essentially agents and vibe coding courses,
+which are these three. So this last one, I
+would just point out, it's being taught now in fall,
+but the lecture videos-- just like our lecture videos-- are
+freely available on YouTube. So even if you didn't
+want to formally enroll or you don't have
+the prereqs, it couldn't hurt to give
+it a try just watching the lectures on YouTube. And that's all for our quarter. I can't wait to see
+your projects next week at the showcase.

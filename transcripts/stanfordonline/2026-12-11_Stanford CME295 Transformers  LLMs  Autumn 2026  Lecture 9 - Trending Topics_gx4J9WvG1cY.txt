@@ -1,0 +1,1452 @@
+Title: Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics
+Channel: Stanford Online
+Published: 2026-12-11
+URL: https://www.youtube.com/watch?v=gx4J9WvG1cY
+------------------------------------------------------------
+Hello, everyone, and welcome
+to lecture 9 of CME 295. So as you know, today
+is a special day because it is the last
+lecture of this entire class. So the menu for today will
+be a little bit different. So we will divide this
+lecture into three parts. In the first part,
+we will try to piece everything we have seen together
+to see how it makes sense. Then what we will do is to look
+at some trending and interesting research directions. And then last but
+not least, we'll just conclude with
+some closing thoughts and where to go from
+here after this class. Does this sound good? OK, great. So let's start with
+the first part, which is about piecing everything
+we have seen together. And in particular, if you
+remember, a long time ago, about 10 weeks ago, we were just
+fresh in that class, lecture 1. And we wanted to
+look at how we could go about building a model that
+knows how to generate text. And in particular, we
+had said that models, they don't understand text. They understand numbers. So our first step
+was to actually find a way to represent our text. And the first step here
+is to divide the text into atomic units where we
+could represent these units as a result of that. So this process is
+called tokenization, where we go from a piece
+of text and we actually divide it into tokens. And we had seen several
+ways of doing that. And we said that the subword
+tokenization algorithms are the ones that are the
+most commonly used nowadays, just because they're able to
+leverage the roots of words and able to represent
+the representation as a result of that. And so then what
+we said was, OK, we know how to divide
+our text into tokens. Now the next step is to
+learn representations. And we had talked about
+a way we could do that with what we call a proxy task. So a proxy task is
+a task that you're doing in order to
+learn something else than the actual task. And so in that case,
+we said we wanted to learn how text is structured
+by, for instance, trying to predict the next token,
+and learn the underlying representation of tokens
+as a result of that. And so by doing so, you
+could obtain representations of tokens that were meaningful. For instance, words or
+expressions like "teddy bear" and "soft" would be maybe
+in one part of the space. And then some others that
+would not be related, let's say "book," would
+be in another part. So that's just an example. But then we had
+said that in order for us to learn these
+representations, we had to make some decisions. And for instance, we
+had seen some ways to do that with Vertovec,
+which actually did not consider the ordering of
+the words in a sentence. So this was the limitation. And then we went and looked at
+RNNs, recurrent neural networks, which were a big class of
+models back in the 2010s. But then that had
+the big limitation of being recurrent
+in nature and tend to forget long-range
+dependencies. And this is the reason why
+we had spent a bunch of time on this operation, which is the
+self-attention operation, which consists in saying
+that you want to find a meaningful representation of a
+given token as a function of all the other tokens
+in the sequence. And so here, you
+have this concept of the query, which
+asks, OK, what are the other tokens
+that are relevant for us to represent a given token? And so it looks at all the
+other keys in the sequence and performs some
+similarity operation, and then associates
+that similarity number with the given value
+in order to end up with a meaningful representation
+that is as a function of all the other tokens. And we had said that there is
+a specific architecture that has this operation as
+the backbone, which is called a transformer. It was released in
+2017, which proved to have great results,
+specifically in the translation domain. And we said that there is a very
+nice matrix way of computing what I just described. And this is the
+self-attention formula that I think a lot
+of you already know. So this was lecture 1. Lecture 1 was very
+hopeful in a lot of ways. We said, OK, there is
+this new architecture that is doing great. Well, how about we
+try to scale that up? How about we take
+that architecture and try to tackle other tasks,
+other than the translation task, and in particular frame things
+in a text-to-text fashion? And this is where we
+had lecture 2, which had us look at the original
+transformer architecture and noticed that there
+were two main components in the transformer architecture. You have one, the encoder,
+which is on the left side, and then the decoder,
+which is on the right side. And then we said that
+in the translation case, it actually makes a
+lot of sense to have an encoder and a decoder,
+because in the translation case, you have a sentence that
+you want to translate. And so the encoder
+can be here to compute meaningful representation
+of the source sentence. And then you can use the decoder
+to translate that sentence one token at a time. But if you're thinking about the
+general text generation case? Well, you don't
+need the encoder, because what you're
+trying to do is to predict tokens one at a time. And so you don't
+necessarily need to have these encoder
+components in order for you to compute meaningful
+representations, because the decoder can do
+that for you in a causal way. And then we said that if
+we were to take the decoder part of the transformer, and if
+we scaled up that architecture in terms of number
+of parameters, in terms of tokens that it
+is trained on and in terms of compute, then we were getting
+better and better results. And so these are, for
+instance, the scaling laws that we looked at, where we saw
+that the performance was getting better in a predictable way. But then in practice, of course,
+we don't have unlimited compute. So a natural question is,
+given a fixed compute budget, how can you use your budget in
+terms of model size and number of tokens you're
+training your model on? And we saw that there was a
+sweet spot where you shouldn't have too big of a model, and
+you shouldn't train your model on too many tokens. There's a trade-off
+between the two. So this is the Chinchilla
+paper that dug into that. And we had these nice
+curves that a lot of papers are reproducing for
+their own settings, because these relationships,
+these sweet spots, can actually be
+architectural dependents. So this can change from
+one setup to another. So this is something that people
+typically replicate in a smaller scale to determine how many
+parameters their big model should contain, and how many
+tokens should that model be trained on. OK, great. And then after
+that, what we said was that we wanted to
+scale up our model. So we scaled our model up with
+respect to number of parameters. But then we said
+that every time we were doing that
+at inference time, we incurred the
+cost of activating all the parameters all at once. And the problem, when you
+activate all the parameters, is that your inference
+cost, they grow as you increase your model size. And so people have
+tried to find ways to increase model
+capacity by not increasing the inference
+cost by the same amount. And this is the reason why
+people have looked into ways to leverage a class of models
+that were something that people have explored in the 2010s,
+which is called mixture of experts, whose purpose is to
+decide what parts of the model to activate for a given input. So here, the idea is
+you don't necessarily need to activate all your
+model for a forward pass. Maybe just part of it can be
+useful for your forward pass. And people have leveraged
+that architecture in the feed-forward
+neural network section of the transformer,
+which you could see here. And what they did is, they
+had this mixture of experts in there, so that
+they could scale up the size without incurring
+the increasing inference cost as well. And then in lecture 2, we
+went and also discussed methods that were
+now popular in terms of modifications of the original
+transformer architecture. And in particular,
+we had mentioned that when it comes to
+identifying positions of tokens in a sequence, we had moved
+away from the absolute position embeddings that the original
+transformer authors had proposed over to relative methods, and in
+particular to this ROPE method-- that stands for rotary position
+embeddings, that looks at where position embeddings matter. So where they matter
+is when you do this self-attention
+operation, which is happening in the attention layer. And in particular,
+it is happening between the query and the key. And this is the reason why
+this ROPE method was something that involved rotating your
+query and your key vectors, so that you could embed the
+position exactly where it matters. And we saw that this
+method is actually something that led to
+good results, which is the reason why you would
+actually hear a lot about ROPE even nowadays. And then we had
+said that there are some other modifications
+of the original transformer architecture. So one of them, for instance, is
+called sliding window attention, which relies on the fact that
+the self-attention operation, which we said involves the token
+looking at all the other tokens in the sequence-- or in the causal case itself and
+all the tokens that it preceded. We said that maybe you
+don't need to attend to all the other tokens. Maybe attending
+to only the last, let's say, k tokens
+is sufficient. And this is the idea
+behind sliding window. And then we also
+talked about ways we could sample from
+the model predictions. And we talked about top p
+and top k sampling and so on, along with the
+temperature hyperparameter that allows you to
+determine how creative you want your outputs to be. So we had seen a lot of things. So going into lecture
+3, we asked ourselves how we could train an LLM. And we had distinguished
+four different steps that I'm going to go
+through right now. So the first step was
+around teaching your model about the structure of
+language, the structure of text, the structure of code. And here, the idea is
+to let your model learn to autocomplete sequences. And here, you would leverage
+that on a huge amount of data. So that stage is called . And it's typically the
+most expensive part of your training pipeline. And nowadays, people
+have some subcomponents of that training stage. So you have pretraining,
+but you also have a stage where you
+let your model be trained on data that is of higher
+quality, maybe more aligned with the domain that
+you're interested in. That's called mid training. And maybe another thing that's
+called long context training, where you actually
+let your model be more familiar with inputs and
+sequences of greater size. So we said that the last
+that is typically used is the cross-entropy loss. And then you had a
+second stage, which was meant for you to move
+your model from being a great model that autocompletes
+to being a model that is useful that is completing tasks. And here, for instance,
+what you would do is to teach your model to
+respond in a particular way, given an input. So here, the supervised
+finetuning stage, you have some very
+high-quality set of data that you're trying to
+have your model learn on. And the loss function that
+you would use would be still the same, so cross-entropy. But here, you would
+have, of course, the inputs as a condition. And then once you
+have your model that went through these two stages,
+what you would typically want to do is to prevent your
+model from exhibiting behavior that you don't want it to have. Because up until
+now, what you taught your model is only what to
+do, but not what to not do. And so the next stage, which
+is called preference tuning, is about injecting positive
+and negative signals so that your model
+knows good from bad. And typically, in the
+context of teaching about what humans prefer, what
+you would like your model to do is to have more probability
+of outputting something that humans prefer versus
+outputting some things that humans don't prefer. So that is called the
+preference tuning stage. And then another stage
+that is worth calling out, and one that is increasingly
+important nowadays, is the reasoning
+stage where you want to teach your
+model how to reason before outputting a response. And here, we said that there
+was this concept of chain of thought, where
+you want your model to write the reasoning steps
+before outputting the answer. And you want to teach
+your model to do that, while you would also use
+that method that we're going to see very shortly
+in order to do that. And in lecture 4, we reserved
+all the nice mathematical pieces for that lecture,
+because we said, OK, it's probably too technical to
+have it all in lecture 3. So lecture 4 was really
+focused on reinforcement learning with LLMs,
+and in particular, trying to see how we could
+do the preference tuning and the reasoning stages. And here, we said that what
+your model so far is able to do is, given an input,
+give you an output. And what you want to do is
+to tell it what to do less and what to do more of. So this is the reason why, on
+the right side of the slide, you have this new component
+that's called the reward model. That tells you
+whether the output that your LLM produced with
+respect to your input is good or not. And depending on
+that, actually train your model to do more
+of things that are good and to do less of the
+things that are not good. And so here, in the
+preference tuning case, your reward model is trained
+on human preference data. So it knows, or it
+is trained to know, what is preferred by
+humans versus not. And in the reasoning
+case, your reward model is sometimes actually
+just a verifiable reward, something that knows if an
+answer is correct or not correct-- which, by the
+way, you know because you have your data that is labeled. And then we said that the
+actual underlying algorithm to perform these
+updates for your model is something that is
+more technical than not. And in the field of RL,
+there's the RL terminology. So the LLM is called the policy. And so here, we had
+mentioned two main algorithms that are used nowadays
+in order to perform that update, the first
+one being PPO, which stands for proximal
+policy optimization, and which aims at
+updating the policy, depending on the reward
+that is associated with the outputs and
+the inputs, along with need some baseline that is
+given to you by a value model. That tells you how good
+your answers are compared to what you would expect. And so this figure
+just tells you that it's at a very
+rough high level. But then we said one
+main limitation of PPO is the value model. That is something
+that is expensive and something that you need to
+train jointly with your model. And there is another
+algorithm that has gained in popularity
+in recent years, which is called GRPO-- group relative
+policy optimization, which forgoes off
+the value model and instead establishes a
+baseline by computing the group rewards. So it says, OK, let's compute
+how better a given output is compared to the other
+outputs by comparing the reward of that
+output with respect to the reward of
+the other outputs. And this is how you get GRPO. So GRPO is typically used
+in reasoning-related tasks or reasoning-related training. And then PPO-- I mean I have seen it more on
+the preference tuning tasks as well. And this is where
+we had the midterm. And then we came back. I'm like, OK, now lecture
+5, what we want to do is to learn about how these
+models are served and trained in practice, because we
+had talked about scaling these models in
+terms of model size, in terms of number of tokens
+that they're trained on. We had talked about how this
+allowed these models to have such a good performance. But in practice, of course, you
+need to make all of this work. And the underlying piece of
+hardware that is useful for you in order to do that
+is the GPU, which is great at matrix
+multiplications. But that has a limited
+amount of memory and has a limited compute speed. And so we had talked
+about ways where we could run the
+training, ways we could run the inference at scale. And we had started with a
+method that is something that now almost everyone uses,
+which is called FlashAttention. That is aimed at minimizing
+the number of reads and writes from a component of
+the GPU that is called the HBM-- high-bandwidth memory. So that component
+is big, but slow, as in if you want to
+read or write from it, it's much slower compared
+to other components in the hardware-- for
+instance, the SRAM. And when it comes to performing
+the attention operation, you have that big
+matrix multiply along with the softmax, for which if
+you do it in a naive fashion, you have a lot of reads
+and writes from the HPM with these huge matrices. And we had talked
+about flash attention as a way to tile the operation
+and to fuse the operations in order to minimize the number
+of reads and writes to the HBM. That allows you to speed up the
+computations in an exact way, so you're not making
+any approximations. You're just being
+smarter and aware of the components
+that are in your GPU in order to do
+these computations. And then we looked at how
+you could train models. And so I mentioned, GPUs
+have limited memory. So when you want to
+train them at scale, you need to not only train them
+on one GPU, but several GPUs. And we had talked about
+different kinds of parallelisms. So we had talked about
+data parallelism, where you train your model on
+different GPUs, where you process the
+different batches of data on different GPUs. So this is data parallelism. You also have
+tensor parallelism, which splits the
+matrix multiplications on different devices. We also talked about
+pipeline parallelism, which splits the
+model computation on different devices. So for instance, the first layer
+is on, let's say, one device. Let's say another layer on
+another device, and so on. We had talked about
+context parallelism. So if you have long
+inputs to process, then you can split your
+sequence on different devices. And expert parallelism has to
+do with the mixture of experts that we had briefly mentioned
+here, which is around storing your experts on different GPUs. So these parallelism
+methods are not exclusive. You can use them jointly. And these are very
+relevant when it comes to training
+large language models. And then we had moved over to
+inference and wondered, well, how can we serve these big
+models after having trained them? And we realized that, in order
+to decode the next token, what you were doing essentially
+was comparing your query with respect to all the other
+keys and all the other values that you have decoded so far. And these keys and
+values, you don't need to recompute them all the time. You can reuse the computations. So we had talked about
+KV caching as a way to store these quantities,
+instead of recomputing them. And then we had talked about how
+to save on the keys and values. I think we had talked about
+group query attention as a way to do that. We also talked about inference
+optimization methods. One that comes to mind
+is speculative decoding, if you remember,
+where we had said that, we observe that
+evaluating a sequence is cheaper than
+decoding one at a time. So you could use a smaller draft
+model to decode your sequence. And you could use
+your actual model to confirm whether the tokens
+that were generated by the draft model were actually relevant
+with some rejection sampling methods. So anyways, that lecture was
+full in different methods. And I'm not being
+exhaustive here. But I would say there
+is a lot of content. And at that stage, we had said,
+OK, we know what an LLM is. We know how to train it. We know how to
+deploy it at scale. But now how can we
+use them for things that are useful in practice? So I know a lot of
+you, if not all of you, are interacting with
+agents on a regular basis, for instance, with
+coding agents. So we had talked
+about how to obtain AI agents from the LLMs
+we had been seeing up until that lecture. And we said that one important
+component that we had left out is the fact of your
+LLM not knowing things that can be specific to
+your use case, not something that it has seen
+at training time. And so it had to
+have a way to be able to retrieve information in
+order to perform certain tasks. So we had talked about RAG
+as a way to solve that issue. So RAG stands for
+retrieval-augmented generation. And what it does
+is, given an input, it tries to fetch relevant
+documents for that input and adds it into the
+input prompts in order to generate the response. Hence, the RAG--
+retrieval-augmented generation. And then we had said, OK,
+great, we can fetch documents. But then how can
+your agent do things? And we had talked about
+tool calling, the ability for your model to use tools. And so here, the
+idea is to know which tool to use, which arguments
+to have there, and then have your tool to
+execute, and your model to leverage the response of
+your tool in order to continue. And then last but not
+least, we had said that, in order for us to be able to
+perform longer-running tasks, we had to have a
+way for our model to observe the current state,
+to plan what to do next, and to do it. And then repeat that process
+up until the task is completed. And this is the React framework
+we had seen-- reason plus acts. That allows us to have
+that mental model. And then of course, the coding
+agents that you have nowadays rely on these paradigms. But there's more to it. For instance, instead
+of always asking for your permission
+to do things, they have some dedicated
+component for that. And they're also able to
+persist some of the preferences that you have, along
+with other things. And then in lecture 7,
+we had said, OK, now we need to know how-- we know which LLM we want
+to use for a given use case. We want to know how to evaluate
+our model, given that it can generate pretty much anything. It's very hard for you
+to be able to evaluate something that is so flexible
+in terms of the output format. And we said, well, we had
+been learning about LLMs, which understand texts so well. Why don't we use them as a way
+to evaluate the LLM outputs? And this is where the idea
+of LLM as a judge came in. So in order to assess how
+good an LLM output is, one idea is to take
+that model output and to evaluate it with
+respect to some criteria that you care about-- let
+it be factuality, relevance, usefulness, you name it, along
+with some relevant information. And then you would have
+your LLM as a judge, which would respond with a score,
+which nowadays people like it to be a binary
+pass or fail, along with a rationale which tells you
+why a given score was output. And here, one thing to note
+is that this kind of setup is great for cases where
+you want to evaluate a natural language response. But we had said
+that when it comes to, let's say, reasoning
+tasks or coding tasks, we had also rule-based metrics
+that could help us do that. So for instance,
+for math problems, if you know the answer,
+you can compare the answer that the model outputs with
+respect to the actual solution and compare based on that. And when it comes
+to coding, you can run the generated code
+on some test cases to know if the
+code actually runs. And we had talked about a metric
+that is very commonly used nowadays that is called pass@k. And if you remember,
+pass@k meant, what is the probability that
+out of k attempts at least one of them succeeds? And we had discussed
+a way to estimate that based on a limited
+sample of n attempts. I would recommend you look
+at that formula again. And then at the
+end of all of this, we had said that there are
+so many models out there. How can you choose a
+given model for your task? So there is a bunch
+of benchmarks. We had discussed
+some given sections. But at the end of it,
+what people want to do is just look at one
+number to decide, which is why there's a lot of
+benchmark aggregators out there. And artificial analysis
+is one very popular one. And here, what people would do
+is to compare different models based on their capabilities. So they would aggregate
+different benchmarks for a given model. And people would look at
+how capable they are, how time-consuming they are,
+and how cost-efficient they are, and use these
+elements as a way to decide which model to use. And then we had talked about the
+dangers of benchmaxing, which is the fact of having a
+model be super optimized for these kinds of
+metrics, but then not be as useful for your
+day-to-day task. And we had also discussed about
+some other things as well. Cool, that gets
+us to the lecture that we did two weeks ago,
+which was on diffusion LLMs. And that lecture was a technical
+lecture, so filled with math, that was focusing on thinking
+about another paradigm to generate outputs. So up until that stage,
+we had talked about LLMs as models that were generating
+tokens one at a time. And we had said that, while
+this is very intuitive, and while this makes sense
+to us, because we think about texts-- even
+when I'm talking, I'm thinking one word at a time. Makes sense? The problem is,
+the number of model passes you're
+doing is a function of the length of your output. And when it comes to the
+tasks that right now matter-- for instance, reasoning
+tasks, the output can be actually
+quite long, which increases the time
+needed for your model to generate a complete answer. And this is the
+reason why there is a class of models that are
+increasingly becoming popular, which are relying
+on another paradigm, other than this
+paradigm, that is called the autoregressive paradigm. So autoregressive
+paradigm means you generate things one at a time. So instead of doing that,
+the diffusion paradigm thinks of it in a different way. What we do here is
+generate the output by taking a holistic
+look at the whole canvas, at the whole sequence, and
+denoising that sequence in a given number of steps. And so here, an analogy
+in the text world could be if you want
+to prepare a speech and you don't know what to say. Well, you would start with,
+let's say, a blank page and try to determine
+your section. So slowly, but
+surely, you're trying to go from coarse
+to fine-grained, and end up with a
+fully finalized text at the end of this process. So here, instead
+of doing one token at a time, what
+we're doing is, we're trying to denoise to go
+from coarse to fine-grained all at the same time. And the number of
+steps is no longer the number of tokens
+in your output. But the number of
+diffusion steps, which is something
+that you fix, that could be smaller than
+the output length. And we had spent
+some time focusing on a specific class
+of such models that were called masked
+diffusion models. So this is where
+the math part was. And we had derived
+a loss that told us that, yes, it is possible
+to train a model to do that, and to have the number of steps
+be reduced from output length to number of diffusion
+steps, where this is actually determined by you. And this is where we left off. So this concludes
+the first part, which is piecing things together. So up until now,
+what we have seen is how an LLM is built,
+how it is trained, how can we deploy it, how is it
+used, how can we evaluate it? And we have seen an
+emerging paradigm that is different compared to
+the traditional autoregressive paradigm. So now I hope that you all know
+how we can go from text to text. So if we have "Is
+my teddy bear cute?" your model can respond
+something like "Yes, very cute." You know hopefully how
+everything works in between. So yeah? So now let's imagine that
+you want to ask something to your model based on something
+that is not an input text, let's say an image. So for instance, I have
+an image of my teddy bear that is reading. And I say, OK, "What is
+my teddy bear doing?" How can I make the
+model understand what is in that image in
+order to have a response that is actually making sense? So if you recall, the first
+thing that we said in lecture 1 was, the model does
+not understand text. It understands numbers. And I will say the
+same thing for images. The model does not
+understand images. It understands numbers. OK, great. So the key thing
+here would be for us to determine how to
+represent the image. And we had said that the
+transformer was an amazing way to represent text to
+actually compute very meaningful representations. So one idea could be to rely
+on the learnings we have on the text side, and
+in particular, leverage the self-attention mechanism
+in order to compute meaningful representations,
+this time of the image. Now, the question is,
+how do we do that? Because we did that for text. Is this something we
+can do for images? So let's take a look. So here we said, OK,
+the query is interacting with all the other keys. And it's trying to see what
+other tokens are relevant in order to compute the
+representation of, let's say, teddy bear. So if you think about
+it, all of these, they're actually just vectors. So we said these are tokens,
+but that can actually be vectors that you could represent with
+also any other thing, including let's say patches of images. So here, if you were
+to do that, then what you would be able to do
+is to compute a representation of each patch of image
+as a function of all the other patches in
+order to also compute meaningful representations
+of each part of the image. So with that observation,
+one question could be, well, how can we leverage this
+transformer architecture for understanding tasks? And the answer is,
+well, to your question, the encoder has
+the ability for us to compute meaningful embeddings
+in a bidirectional fashion. So here, we could very
+well take the encoder, and then project what is at
+the output of the encoder in order to tell us what
+that image is about. So this is where the
+ViT model comes from. So ViT stands for
+vision transformer, and it was published in 2020. And it actually just
+did what I mentioned, which is take the encoder
+parts of the transformer and try to predict classes
+of different images by computing meaningful
+representations of each patch of image. And this is exactly what we
+want to use in our use case. So I think one key gap
+in everything I said is, OK, we can compute
+meaningful representations of patches of images. But we still need to go from
+patch of image to vector. That part, I have
+not said that so far. So this is what we're
+going to see now. So let's assume you want to
+understand what is in an image, let's say our favorite image
+of a teddy bear reading. So the first step is for
+us to actually divide that into patches. And for each patch, how do
+we change that into a vector? Well, we can very well learn
+some linear transformation that allows us to convert that
+patch of image into a vector, and then represent
+each of these patches with this representation
+that is as a result of taking these patches and passing them
+through that linear operation. And so here, similar
+to the BERT model that we had seen
+in lecture 2, we can also add special tokens
+that could encapsulate the meaning of the whole image. And so here, this is where
+the class token comes from. So here, what you would do is
+to have the patch embedding. And you would add also
+a position embedding that would tell you where the
+patch is located in the image. Because, of course, if a patch
+is top left versus bottom right, you want to tell
+that to your model. And then you could pass
+all these representations into your encoder
+that would perform the self-attention
+operation, and express each patch as a function
+of the other patches, in order to end up with
+meaningful representations that can tell you more about what
+these patches are about. So, for instance, if
+you see the heads, let's say at the very
+bottom of the teddy bear, well, at the end, by interacting
+with all the other patches, the model can
+determine, OK, this is the head of a
+teddy bear, and so on. So it can have some semantic
+understanding of what's happening in the image. And at the end of
+the day, what you can do is to take the
+encoder representation corresponding to your
+class token and tell it OK, what is in my image? And project it onto some
+space to determine what object or what person it is about. So here, a teddy bear. So from the ViT, what
+people have tried to do is to be a little bit
+more nuanced into what an image could tell you. Because in the ViT paper,
+what the authors have done is to classify that
+into some categories. But in practice, what we
+have is just free-form text. And so what you want is
+to, in general, just align the space of your images
+with the space of text where the text could be
+more than just a category. It can be just some
+free-form text. And this is where CLIP comes in. So CLIP stands for contrastive
+language image pretraining. And what it tries to do
+is to align the space that you're learning of
+your images and the space that you're learning
+of your text. And the way it's trained
+is, you have some data sets of images and captions. And what you're trying to do
+is, for your model-- and here it is composed of a text
+encoder and an image encoder, to maximize the similarity that
+it is predicting between a given image and its caption. So this is done with
+contrastive learning. And we will not
+dig into the last because we unfortunately
+don't have time. But this is where the
+contrastive part of CLIP comes from. And this allows you to
+align the space of image with your space of text. So back to our initial
+problem, what we want to do is to have our model
+that understands what we tell it as text, but
+also the images that we input. So one way for you to do
+that is to actually use what I just described
+in order to compute meaningful representations
+of your image. And in particular,
+divide this into patches, and then compute the
+representations of your patches. And then pass that as
+an input as tokens. And then let your model
+leverage the input tokens that are about images
+and the input tokens that are about text. So that is one way. Method 1 is to just use the
+architecture that you know and consider the image as just
+being a sequence of tokens that you can just pass in. So this is one way. The second way is, instead
+of treating everything as just being input, you
+could also treat images as being something that
+the text tokens can interact with with the
+cross-attention layer. So here, what you could do
+is to tokenize your image. And then let it
+interact with your texts through the
+cross-attention mechanism. So here, the intuition would
+be, given a text token, the question you're
+asking yourself is, which patches of images are
+relevant for me, the text token, to compute a meaningful
+representation of myself? So this is the idea behind
+letting the two interact with the cross-attention layer. So we have a lot of topics. Let's assume now we
+know how to do that. So I mentioned how you would do
+that is, patchify your image. Compute meaningful
+representation of these patches through some
+ViT-based model. And then input that
+into your model, either as regular
+tokens, input tokens, or with the
+cross-attention layer. By the way, the
+regular input tokens is the most common
+way to do that. OK, so we said we know
+how to do text to text. We know how to do
+text image to text. There is one thing
+that is missing. How do we do text
+image to image? That, we have not done. Well, I have some
+news to break to you. It is complicated. It's not something we can do
+in five minutes, unfortunately. I will try to motivate
+how we do that. OK, one example-- "Make my teddy bear dance." And you have your teddy
+bear, and now it dances. So you want to know
+how to do that. So I mentioned it
+is complicated, as in there are a lot of
+things underneath that you need to take care of. The first one is the generation
+paradigm, because up until now, we have considered LLMs
+as being able to generate tokens one at a time. And we said in lecture
+8 that, well, there is a growing class of LLMs that
+actually rely on this diffusion mechanism. So when it comes to images,
+when you think about it, it doesn't really make sense
+to generate the pixels one at a time, because
+actually, there is no natural order in images
+as you have it in text. So for text for
+instance, you know the sentence I'm currently
+speaking is one at a time, so it's ordered. But for images, these are 2D,
+or even 3D if you consider the number of channels, images. So there is no
+natural 1D ordering. So autoregression is
+not very well-suited. And so here, as
+you guessed it, you would leverage one of these
+diffusion-related paradigms. And I will just
+name three that you may hear outside of this class. The first one is
+the diffusion one, where the idea is
+to predict the noise to remove from your noisy
+image in an iterative fashion until obtaining
+your clean image. That's one paradigm. The second paradigm is
+to consider the images that you want to predict
+as some data distribution that you want to draw from. And here, the idea is to go
+from one part of the space and get closer to where
+the data distribution is with an element called score,
+which you're trying to estimate, and then use in order to be
+closer and closer to the data distribution. This is called score matching. And then you have
+a third one, which is called flow matching,
+which is around assuming that the initial
+sample you're drawing, like your noise
+that you're drawing, is drawn from a
+distribution that you know. And you want to actually move
+towards the target distribution, which is a distribution that
+you do not know that is hard. That is the distribution
+of your images. And you're framing that
+as a transport problem. You're trying to estimate a
+quantity called the vector field. That would allow you to go
+from this initial distribution to the target distribution. So I want to say that each
+of these three approaches is filled with math. And of course, there is
+some intuition behind those. But at the end of
+the day, you would need to go one of these
+ways, and you will actually see, if you look
+at them, that there is some form of equivalence
+in the way they're formulated mathematically. So you would need to determine
+your generation paradigm, long story short. Second one is the
+model architecture. So we saw for text that, given
+that we were doing things autoregressively in
+the traditional case, you have this decoder-only
+architecture that allows you to predict
+tokens one at a time. Well, here, you're not doing
+the things one at a time. You're doing things all at once. So you would have something
+that should enable you to look at everything at once. You guessed it. It's some encoder-related
+part of the transformer. So it's actually called
+the diffusion transformer in the image case with some
+modifications, which is on the right side of the slide. And then, of course, another
+thing you want to take care of is dimensionality,
+because these images-- well there's a lot of pixels. Pixels means high dimension,
+means a lot of computation. And, well, you have
+limited hardware. So what you want to do is to
+make sure your computations are tractable. So you will see
+that there is also another layer of models called,
+for instance, the VAEs, that allow you to go from the pixel
+space to what we call the latent space, which is of
+much lower dimension. So long story short,
+this is the menu that you would go through
+if you were to learn how to generate images. We happen to also teach
+a class exactly on that. So in case you're
+interested, feel free to look at the resource
+at the bottom of the slide. And so what I want to do now is
+to talk about two other things. The first thing that
+I want to talk about is a class of models
+that was released, I think, a few days right
+before the lecture 1. So it's a great way for
+us to reimagine the things that we want to cover. So you may have heard
+of-- who has heard of Jev, Jev decision models? OK, so what I want to say
+is that, up until now, we have said that
+we were expressing all tasks as
+text-to-text problems, because we could do
+all tasks if we were to frame problems this way. So among the tasks that
+our LLMs can tackle, it turns out that there are some
+tasks that are purely generation tasks, like for instance,
+generating code, or generating a translation, or writing
+some poem, and so on. These are truly
+generation tasks, because you actually generate
+text, and this is the goal. But you have some other
+tasks that you're framing as a generation problem. But they're not really
+generation problems. Like, for instance,
+binary classification, you're trying to decide between
+one class and the other. You're just asking your
+model to output the class. Well, if you were to
+know, for instance, the confidence of
+that class, then there is no natural way
+for you to do that. So you need to engineer
+something with the LLMs that you have at hand. So in particular, I
+want to go through how LLMs have gone through tackling
+these decision-like problems. So we have seen, I believe
+a few lectures ago, that in order for us to
+have a deterministic format in the outputs,
+because LLMs by nature, they're free text
+to free text, we could leverage constrained
+decoding as a way to obtain a format that we
+know for sure aligns with what we want. So out there, the
+commercial term is called structured output. So this leverages
+constrained decoding, and allows you to know for
+sure that you will have a given output as a response. So when I said, for instance,
+binary classification, LLMs can do that. Well, in order for us to be
+able to parse the results, the structured output way is
+really a requirement for us. Otherwise, we could
+very well end up with responses that
+are not possible. So in this case, if you ask,
+"Is my teddy bear cute?" you're able to
+have your LLM that responds with some
+JSON format that you have defined beforehand. And that allows you to
+parse the answer of the LLM to that binary
+classification problem. The problem is that, for a
+lot of production use cases, you want to know how confident
+you are in your prediction. So in the traditional
+machine learning world, we had floating point outputs. And you would have some
+threshold beyond which you would say, OK, this is positive, below
+which you would say no, it's negative. The problem is you don't have
+that intrinsically with LLMs. So maybe one thing you can do
+is to ask your LLM to output a response and its confidence. And of course, your
+LLM can do that, but it would do that in
+an autoregressive fashion. And it's not very clear if
+it's really something that makes sense for this use case. You could very well do that. The thing is, LLMs tend to be
+overconfident of their answers. So you may not be fully
+convinced by the answer that your LLM outputs here. So maybe another way
+could be to ask your LLM, let's say 10 times, the answer. And then count the
+number of times it answered in a given
+way versus another way. That could be another way
+to use the LLMs that we have seen for these decision tasks. But the problem, of
+course, is you're using your model several times. It's not good for costs, and
+you want to reduce costs. So maybe one last thing you
+can do is to be smarter. Now we know exactly
+how these LLMs work. So how about you just take
+the output of your transformer in order to assess how
+confident your model is? Because if you
+remember, your model outputs a probability
+distribution over your vocabulary tokens. So you could very well take
+the logit corresponding to, let's say, the Yes
+token and the No token, and then have some constrained
+softmax in order to know how the token Yes-- how confident the
+model is with respect to token Yes versus token No. So the problem is most
+closed-source providers, if not all of them,
+actually don't allow you to access their logits. It's because they don't want
+you to train on the raw outputs. So this is something
+you could do, but something that you,
+in practice, could not do, unless you have
+control over the model. So hopefully, I motivated
+the needs for something else than the traditional
+autoregressive LLM that we have seen so far. And this is the
+motivation behind Jev, which was released, I
+believe, mid-September, which relies on filling exactly
+the gap that I mentioned, which is having a way to
+quantify how certain you are about a given response,
+and being able to output that in another way, other
+than the autoregressive paradigm that we have seen. And in particular, Jev which
+is the model that was released, is much cheaper, much
+faster, with relatively the same performance for these
+kinds of tasks, which is great. The problem is that, as of
+today-- so December 4, 2026, Jev is closed source. We don't know what is
+underneath the architecture. So what I want to
+do is go through how that model can be composed
+of just under the hood. And I want just to remind
+you that in lecture 2, we had seen a class of models
+that were not autoregressive, but that looked like
+what we want to achieve. So I think I mentioned
+BERT from lecture 2. If you remember, BERT was
+only taking the encoder part of the transformer. And what it was
+saying was, in order for us to know the
+response for a given task-- and I think we had mentioned
+sentiment extraction as an example. We could take the
+projection of the CLS token and project that into the
+output space of our choice. But what is the
+problem with that? Well, the first problem is
+that that space is something that we predefine with respect
+to the tasks that we care about. And so Jev is a
+model that is meant to be more general purpose,
+not for just a particular kind of task. So we want to have some
+added flexibility here. The second limitation
+of BERT is, we had said there are two steps. One is pretraining
+and the second one is finetuning with
+respect to your use case. And here, what we actually
+want is for our model to be able to accommodate
+different use cases without needing to finetune. And then the last element
+is that the probabilities that are output by BERT are
+not necessarily calibrated. So we have never talked
+about model calibration. I will just tell you
+what it is in 10 seconds. Model calibration
+is about making sure that the probability
+output by your model is reflective of the actual
+confidence of the model. For instance, if a model says, I
+predict this to be 0.8 be a yes and 0.2 be a no. If we take all the observations
+that the model has predicted 0.8, yes, and 0.2
+no, we're expecting 80% of these observations
+to be actually yes, and 20% of these observations
+to be actually no. So this is called
+model calibration, which is a way for you to
+trust the order of magnitude that the model tells you. And this was inherently
+not the case for BERT. So very quickly, in order
+to solve the first case, you could be a
+little bit smarter and have some more flexibility
+in how you define your choices. And then have some
+representation that is corresponding to
+the different choices, which can be actually not just
+binary, but multiple classes. You could also leverage
+decoder-only LLMs and, to the earlier
+point, take the logits in order to obtain the
+confidence by the model. When it comes to
+requiring finetuning, well, you can actually
+have a bunch of tasks that you're training on
+in order for your model to learn all these
+different cases. And for the
+calibration piece, you could use temperature as a
+way to rescale the output probabilities in order
+to make it calibrated. So nowadays, this
+topic is very hot. You will see a lot of
+decision-related models being released by a number of
+providers-- for instance, OpenAI with Decision API and
+Gemini Decisions API as well. And you see on the
+benchmark aggregators, such as Artificial Analysis,
+that there is already a decision index that allows you
+to compare different decision models. And one thing that I want to
+say is that the term "decision model" is not necessarily
+there to stay, because the authors are actually
+saying that a decision model is not meant to perform the
+decision for your whole problem. It is more of a way to decide on
+maybe a subpart of the problem, which can be called a judgment. And the decision is actually
+more something that is holistic, and that takes into account
+other business logic that could be expressed,
+for instance, in code. So who knows? Maybe it will not be a decision
+model after all-- maybe judgment model. But time will tell. Maybe it will stay
+a decision model. So now very quickly, on
+other research directions, we had seen that transformer was
+the building block of everything we were doing, and we said that,
+in order to scale the model, we had techniques like
+mixture of experts in order for us to increase model
+capacity without increasing inference costs. Well, nowadays, there is a trend
+of looping the transformer. So I'm not sure if you've
+heard, loop transformer or looped transformer,
+depending on who says it, is about actually using a
+given layer several times. So if you think about
+it, it is a little bit like an inductive bias. You're assuming that you
+will benefit from repeating a layer several times. So you have a bunch
+of models coming out. So we see that looping
+actually helps with reasoning. So on the left side, you see
+that looping a given layer four times versus having
+four layers is giving the looping one an edge. So reasoning tasks, great. Knowledge tasks, not that great. And if you think
+about it, it's just because you have
+fewer parameters to encode the knowledge. The looping mostly happens
+in the middle layers, because this is where abstract
+representations of the input are happening. So the early layers are
+about mapping your token to the representation. And the end layer is
+mostly about mapping back into the token space. And then of course, you
+have a number of variations. For instance, a
+mixture of recursions that tries to think about
+some tokens benefiting from more loops versus others. And then you have a bunch
+of other cool research that I will quickly
+skim through. Leveraging, for
+instance, coding agents to learn more about how models
+behave, because up until now, people have been afraid to
+actually look into the model, because it was so big to
+understand exactly what happens and how to interpret
+these outputs. Of course, research
+has been ongoing, but it has been difficult.
+But now with coding agents, it's just become
+easier to inspect what is happening behind the scenes. There's a bunch of cool
+research as well in terms of the LLM trying
+to understand the weights, and to read and edit
+the weights, as opposed to obtain them through the
+regular gradient descent that we all know of. So instead of defining a loss,
+and then training your model on it, the idea is to have
+your LLM or your coding agent inspect the weights. And then perform some
+different experiments in order to know what
+weights need to be changed. So this is something that the
+community calls as weight space programming, very trendy. And last but not least--
+and this is not exhaustive, by the way. There is this recurring
+problem of context rots where your model tends to have
+a degraded performance as you have longer inputs. And then you have
+a bunch of work that is trying to address
+that, and I will just cite recursive language
+models as one of them. So we put the link on the slide
+in case you want to learn more. And with that, I will
+give it to Shervine. Thank you, Afshine So I have
+been waiting for this moment for eight lectures, because
+we spent all this time to describe what is
+a transformer, what is an LLM, how we train it. And we've done all
+of that objectively. And I was thinking we
+could spend these last 30 minutes to discuss
+candidly the state of LLMs and agents in the industry,
+criticize what doesn't go well, and then look at what goes well. So a disclaimer here is
+that some of these takes will be hot takes. So I hope you are
+all fine with it. And let's get started. So first, I want to zoom again
+on the use case of coding agents and see the progression
+of this use case with respect to
+the last few years. So in 2023, we were just after
+the first few launches of LLMs. And what we had
+were chatbots that took text as inputs and
+output text as output. And coding was a
+nice side effect. So you could ask
+about code, and it could output snippets of code. And you could go ahead and
+copy-paste the results. And then quickly people
+realized that, hey, the fact that the
+model is good at code is something that we
+could leverage directly into the IDE, which is why you
+had this autocomplete behavior that came into your systems. And then after that,
+for larger-scale tasks, you had software that had
+some sidebar presence, and that could help
+you code all the way. So not only an
+autocomplete behavior, but more of a companion, all the
+way to today where you no longer really code on raw code. But you direct agents
+to do what you want. So the interface today is
+either a text-based interface where you just ask
+for things, or a GUI where you ask for tasks
+that are more end to end. And you could think,
+all of that is great. Is that free? Well, no. You also still have
+the burden of reviewing what is given as output. Especially as you
+work in the industry, you need to include this code
+as part of other people's work. So you need to make sure
+that this plays well. And in the past, when you worked
+in a collaborative setting, you had pieces of code that had
+a well-defined scope in terms of size. But today, as you ask your
+agents about some things, you come up with changes
+that are much bigger. You might think, OK, we are
+in a tough situation here. But the industry comes
+back with its own solutions to this agent-driven problem. OK, you use an
+agent to write code. Well, you could well use
+one to review it as well. So this is what some
+products focus on doing. But I would argue that's not it,
+because the process of review is not really one where you
+look at each line of code and comment on what's
+good versus not. But it's more, at this
+stage, an idea review where you look at people's intents and
+judge whether it makes sense. So there is a quote
+I really like. You can outsource your thinking,
+but you cannot outsource your understanding, meaning that
+the process of understanding the code that has been
+produced, both as an author and a reviewer, is something
+that you still need to do. So whatever solution you see out
+there regarding MagicAgents that will review and
+merge all these PRs is not the ultimate solution. So you still need that stage. And maybe this hasn't
+been done just yet, but I feel we are
+moving towards a stage where the lines of
+codes themselves don't matter that much. But the review
+process is more one that will discuss the
+higher level of what you tried to achieve. If so, the lines of code
+that I mentioned just before might become more
+and more irrelevant. And maybe text is going to
+be a medium for reviewing what needs to be changed. So in order to illustrate
+the challenges that we have when it comes to merging
+code in today's world, I want to take a
+step back and look at the scenario of
+what would happen back in the days four years ago
+versus what happens today. So let's say you want
+to merge some code. So you have what
+is called a code diff where you
+have lines changed, lines added, lines removed. And on the authoring
+and reviewing time, you needed to get to
+the bottom of what you wanted to merge in order to
+gauge whether that change made sense. So it took time. So in typical
+structures, reviewers tend to be more senior
+than people who merge code if you look at it in aggregate. This is not always true. But if you look at
+it in aggregate, it tends to be the case. And maybe it's done organically,
+because people who are more senior have developed a taste
+into what makes sense versus what doesn't. So it's a step that
+truly has a lot of value. So it would be also a good
+time to convey some mentorship guidance into the
+person who writes code, or even the project at large. And you would end up with
+a final piece of code that has about the same number
+of lines, which is something that we could grasp as humans. We could read through it and
+just say, OK, makes sense. And you, you would merge
+and you would be happy. But these days, as
+you ask an agent to do a larger piece
+of work, you do not have tens or hundreds of lines
+of code, you have way more. So if you ask someone
+to review the code, it's not always tractable. So so-called agentic
+way to both write and review the code at state. And now if you were
+to look at a lot of review-author
+interactions, you no longer have that strong taste that is
+put into reviewing the code. But you have two
+people who still need to have that third
+party that decides for them if it's good or not. So maybe the person who
+wants to merge the code just asked an agent to do something. And then the person who
+reviews the code, given the size of what
+needs to be merged, they will ask an agent as well. So none of them really
+knows what's going on. So you have this "let me
+ask my agents" phenomenon. And of course, if
+you ask an agent if there is something
+wrong with the PR, regardless of whether
+something is wrong, it will say there are
+things that are wrong. So you have some
+review bots today. I think it's an
+unresolved field. There is always something
+to say about it, even though it's not important. So you do not really
+have that threshold of what matters into
+review that has been put into the systems in production. So you end up with a PR that
+is much larger than what you had initially. And then if you look
+at what you merge, well, no one truly
+knows what gets merged. Now, imagine this
+process is done not once, but several times a
+day, and then at scale. You may quickly end up with
+systems that no one really knows how they work,
+which is a problem. But beyond this
+coding use case, I want to also highlight that,
+while these agents look magical, they are not a remedy
+for everything. So you might remember
+some big outage that happened a few weeks ago
+that affected all of our emails. And I would qualify this outage
+as one of a scale rarely seen, because products that
+have billions of users, they rarely go down
+for an entire day. It's very rare. And it turns out it
+was due to some bug. But you could think,
+OK, with all the agents that we have today,
+surely some agents would have found the bug in some
+deterministic amount of time. But that didn't happen. And that highlights
+how important human taste and expert
+judgment still is. And I think it's
+a parallel that's similar to when one reviews
+code, because reviewing code is the right time for
+you to judge what is right versus what is not right. And the fact of having
+some huge outage at stake, and being with time
+constraint to resolve it, needs that kind of judgment. You cannot go and solve all the
+bugs that one agent detects. So I would say that
+is still unsolved, and you still need very
+competent people at the wheel. And so that was one. I want to also highlight some
+other artifacts of coding agents today. So you might notice
+that, as you code, you have a lot of
+lines of code that gets added alongside your code
+that are geared towards tests. So now, who knows what
+tests are for here. So I know when I
+was a student, I wasn't super familiar with
+the whole concept of testing. But in the industry, it's been a
+huge pillar of how people code. So just a quick show
+of hands, who writes tests while they code? OK, a few people. OK, great. So as you code,
+maybe you don't even know why these
+tests are written. But they are written. And people complain
+about these as being some additional burden
+that gets injected into the code you write. And you might see comments
+like, these lines of code are not super useful and so on. So usually, tests, they're
+here to signal that something is wrong in your code. So you operate on writing
+codes and writing tests in some sort of
+alternating fashion. But here, if you write the
+code, and then write the tests in parallel, then,
+of course, they will be made such that
+everything passes. And the value of these tests
+might be 0 by construction. And this is why you
+see people out there who come up with tricks to
+just trim all the tests. And let's say I'm large code
+bases for 400Ks of lines of code that could be erased with
+no code coverage change. So code coverage is the paths in
+your code that are hit by tests. It's not a perfect metric of how
+well tested your code base is. But it gives some intuition
+into whether you are covering the behavior at stake. And my personal take on
+this is that agents today have widely misunderstood the
+purpose of tests altogether. And to illustrate
+that, I just want to show a dummy example
+that illustrates well my own experience of
+coding agents and tests. So I work with
+LLMs, and then you need to write
+instructions to models. And then when I
+look at the tests that an agent comes alongside
+it, so it comes with assertions of a substrings in the
+instructions, which is not really a test,
+because of course, you decoding agents wrote
+the prompt yourself. So if you go and check whether
+the strings that you wrote are indeed in the string,
+of course, it will pass. And let's say a failure happens. Then what you can do is
+just switch the string that you check against, which
+is not a meaningful signal. And the two main areas
+where tests are needed are so-called
+test-driven development. So who uses test-driven
+development or has heard of it? Some people. So this is one, and
+then the second one is when there is some bug
+happening in your code base. You want to isolate that bug
+and surface it with a failure. That then you will have
+the goal of turning it into a passing state. So these two cases enable
+you to use tests correctly. And I would
+recommend you to look at some authoritative
+sources on how tests are written in order
+to guide agents into doing the right thing. And one point-- so this is a
+screenshot from Google's best practices. So there is a series of pieces
+of advice that Google has. It's called Testing
+on the Toilet. So if you go in a Google
+Office, go in the Restroom, everywhere, you have
+a tip of the week. It gets changed every week. And then there was a series
+on testing all together, and it was an amazing series. So in 2020, there was
+a book published on it. And then in 2022,
+they started putting all of that open
+source on a website. And this is a screenshot
+of that website. And one particular failure
+mode of these coding agents is, I believe, the test
+behavior, not methods. So to give the high-level
+gist of this criticism, when you want to test
+your code, you do not care about the implementation. You care about what
+you wanted to achieve. So this is the behavior part,
+and what you wanted to achieve is you, the user,
+who knows about it. So in theory, it
+might be possible that the coding
+agent doesn't even know what to test on, because
+the judgment of the behavior that you want to be tested
+relies on you, the user. So this is one area
+of improvement. And a second area of improvement
+that I want to mention is this behavior by agents
+to come in a code base, and then try to
+nitpick on everything, and then try to fix everything
+alongside what you want to do. So let's say you ask
+for one small task. You might end up
+with a code diff that is much bigger than
+the task you had asked for. And the remedy I would suggest
+you to look at for that is to look at small changes. And I put "small" into
+quotes, because small doesn't necessarily
+mean small in size. But it means small in scope. And small in scope
+means you do one thing. So maybe you replace
+the entire code base from one variable to another. It might generate
+a lot of diffs. But you do one thing, such
+that the goal of your change can be summarized and understood
+by both you and the person who will review it. And for those of you who either
+work in the industry now, or who will work in systems
+that are going to be critical, what you want is
+also the flexibility to revert any mishaps. So let's say something
+that you push doesn't make sense or breaks something. You want to be able
+to roll it back. So these small changes
+allow you for that, because you can easily
+understand atomic pieces, and directly identify
+what needs to be removed. So when I say it out loud, it
+might be absolutely trivial. But I can guarantee you,
+code out there, a lot of it is not small. And it causes a lot of
+headache in these situations that I mentioned. OK, awesome. So now I want to talk
+about another thing. So during this series, we
+talked about all the nice things that an LLM had
+and some features that you could equip
+your agent with in order to make your life easier. So one of them was memory,
+which was that concept that could be triggered in
+the form of a tool, where let's say you say something. It would trigger, and then
+register a preference, so that later on, it can know
+what to operate on and not ask you again. That is one thing that is
+very handy as a consumer. Something else that
+might be attractive-- so in the past, you
+used to have a lot of issues with documentation. You would have a lot of
+code and no documentation. So when you have a new engineer
+that comes in and looks at it, they're just wondering
+what is going on. So you have this concept of
+self-updating documentation. That is very attractive
+and implemented in some cases where,
+as you perform changes, the agent also looks into
+existing documentation and updates it for you, which is
+great for an immediate snapshot of the current state. And another thing that we
+briefly mentioned at the lecture on agents is the
+concept of skills, where if you do some
+kind of workflow, let's say several times, it
+might be easy for you to project instructions into
+some sort of recipe that you can then
+invoke and reuse. This is also great. All of these are great. Now, what could go wrong? So for memory, let's
+say if it's active, you might have cases where
+you ask for something. And then memory will
+come and say, oh, you asked me to not use path
+A to do what you asked. Let me just first write
+it into my memory. And then a memory will be
+written with a bunch of things that you actually do not
+want to be registered. So it might end up
+polluting your context, leading to decrease,
+quality, and experience. For the docs idea, which
+is a great one in theory, you might notice that every
+time you make a change, the agent doesn't go and look
+at everything holistically. And it will update traces
+that it can detect. So after some point
+in time, you end up with a set of docs that
+doesn't make sense anymore. So just some parts are stale
+and some parts are not. And then holistically,
+it's not coherent anymore. So you might have that issue. And then secondly, it
+might increase the time that you take to
+make a change, which is why this feature might not
+be that helpful after the fact. And then similarly for skills,
+we had mentioned in lecture 6 that you would typically not
+go ahead and write it by hand. You would have some
+process that an agent could go back and reflect
+on and redact as a recipe. But the thing is, the model that
+executes that recipe might have its own failure
+modes that it wants to capture in instructions. So the skills that you
+have might carry over without you wanting some
+oddities from previous models that you do not need to
+repeat after the fact, which is why I encourage
+you, whatever fancy feature you use, to
+revisit your assumptions, and maybe sometimes even
+turn some things off. For example, if you want to know
+everything about my practices, all my memory is off. I think it's useless for me. It might be for you. It might not be. And the same applies for
+all these other features. And this is why you have this
+concept of minimalism that gains traction in the industry. And you have heard us
+saying a few times already this name of Pi, the
+agents harness that has almost nothing in it. It has a 200-word prompt, just
+four tools, and that's it. And it performs pretty well. And with all of
+that in mind, I want to recap some of the
+interesting developments that we had in terms
+of model training. So Afshine mentioned that
+in the first lectures, we mentioned the fact of
+training the model itself. And then based on
+a given model, you want to equip this system
+with the right prompts, with the right
+tools, so that it can perform actions and be
+performant in the tasks that you care about. So you have this harness
+optimization methodology and concepts like prompt
+hillclimbing that you can use. Now we have come back full
+loop, because in practice, these harnesses, they
+are oftentimes fixed. So you have a model. You have a harness,
+let's say a Codex, Pi, or whatever, that you use. And you do not necessarily
+have the ability to decide what's in it. So there is a new trend that is
+to retrain the model in order to fit the harness. So there is an interesting
+article by Hugging Face that I encourage you to look
+at if you're interested in it. And even taking
+it a step further, you could even think
+about jointly training both the model and the harness. So it hasn't been
+picked up just yet. But it's something that I
+expect to gain more traction. Now, we talked about agents. We talked about
+things that can do a lot of what you liked to do. So now you can think
+about the progression of all of these curves that
+are neverendingly trending up, and these models that
+get better and better. Sometimes, you work on
+fields that all of a sudden get into a revolution. Things that you didn't expect
+just are solved by agents. Like, for example,
+in the field of math, you see some long-standing
+problem that gets resolved. And you might wonder,
+OK, wait, what is my contribution in all of this? And this is a very
+legitimate question, and I think one that one should
+ask constantly these days, because you want to know where
+you can put your value in order to be additive with the
+system that is around you. So I would describe
+the space of feelings to be bounded by
+these two states. You are either, oh, wow, I'm
+being completely replaced, what is going on? Or, oh, it's so cool to
+have all these agents, I feel supercharged,
+I can do anything. And you might feel one. You might feel the other. You might feel a bit of both. But I encourage you
+to reframe your work in a way that gets empowered
+by these new tools. And that sometimes means
+re-thinking thinking about your own value. And there is this trend of
+AI plus x that is taking off. That is not saying
+it's me versus the AI, but it's me with the AI. So you have an
+increase of fields that take all of these
+advances to their benefit, like I showed a slide on
+math with revolutions. This is not people who didn't
+know anything about math that discovered these things. These were people who were
+experts in their fields. And they used these
+tools in order to distill their tastes into
+what they believed was right. And in each of our fields, we
+might see a bit of that as well. And I do believe
+that tomorrow will be shaped by very
+competent people who know how to use these tools well. OK, so we talked about
+hillclimbing in the past. So in practice,
+what does that mean? When you design
+an agentic system, you have a very simple setup
+that is the same everyone has. So you have some big
+black box in the middle with the prompts, tools, some
+model, and an input and output system. And oftentimes, the input is not
+something that you determine. So let's say you build
+a system for users. They will be the ones using
+it for a given purpose, so they are the ones that will
+dictate what fields to cover. So this is not something that
+you have necessarily a say on. The agentic system itself,
+we saw some methods that enabled to improve on
+the performance automatically. And more and more, there might
+be less need for manual tweaks. And then all of these
+prompts and so on are to be automatically adjusted. So your expertise would
+be on the output level, where for all of these inputs
+given as constraints, you can gauge, whether the output of
+an AI or the output altogether, what it should be. And then once you're very
+clear about what you want out of your system, you will build a
+constrained set of pairs-- input output, that the agentic
+system can hillclimb on. So I would encourage you to
+think about all the problems that you see in the
+world as evals problem. And then focus on what the
+output should be in order to distill your expertise. And when you look at the trends
+of task resolution with respect to time, we have
+seen that concept of x percent time
+horizon, where we look at the capability
+of models to resolve some task with a given human
+length x percent of the time. And we saw that trend was
+increasing exponentially. So what does that mean? That means that,
+as time goes, you can perform more and more
+tasks end to end without you needing to go
+through the details and micromanaging
+every part of it. You need to know the direction. So one mindset trend
+that I really like is to be ridiculously ambitious. So let's say you
+have a goal in mind. You might have your
+reflexes, because you're so good in your field,
+to go and then do each step as you would do. Let's say you train a
+machine learning model. You go and tune
+the model yourself. You find the best architecture. Maybe all of this
+can be delegated. And then you only have
+in mind your end goal. And then a great
+practice could be to think more and
+more about what you want at the end of all of
+this, and then focus on those. And a real-life
+description of this could be seen in the industry. So there is this startup
+called the Mirendil. And a few months
+ago, they mentioned that what would take teams to
+do has been done by one person, like the task of pretraining. And the result was
+competitive with the rest of pretraining models, which
+is an illustration of how powerful a competent person
+with strong intents can achieve. And looking still
+at the industry, you see all of these companies
+that are betting big on AI. If you look at the spend
+of all of these companies, they are in the
+tens of millions, maybe hundreds of
+millions of yearly spends, in these AI tools. You might wonder,
+is it worth it? I'm sure executives
+ask themselves that question every
+couple of days. And it's very tough to
+gauge productivity increase as a result of
+that, because we had seen lecture 7, this
+concept of Goodhart's law, where if you want to
+measure productivity, it's something that
+people could game. So if you measure
+lines of code, people will output a bunch
+of lines of code. So it's very hard. You could only track
+lagging indicators, maybe revenue for a company. But these indicators
+are not things that you can measure every day. So it's tough to see the
+immediate cause, consequence relationship based on a given
+AI pivot that you're making. So it's a tough field. But what we can do is
+look at our use of AI, and then focus into
+efficiency for a given task. So you have these
+Pareto curves that we had mentioned that are
+plotting quality versus cost. And I just want to
+emphasize one thing. This quality part is
+at the task level, because you might be tempted to
+measure that against, let's say, price per token. But it's not indicative
+of how efficient you are, because different models,
+different systems, have different token
+efficiency patterns. So this is a task-level
+study that you need to do. And I want to close this
+class by giving some pointers into what you can
+explore next if you want to stay updated on this field. So you have all these NLP
+venues that are usually trustable venues to
+get your news from, even though these
+days, sadly, they are plagued by the generation
+of AI-generated papers. So they all have
+their struggles, but they are still great. In terms of trending pieces
+of code that are about LLMs, you have Hugging
+Face's training papers. That is a good reference. And then you have, of
+course, industry blogs that are a good
+authoritative source of what is done in practice. And you have some great
+educators around it. But one thing that
+I want to tell you is that, when you look at
+the whole ecosystem at large, the pace of progress has been
+much quicker these days compared to just a few years ago. These days, you get a
+new model with a median of 10 days between models. And just a few years ago, you
+had 10 weeks in between models. So you had much more time to get
+accustomed to these new models and systems, which is
+why, if I had to give you one piece of advice out of all
+of these ways to get up to date, it would be to focus on
+these social networks, because they are great at
+conveying these new advances and surface things
+that do matter to you. So personally, I like
+to be on Twitter, as you have seen in these screenshots. But you have Bluesky, Mastodon. There are other communities
+that are worth taking a look. So it's something that
+I strongly recommend. And just an example of what you
+could benefit from following some ML communities-- so
+of course, model releases, you will be among the
+first ones to witness them. If you use coding
+agents, sometimes you have resets or other
+sorts of gifts that can be given to you as a customer. If you are not on
+these networks, you do not know why
+you have a reset usage, because all of these tend
+to be informed first. Also, one experiment that
+Afshine had briefly mentioned are those that you often see. For example, there was
+one interesting experiment where tweaking the
+activation of one neuron changed the personality
+of a whole LLM. That was, I think,
+pretty interesting. And then you might see other
+things that are inspiring. And of course, we
+have this cheat sheet that we had for the class. And we have updated it
+for this year's edition. And in the next few years, we'll
+try to keep it updated as well. And it's available in
+different languages in case you're interested. And taking a step
+back, Afshine and I were grateful to be able
+to come every Friday and discuss these
+topics with you. Thank you all so much
+for coming in person, and for following
+online and for asking all of these great questions. The quality of the
+discourse benefits everyone. And it was of huge
+value to the class, so thank you so much
+for your participation. And thank you so much for
+the great questions on Ed that we had. And in case you're still around
+in spring, as Afshine mentioned, we are teaching the vision
+counterpart of this class. And we would love
+to see you there. And our favorite teddy bear
+is coming to us one last time. And we wish you all an amazing
+holiday season and all the best. [APPLAUSE]

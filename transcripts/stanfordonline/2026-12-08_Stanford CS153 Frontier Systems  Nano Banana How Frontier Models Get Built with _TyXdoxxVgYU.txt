@@ -1,0 +1,968 @@
+Title: Stanford CS153 Frontier Systems | Nano Banana: How Frontier Models Get Built with Robert Riachi
+Channel: Stanford Online
+Published: 2026-12-08
+URL: https://www.youtube.com/watch?v=TyXdoxxVgYU
+------------------------------------------------------------
+We're super lucky to have
+them here Rob Riachi. Welcome. Yeah, thanks. [APPLAUSE] I've been really excited
+to have Rob come by. And we're really
+lucky because his work is pretty intense for him. Rob is a researcher
+at DeepMind and so hands-on keys-- when
+it comes to frontiers is as frontier as it gets. A few years ago, Rob had no
+background in machine learning. And he went from
+that, without a PhD, to helping create one of the
+most impactful omni models-- like frontier models that's
+come out in recent time called Nano Banana. How many people have
+heard of Nano Banana. There we go. Yeah. So Rob and his team of folks--
+of course, team effort, but I think some of the
+contributions Rob made there will go
+down in history. And so today we're
+going to go behind the scenes, day in the life,
+real-time, what's going on. You got a view of what's
+happening at DeepMind and Google from an infrastructure
+perspective when Amin came by. And Amin is responsible
+for putting all those TPUs on the board every quarter. But what happens to those TPUs? Who's using them? That would be Rob. So today we're going
+to go step by step. We've talked about the
+entire pipeline in general, but I think it would be helpful
+to talk about how Rob got here, maybe we start there. And then why don't we talk
+about the making of Nano Banana as a case study, and then we
+can go and talk about where you think the future is
+going based on learnings over the last few years, plus
+everything you guys announced at I/O last week. Sure. OK, let's get going. Rob, how did you get here? Yeah, so I did my undergrad
+at Waterloo and then I moved, I guess, to the Bay Area to
+work as a software engineer. And then I realized
+I kind of hated that. And then I wanted to
+reconsider what I was doing. And so I used to study
+ML in my free time, I guess, maybe in 2016. This was like way back when. And I had a friend who I was
+living with at the moment, and he was like you should just
+do the most fun thing possible. And at the time I was
+like, OK, I finished my interviewing rounds
+for another software job, but that was depressing. So I had-- I think I was
+like 24 or 25 at the time. And I was like, yeah, this
+is pretty mundane and pretty repetitive, so I was going
+to try something else. So he suggested that I
+go back into ML research or try and go back
+into ML research. And I thought
+about it for a bit. And I was like, this is kind
+of silly, I have no PhD. I have no background in this. I haven't worked in this,
+why would someone hire me? And then he convinced
+me to teach myself CUDA. So I spent-- I would work during
+the day and then-- this was work from
+home still, like COVID. So I would do a half day
+and then teach myself CUDA for the rest of the day. And I would spend my
+evenings doing that. And then I came across
+this book called how to build a ray tracing
+engine by one of, I think, distinguished
+engineers at NVIDIA. It's a really good book. You build like a whole ray
+tracing engine in like C++. And it's it goes through all
+the math and all the basics and I recommend it. And then I was like, wow, this
+thing is still kind of slow. So then I rewrote
+the whole thing, trying to use CUDA
+kernels is where I could and then on top of
+that applying, I guess, this super-resolution model. So I would like I kept
+trying to just push that further and further and so
+effectively then I would-- I had everything
+running CUDA, but then I would run it at lower frame
+rate, lower resolution, have again that I trained
+myself that would do super res on top of it. And that effectively
+replicates like DLSS. So if you ever play video
+games and whatever-- have a GPU in your computer and
+you're playing a video game-- you're not streaming
+the game 4K-- there's some software behind the
+scenes that's basically trying to do real-time
+super-resolution. And, at the time, that's
+what I tried to build. And then just the
+journey of building that got me closer to the
+confidence I needed to be like, OK, let me touch ML again. And I didn't realize
+it at the time, but CUDA was super
+valuable to have and I was very blessed
+by this one roommate. His name is Clive. He's very good. He does OpenAI's chip design
+now and so he's fantastic. And he pushed me to do that. And then I started looking into
+some of the open source stuff. So I worked a lot on-- I was inspired by, like
+Karpathy's nanoGPT, I think? NanoGPT, yep. Yeah. So I tried to make
+like a nano PaLM, which was Google's version of it,
+just like reading the paper. And then I also
+built, I gues, this-- I really went in the weeds of-- there was this guy at
+Georgi-- he made ggml. It's like-- Georgi Gerganov. Yeah, and it was this really,
+really hyper optimized LLM. And what I found
+interesting was just trying to take Whisper,
+which was OpenAI's model at the time for transcription,
+and make that real-time and run that on Apple silicon. So I was working a lot-- there's some random
+GitHub threads of me trying to debug
+performance of that on Apple silicon. So I think that was the gateway. And then I started
+interviewing with these places and I eventually
+joined DeepMind. But I think that's
+more or less it. So there's not much of
+a background at all. I guess I did computer science. And then I had a roommate who
+was just I was fortunate enough to push me to be like, oh,
+you should go teach yourself something that would
+make you invaluable. And, at the time,
+that was like-- he thought that was
+CUDA And he was right. And, yeah, I owe him a lot. And how did you go from joining
+to then shipping Nano Banana? Yeah, that's a great story. I guess-- so I guess maybe I
+can just give a small intro about what I've done. So I've been at
+DeepMind for two years-- two and a half years now. And then I guess I've
+worked on the Imagen 2 to Imagen 4 series
+of models via one. I've worked on, I guess, Nano
+Banana or Gemini native image and then Nano Banana,
+then Nano Banana Pro. I've worked on the
+world sim stuff, and then I've also
+just worked on Omni, and now I guess I work on
+code as of very recently. And I think the-- it's
+a lot for two years. I think it was an
+intense period of time and it still is an
+intense period of time. Everything ships
+really, really fast. But, I guess, I-- when
+I joined DeepMind, I was fortunate enough to join-- so I joined the applied team. I wasn't even a researcher. And I got to work with a
+really great set of people who were very patient with me. And then I also got to
+meet a lot of researchers and work adjacent to a
+bunch of researchers. But I was really focused on
+just getting the model out. So it's the researchers
+would train it, maybe I would
+distill it, maybe I would post-train
+it a little bit, and then I would ship it with a
+new capability or a new feature, and then I would ship that. And I was really focused on
+that applied side of things. And, at the time,
+I was still trying to become more
+involved with research. So I spent a lot of time
+working with some of the, I guess, GOATs of diffusion, you
+have Sander Dielman and Aaron van den Oord and all
+these people who are very, very strong researchers
+and who've basically been devoting the last
+decade plus of their lives to this research. And so I got to learn
+As a proxy through them. And then eventually, like
+at all large companies, some people come
+and some people go. And some people
+would leave and then I would just pick up their work. So I would like
+scramble and pick up whatever work I could get. And I ended up picking up
+some work to do distillation. And then I slowly
+moved closer and closer to working on pre-training. And then, at some point, this
+switch flipped in my head where it was like, oh, we're
+working on text-to-image, text-to-video. This is cool, but this
+is not what people want. The novelty of Midjourney
+at the time was like sick, but it was like slowly fading
+in my mind of, OK, text-to-image is cool, but what now? I don't want to keep
+re prompting the model. I want to just be able to take
+what I have and change it. And I think that pushed
+me towards thinking about, how do you focus on editing. And previously it was-- you had editing as broken
+up into, oh, here's style transfer, here's
+mask-based editing, inpainting, outpainting, you had all
+these discrete categories. And the motivation was
+really like, hey, we have these really large
+language models that have been trained on all
+text on the internet, can we leverage that to get some
+sort of generalized knowledge for media generation? And I think that's what
+was this aha moment. And there was teams already
+trying to do this in Gemini. And so I started taking the
+efforts and the learnings of, I guess, the media
+generation models and working with them more
+closely and pushing that, OK, now maybe the focus isn't
+image generation quality-- absolute quality,
+absolute performance, and image generation--
+but rather the focus is, what can we do? How do these models generalize? I don't need to
+explicitly train the model to do A if the model is
+trained on the majority of data that we have. And it should understand
+this is a red ball or this is the object
+that I want to change. And so I think that
+drove us towards, OK, let's go work on making
+it native within the LLM. And then, furthermore,
+let's focus on editing because that's where
+the use case shines. And when we did that,
+I think we did-- it's a really horrible
+naming scheme-- I think it was Gemini
+native image 2.5 flash preview, something
+ridiculous at the time. And it was really, really cool. And then a week
+later, OpenAI came out with their image model, which
+did the whole Ghibli thing and we got completely mogged. It was-- and it was
+really sick for a week because it felt like, oh, OK, we
+launched something before them. And in their credit,
+they were fantastic. They've like-- they always do
+really, really great research. And they're usually ahead. So like this-- we want
+to be first at something. And so when we launched
+that it was mixed reviews because
+everyone was used to the quality of the images
+being significantly higher. But we were focused more on
+the capability side of things. And that was a trade-off
+that we made at the time. And I think, going
+back, I might not have made that same
+trade-off, but it was a learning experience. I was like maybe a year in,
+at this point, doing research. And then I think the successor
+models, like Nano Banana model and the Nano Banana
+Pro really pushed that. So those were the ones where
+it's like, OK, I think-- in Nano Banana, the
+team took the same stuff from we were doing
+in native image and then pushed that and
+made the absolute quality of the model
+significantly better. Nano Banana was a
+really big leap. And then Nano
+Banana Pro was just like a leap across all
+capabilities in general. And so, at the time, I
+was involved, I guess, with the native image
+generation work. And then that was passed
+on and we did Nano Banana-- the first model that
+was called Nano Banana. And then after
+that, again involved in Nano Banana
+Pro, which became, I guess, the one that
+beat all the models by a huge [INAUDIBLE] jump. So I think that's the
+story of how we got there. And then there's been a lot
+of other projects in the way. I've worked on pre-training
+in Gemini as a result. Because when we did
+the native image stuff, it was integrating it directly
+into the model's training. So that involved a lot of work
+on the pre-training side, which involved not just
+multimodal but also, how do you train like
+a frontier model? I think at the time it was
+Gemini 2.5, Gemini 3, which were pretty big, I think,
+step function changes for us. So, yeah-- so I guess
+work across pre-training and I would say a lot of
+my work in the past year has been focused around, how do
+you pre-train at the frontier? That was a lot. And we will dive
+into questions-- are the questions piling up? OK, before we dive
+into questions, I think for people
+who may not be used to all of those
+things you just said, let's just work backwards from
+an example of a final project. Because the final
+project for this class is the one-person
+frontier lab, the idea being with the right tools
+and the right knowledge you can scale
+yourself infinitely. So pretend for a second
+you're in the class, you're working on
+a final project, you've got a week to go--
+when is submission deadline? No, we have two weeks. How many people have
+started on their projects? It's OK, you don't need-- all right, cool. So, step one, how
+would you start? Because one of the
+things you just said is you always-- if you
+noticed what Rob said is he kept wanting to push
+the capabilities frontier. In the previous era,
+like 10 years ago, if you wanted to build something
+new as a developer or a creator or software engineer, you would
+start with a user journey. You'd say this is
+the spec and here are the requirements of
+the product, like you do a product requirements doc. You notice he didn't do
+that, he just started with, what would be good for humanity
+to have as a capability generally? very different mindset shift. And then he worked backwards. Is that roughly-- is that
+a right kind of framework? I think-- so I think,
+in general, there's the more traditional
+style of research, which is here are the
+accepted benchmarks and I'm going to
+climb those and I'm going to push out something that
+is state of the art on those. And then there's the, I guess,
+a more modern mentality, which is I'm going
+to try and push what I think is the frontier. And I think you can see this
+in the other SoDA labs too. For a while, Anthropic was like,
+I'm going to just really focus on code and now it's a whole-- that was the most
+obvious thing to do. Right. But maybe a year
+ago that wasn't. And, to their credit,
+they did something similar where they're like, I'm
+picking a frontier that I'm going to continue to push. I'm going to ignore whatever
+benchmarks people are hill climbing at the time. If you think back a year,
+what were people climbing like LMArena, all these things. And they still did
+fantastic on those, but they were like,
+I'm really just going to focus on what I
+think is correct. So, yeah, I think there's
+two styles of research here and they're both important. But, yeah, I think, for me,
+the preference is always like, what would I like to
+see-- what would I like to put into the world. How much of sci-fi
+can I make a reality. I feel like that's always like
+a really cool question to ask. And-- OK, so that's step 1. You start off with,
+what is cool to make, what is a new capability that
+would be valuable for the world? Then step 2, you probably
+need some ingredients. How do you now
+organize a new project? What are the tools and so on? And, in particular,
+can you talk about what AI tools you use in the creation
+of the AI models because I feel like-- Yeah. --we don't talk
+about that enough, that one of the
+productivity drivers is itself the usage
+of the right tools at the right time in the right
+way to drive frontier progress. Does that make sense? Yeah, so I guess in
+relation to the class, I don't know what
+your project is. I haven't read the
+syllabus or anything, but I think the way I
+would approach it is really think about what eval
+I would like to climb, whether that's like an
+existing eval or something that I think that I
+can uniquely tackle. Even if you make it super
+niche, it doesn't matter. I would think about it from
+the perspective of, OK, there's effectively like
+three or four models out there per type of model. If you think of LLM or you
+think of media generation model or whatever and you have some
+idea of where they're good at and what they're bad at and
+you can construct something that you think would give you
+an edge-- so you can construct something that would
+allow you to be like, hey, I can do this very
+specific, niche thing better than all these models. And I think that's
+a really cool thing to do as a solo engineer
+slash frontier researcher and you're trying to
+compete against the big lab. It would be just pick one
+really niche thing because this is like scaling down your
+startup, if you think about it. A startup is doing this
+but within a sector. They're saying, oh, I'm going
+to be really good at PDFs or I'm going to be
+really good at whatever, some niche that a larger company
+would eventually want to acquire or they could branch out from. And this is like an even
+smaller startup in my mind, where it would be like,
+what would be the one thing? It doesn't have to
+be all PDF use cases, it could be just like one
+very specific PDF use case. Or it doesn't have to be all
+types of media generation, it could be like media
+generation, I don't know, for Hollywood movies filmed on,
+I don't know, 35-millimeter, whatever-- really
+film nerds want. But that's how I
+would approach it. I would pick this hyper-specific
+niche and chase after that. And then I would
+like broadly expand. OK, so pick the niche
+eval that you want to own, that you want to be
+state of the art on. Yeah. And it can be an existing one. It could just be a traditional-- I don't know, I really
+care about ARC like-- ARC ARC? Or AGI. ARC AGI. Sure, great. And then you need data. So you're inside the
+Google cinematic universe. You've got access to all this
+stuff like YouTube and so on. But let's say for a second
+you don't, now what do you do? Yeah, I think data is
+fundamentally a challenge. I think there is two types
+of data to think about. There's pre-training data, which
+is generally high volume and you can-- you're willing to
+accept a drop in quality for just high volumes of data. What do you think of when
+you're doing pre-training? You're building a really
+large interpolation machine. You're basically saying, I'm
+going to throw as much data as I can at this
+thing and I'm going to allow the model to attempt
+to model that data distribution. It's going to try and
+figure out in some space how to relate all those
+data points together and a way to fit that
+data distribution. And then how it interpolates
+between those two or extrapolates outside
+of that data distribution, that's up to the model. But, ultimately, you
+want to model as much of the world or the space
+that you want that matters. And then there's, I guess,
+post-training data, which is really, really
+high quality data. And for-- I'm super simplifying
+post-training right now, I'm not even assuming
+RL, I'm literally just thinking like you have a
+supervised fine-tuning stage. And that one would be
+really high quality data that would be like-- I would literally sit there and
+I would go through all that data by hand, even if it's
+like 3,000 examples. I would just go
+through it by hand. It's not that hard. But for pre-training, I think
+it's just more about volume. And for pre-training. I would be thinking
+about, OK, whatever corpus of data that I want,
+whether it exists online or I have to figure that out
+myself, I would be thinking about, OK, what are ultimately
+the most important thing is checking your data. And that doesn't mean
+just like, oh, checking-- I'm going to open
+like a zip file and I'm going to look at a
+couple examples of my data and spot check it. That means you should be
+looking at the thing that goes right before-- like the
+bits that go into the model. Right before it goes into the
+model, what is the model seeing? So that involves you like
+going through your entire data transformation pipeline and then
+putting a breakpoint in Python or whatever you
+want and literally looking at the float
+values and seeing like, OK, if I reconstruct this
+tensor, what does it look like? Does it actually still
+look like the data that I imagined when it
+was going through my data preparation pipeline? So for pre-training, you can
+subsample and spot check that. And then in post-training,
+you just go through by hand. You should just
+like-- you should know every example, more
+or less, for this class at this scale. You should know, more or
+less, every example that's going into post-training. OK, so you did-- we picked the
+eval, picked the data, which-- and then post-trained it with
+some really quality high-- so the most finely
+crafted samples and now you've got
+some capability, but it's not good enough. It's a V0. What do you do? I think you really
+need to play with it yourself and understand it. Like there's this-- if
+you think about what state of the art meant 15 years
+ago versus what it means today, maybe 15 years ago,
+you had a small group of people who would define
+what state of the art is. They would construct these
+benchmarks and they would say, we are researchers of this
+field, and we're going to say, this is the golden benchmark
+that we should be hill-climbing, and this is how we'll
+accept submissions and we won't accept submissions. And then compared to
+today where it's like, just put your model on
+Twitter or whatever or X, and see what the public
+perception of your model is. And it doesn't
+really matter what you say your benchmarks
+are, it matters what the world thinks of you. Like you could say, I'm solid
+at this, I'm solid at that. But at the end of
+the day, people are going to try the model,
+and they're going to say, this model sucks. All this to say need
+to try it yourself. You should ask other people
+in your class to try it. You should ask your
+friends and family to try it, however possible. Even if that means,
+here's my laptop, I'm not hosting
+anything for you, here's my laptop, type something in. Just like, what would you type? And you'll actually
+realize that at least I do, is that I'm really bad at
+prompting the models I train. I'm not a really
+creative person, I'm definitely a
+better researcher than I am a prompt engineer. And just getting a sample
+of all the different ways people would use it
+is super helpful. So I really focused
+on capabilities, like when we did the
+Gemini native image models. And what I realized is that,
+when this model was out and people were using
+it on X/Twitter, people were way more creative
+than I could ever think. I was like, oh my god,
+people are coming up with things that they could
+do that I didn't even know were possible. If you asked me if my
+model could do this, I would be like, no. And then people were figuring
+out ways to make it happen. So all that to say, ask other
+people to try it as well, and then play with it
+yourself and figure out, hey, where do I think it falls short? And then also just
+look at the evals. Let's say you're running
+a benchmark or whatever, an eval bundle or
+something, you just need to look at what
+your model is doing, and you need to attribute
+that behavior back to data. Either it's data that you can
+attribute back to post-training, because you've now
+allegedly memorized all the examples in
+your post-training set, or you need to figure out if
+the model is extrapolating and it just has no idea about
+this at all in pre-training. So I think there's no magic
+answer here, but the answer is, if you've done
+your due diligence at every point of this
+process and you figured out, hey, I've looked at the
+inputs into my pre-training, I know pre-training
+metrics that I care about continue to improve over
+the course of pre-training. I know all the examples that
+are going into post-training. I should be able to attribute
+the specific behavior or the failure mode to
+either a lack of data in my post-training, because
+it's just not refined enough, or my model can't do
+this thing at all, and it's just not in my
+pre-training distribution. And another thing you can
+do is just try your model at different stages of training. So it's like you can just try
+your model after pre-training, and see, even if it's
+not exactly formatted, if I do a minimal fine-tuning
+stage just to do formatting, does the model
+actually recognize what can the model pick this up? And you can obviously do
+more advanced things, too. You can try to do fuzzy searches
+over your pre-training data to match the eval example. Obviously don't hack your
+evals, but you get the idea that if you're trying to
+hill-climb a capability, you want to understand why
+the model isn't able to do this in the first place. And either that's just like you
+don't have the data coverage, or your post-training
+hasn't refined it enough. So he said two things there
+that I don't want to get lost. One, he said, have
+each other try it. Secret sauce. Each of you sitting
+here on day one, if you can convince everybody
+else in CS 153 to try it, you already have 500 users,
+pre-launch, doing post-training with you. You guys understand? And then the second freebie
+for you guys is Mike and I have been assembling for
+you guys a secret deployment sandbox called Discord. The last four years, every
+alum of this class and everyone following along, is in
+that Discord server. How many people
+are in the Discord? You're all in the
+Discord server. How many members do
+we have in there? Do you know? 6,000. OK? Sometimes the answer is
+right in front of you. Just use it. So if you need help and you want
+to deploy in the Discord server, you want to talk to
+each other, use it. Reach out to us. Ask for help. And then you've also got a
+broader crew in your own sandbox to experiment with high
+quality people called Stanford. I think there's how many people
+on campus these days, 16,000? 18,000 people of the world's
+smartest people sitting right here. You got no excuses. You've got more access to
+more high-quality people, to try out your final projects,
+your agents, or whatever it might be, to push
+the capabilities frontier for humanity. Then Rob has inside of Google,
+because he can't get 18,000 people to care
+about what he does. Am I? That's probably right. OK. I think very few people cared
+originally when I was like, oh, I can edit images. Everyone was like, why
+are you doing that? Secret weapon. It's early guys. A lot to do. So now, last step. Now, you've got the
+capability, you've tried it out with
+your friends, it's starting to look more and
+more state of the art. Can we talk about
+deployment and how you get the continuous
+feedback loop going on context? Yeah. I mean, this is a
+really impossible thing to do as a sole individual. There's many people
+involved in this, whether it's deployment or
+keeping deployment alive. Infra is you generally only
+hear about it when it breaks. There's so many people who
+are involved in this process, but I think to
+really simplify it, it's just get in
+the hands of users, collect feedback, and iterate. And you just do
+that enough times. And you have this
+pseudo RL loop, where you're kind of
+the agent in this sense, and you're getting the data,
+and you're filtering it because you're going
+through it yourself, and you're doing another
+round of training. You're literally getting
+data from your environment. But your environment
+is real users here. So, I think that's
+how I think about it. Effectively, when we had
+this model, we deploy it, Google announces it, and then
+I'm sure a bunch of people try it. Whether that's a good
+thing or a bad thing, we're very grateful
+that enough people would be willing to even try it. You actually realize that
+the worst thing you can do is just launch
+something and then no one cares, because
+that's the hardest thing. But at Google, we
+have this benefit of, everyone's going to
+try it, everyone's going to want to give an opinion
+about it, which is great. But then that's when you
+start figuring out two things. One, people are really creative
+and they will try and jailbreak your model in ways that you
+probably couldn't even think of. And then two, you
+can either choose to accept the feedback that
+your thing sucks and you can make it better, or you can
+just turn a blind eye to it. And I think a lot of
+the times it's like, just take it at face value. More or less, most people are
+giving you feedback and saying, this thing is bad. It's not a personal attack on
+you, it's just more of a, hey, this could be improved, I
+think this thing is bad, even if someone tells
+you this thing sucks. And you just collect
+a list of them, and then you create
+a new eval set, of, OK, these are failure
+points for my model, I'm going to not
+hill-climb this eval, but I'm going to
+just keep it around. And I'm going to
+hill-climb my other evals, but then every once in a while,
+I'm going to spot check this. And I'm going to see
+how well I'm doing. And then that
+effectively gives me a measure, some delta of,
+how well am I capturing what my users actually care about? And if I'm not
+capturing that, then I should probably be
+reassessing all the things that I'm hill-climbing
+in the first place. OK. So let's say you've now Hill
+climbed to the right place. Now you've deployed,
+millions of people are using your Nano
+Banana, and now you're getting more and more data
+around that distribution, because now when you have a
+user base using your product, you can start to do not
+just PDFs, you can start to do marketing collateral
+or research papers or whatever it might be. But now for a second, let's
+take you out of Google, and now you're in this class. And you know this is
+going on inside of Google, instead of Anthropic,
+and the models are voracious at eating
+anything within distribution. And you don't want
+to get eaten up. So what do you do? I think you really
+focus on your users. I think at the end
+of the day, that's the main advantage you have. It's like you're
+a person and you have this interpersonal
+connection with your users, and you can be like,
+I will fix that. Versus, I imagine you tweet
+at Google and you say, oh, can you fix this thing? You're like, I'm
+praying that someone's going to fix this thing
+somewhere down the org chart. And for more or less,
+we do and we try to. I have to put that
+disclaimer out there. But I think that's the advantage
+I would have in this class. It would be like, you can
+actually show that you care, and you can iterate
+on it, make it better, and then go back to the same
+user and be like, try it now. And I think that compounds. And I think it compound-- I'm not a startup
+person, but I would imagine that the
+loyalty you demonstrate through these
+interpersonal relationships with your initial customers
+or the initial people you try with these models, will stick
+around far longer than anyone else, and they will give you
+the most useful feedback. These are like your
+power users in a sense. And you could-- companies
+probably pay a lot of money to get really high
+expert power users. What advice would
+you give them if you were their roommate so that
+they could become invaluable? Oh, God. I think it would be to
+really master utilizing a lot of these AI tools. So it's not
+necessarily just like, OK, go learn this
+programming language and you're going
+to be better than or you're going to be more
+useful than most people. Now, it's really a function of,
+we have all this technology, how do you actually
+utilize it effectively to bootstrap yourself
+and learn things? I guess that would be my advice. It would be literally
+like, oh, you don't have to be
+super agentic-pilled and go out of your way to
+have 20 subagents going on at all times. But it would be like, you
+need to be able to have this iteration loop. And it's like that-- OK, I know nothing
+about a subject, I need to be able to go from
+knowing nothing about a subject, to knowing instantly how I
+can learn the bare minimum. And then going from
+that to knowing how I can become a little
+bit better, closer and closer to a subject matter expert. So I think, unfortunately, I
+don't have an answer for you, that's just go
+learn CUDA, but it's more so like you really need
+to just become more AI native, and you need to rather
+than holding yourself back and thinking
+about-- let's say you were to start a new project. I think a lot of people
+who are really smart do this thing
+where they're like, I'm going to learn everything
+about this project, and then I'm going to
+go and build this thing, and I'm going to understand
+everything from the ground up. I actually have the complete
+opposite philosophy. Just jump in, try and build it,
+go breadth first and then go super deep when you want to. So you're always going to hold
+yourself back in my opinion, by waiting, to try and
+understand everything first, realize that
+in this day and age, you don't actually have to
+understand everything first if you utilize the right tools. And so just jump
+into it, know what tools are valuable and
+stay on top of things, and then just learn to build. I guess having
+agency or building up a self-worth of some
+level of agency, and this mental
+model that regardless of what is in front of me,
+I'll be able to teach myself, or I will be able
+to move past this. That's the advice I would give. I'm sorry that's not
+probably as technical as-- but if I think of
+something, I'll let you know. The question is
+like, do you think about pixel space
+representations or more like abstract high level
+representation of data modeling, and what you give to the model? I think that's a
+really great question. I also think that it depends. So I think in a
+compute-finite world, what I would do is I
+would probably approach it from the abstract representation
+because at the end of the day, yeah, if my model doesn't
+necessarily need to understand the texture of a chair
+to know that it's a chair to be able to sample
+on some policy and figure out the next
+action, then I don't care about the texture of the chair. But in the infinite-compute
+regime, why not? If I had enough
+compute to model this-- the only benefit of these
+abstract representations is that they're simplified
+representations that make it easier for the model to learn. Maybe you could argue that
+the model would pick things up faster in the
+abstract representation, because it's not spending
+flops trying to figure out this is a texture, versus this
+is low frequency structure, versus this is high frequency,
+and this is a texture. But I don't necessarily
+think one is right or wrong. I just think that in the
+world that we are today, you can get away with this
+really abstract representation, and that's great. But at some point, if you
+want to build something that will effectively
+mimic a human, there are points in our
+decision-making process when we're interacting
+with the world around us, that we do
+rely on things texture. Or we do rely on these, less
+abstract representations of the objects. And I think that's
+where I would say, OK, I would definitely
+want to model that. Like if I had enough compute
+and I had enough time, I would model that. In the world where I'm
+strapped on compute, and I'm trying to just maximize
+my output on some specific task, I would probably not model that. Yeah, I think again, it's
+both-- it's definitely like he's not incorrect. But he's also-- it depends. I think it's noise in the sense
+that if the only thing that I'm measuring is, can I
+pick up a water bottle? It's definitely
+noise in that regime. You're wasted flops
+on things texture or what wood is this
+table or what color. Stuff that is irrelevant. But it depends what you're
+trying to model effectively, is what I'm saying. Like if I'm trying to
+build a humanoid that's going to interact
+with everyday life and it's going to
+know how to interact with my cat versus
+my child or whatever, and it's going to know how
+to pick things up or interact with things, I don't know, the
+dumbest thing I can think of is a robot that's
+going to do my laundry. The robot should know the
+fabric of the material that it's holding. But if I'm literally
+in a lab, and I'm like, I really just want
+a robot that can operate on these set of
+actions, and move these balls or understand the physical
+world around it, yeah, it's complete noise. For that specific subset
+of tasks, it's noise. In the infinite data,
+infinite-compute world, I would definitely want to
+model, everything that I could. That's an interesting question. The question was, how do you
+see the role of philosophers evolving in frontier AI
+over the next few years, given DeepMind just
+hired somebody? I did not know that, but
+it's a great question. Yeah, I think that's
+a great question. I think at its core,
+this technology is going to impact more
+than just researchers, and we will want the opinions
+of as broad of a set of people as we can. I don't necessarily think
+hyper fixating on just, we just want more
+philosophers, versus, we want people who are from
+almost-- like we want experts from almost every
+field working with us. If this technology is
+supposed to actually build superintelligence or
+move towards building superintelligence, we
+definitely are not like-- I would not, at least,
+claim to be the smartest person in chemistry, so why
+would I not go to an expert? In the same way that if
+I'm thinking about these really complicated-- if I was to be thinking
+about really complicated philosophical questions, about
+like what happens post-AGI, I would probably
+defer to an expert, or at least get the
+input of an expert. So I think these
+roles are important. And I think that
+them just being-- if I was in charge, I would
+not stop at just, oh, we want to hire experts
+in philosophy, I would hire experts
+across most domains. I want to piggyback off that
+question for a second, which is, one of the things about
+machine learning is you start with an eval and then you
+let the system kind of evolve to hit that eval. One of the downsides
+of that approach is if you get the
+eval wrong, and you let the technology evolve to
+hit that eval, but by the time it hits that eval and you
+realize it's the wrong eval, it might be too late. In the case of many
+technologies in the world, in the history, often the second
+and third order consequences of a particular
+technology's rollout, don't become legible to the
+world until it's too late. What have you learned
+about the right way to reason about the
+second and third order consequences of putting a
+new capability out there in the world? And what is a
+framework that goes beyond pure
+capability, and reasons about the impact
+of that capability in a way that doesn't
+then prevent you from continuing to
+improve the frontier, like keep progress going? Does that make sense? Yeah, that makes sense. It's a very difficult
+question to answer. And I specifically rely on a
+lot of subject matter experts who are not
+necessarily in charge of training the
+models, but people who are thinking about the
+societal impacts of things, like safety,
+societal impact, etc. And I try and work
+with them on that. So from a model
+training perspective, I think about it
+like, how do I build, I guess what I think is
+the most capable model? But within reason. I'm usually talking with them
+very early on in training and figuring out, what
+should I be conscious about? Like what should
+I be looking out for if the model
+starts doing this, that I should be careful about
+exactly what data I'm training on, etc.? And I think ultimately
+having this kind of feedback from people who are
+knowledgeable about one, safety, and two, the economic impact of
+the things that we're building, is very critical. At the end of the
+day, researchers have a very narrow view. It's just like, we know
+how to build something and we know how to
+hill-climb an eval, or hill-climb a set of evals. But thinking about
+these second-order and third-order
+consequences, usually involves us thinking
+about it and one, speaking with as
+many people as we can who are experts in
+the field, and then two, thinking about it over
+extended periods of time. And if you think
+about it, research is kind of compressed,
+like research timelines are very compressed at the moment. It's this race to who can spit
+out the next best model faster than the rest. So these two things
+are kind of at odds. But that's probably
+why it's even more important to continue to hire
+people who are continuously thinking about these things,
+and involving them as part of the research process. Because context switching
+between research towards, I don't know,
+trying to figure out how the second-order and
+third-order impacts, my time is probably-- like my
+focus being split on both is probably not as
+valuable as someone who's an expert giving
+me advice, and saying, we shouldn't be doing x or
+we shouldn't be doing y. So I tend to just
+rely on people who are a lot more knowledgeable
+in these fields than me. The question is, what do
+you see as the role of RL in improving frontier
+capabilities? That's a great question. I think it's effectively one
+of the most important things at the moment. This is no secret. I think to any
+researcher in the field, RL is probably one of the
+single-most important parts of the pipeline. Arguably, most labs are
+even saying now that-- I think this is
+Anthropic, OpenAI, even I think a
+bunch of other labs, are saying they throw as much
+compute into post-training in RL as they do pre-training. RL has this nice property of,
+you have this trade off of, I don't need to have
+the exact data that I want to model a
+distribution, I can actually explore the environment
+and pick things up. That comes with tradeoffs. That comes with, is the model
+going to learn how to cheat and game my metrics,
+my benchmarks? The environments I have and the
+data that I've collected for RL, is that sufficient
+enough of a distribution to actually teach my model
+anything novel that it doesn't already know in the other
+post-training stages that I've done? RL is hard. But at the end of the
+day, it's probably one of the single most important
+things, other than pre-training at the moment. Real time is tough. I think DeepMind has
+this, we have Genie, and that that's a
+real-time interaction, like real-time video generation,
+environment generation. And real time is
+extremely difficult. Just from a modeling perspective
+and an infra perspective, I think we'll get there for
+sure in the next, probably before end of year probably,
+at the rate that we're moving. But I think at the
+end of the day, the real-time aspect
+is very difficult. You have to think about, what
+does it mean to be real time? Does it mean I'm
+generating assets that the user wants or frames
+at a specific speed that is faster than the
+user can perceive them? So it's basically the user
+is asking for the thing I need to be generating it. Or if I'm pressing a key and
+moving around in a world, I need to be
+generating that world, either speculatively
+faster or I need to be able to just
+do it fast enough. And inference on current
+LLM architecture, it's more or less solved in the
+sense that people have gotten really good at deploying these
+things really, really quickly, but doing that in terms of a
+multi-modal aspect is actually really hard, because I'm not
+just generating a single token, you can imagine I'm generating
+the pixels that are needed for a full 1080p video
+or an actual asset. So I think that's
+the challenging part. The challenging part
+is that you have to actually output
+significantly more tokens to actually be able to
+represent what the user wants, versus in text format, we
+can stream them back to you. If we stream them back to
+you at a specific speed, it feels real time. Whereas, in media
+generation, it's like, if I give you back a frame,
+and then it buffers, and then I give you back another frame,
+it just looks my video is laggy or it's just not a
+great experience. So you actually need to be able
+to generate several frames fast enough, so that the
+user can continue to watch as you're generating. So it's purely, one, how do
+you train a model that's just as good as the other
+frontier models, so people will still want to
+use it, but it's servable? So there's this tradeoff
+of, obviously, I can make the best
+model, but that might be a bigger model,
+trained on more data, and it might be more
+expensive to serve. But I need this sweet
+spot of thinking about, how do I make the model servable
+while also making the model usable? I think the answer
+to that question is, we are positioned in a
+really long-term front, thinking about science first. And I think the benefit of
+that is that we have all disaggregated data from the past
+years, so spending time on this. AlphaFold was a
+really good example, I think, of what's to come, of,
+once you have all these fields, like I was talking
+about before, and you have experts in all
+these different fields, giving them an LLM that
+effectively scales, and they can just
+plug their data into. And they just have to think
+about if I take my data and I have some architecture
+that just works, it can take anything
+in and do anything out. I can model the distribution
+that I care about modeling, and then I can apply it in
+a novel way to my field. So I think that's probably
+the really exciting thing. When we talk about
+Omni, for example, it was like, oh, video
+editing, video generation, but at its core, what is it? You can do anything. And I think that's
+kind of like having this architecture that you can
+throw data into arbitrarily and you can model
+whatever problem you want, whether that's biology,
+chemistry, video generation, etc. So I think we're moving
+in the direction of this. And I think over the
+next one to two years, it'll be rapidly-accelerated. Great question. The question was,
+you're post-economic, you could do anything you
+want, just for the fun of it. What would you do? Guys, I'm at my desk
+like 18 hours a day. Jokes aside, I think I would-- I guess in the sense that-- I need to take a step back and
+think about things in terms of what would I spend my time. These aren't things that
+you answer on a whim. These are things that you
+think about very deeply. But I think if I had
+to answer, I think I would try and figure out-- I would probably be working
+on something energy-related I really think about, could
+we commoditize energy? Could we make energy more
+available to everyone just in general? This is maybe too sci-fi,
+but having this large scale goal of moving towards
+a type 2 civilization, or making an
+abundance of resources that people consume
+in their daily lives. I guess just to
+improve humanity, I would probably take
+it from that angle. The media generation stuff and
+the LLM and the code generation stuff is cool, but I would
+probably work on something that. The question is
+about how should they think about the architectures
+of video models, world models, diffusion, visual
+reasoning models. OK. So I think generally, one thing
+that you won't necessarily learn until you work
+at a frontier lab, is you'll think about things
+from the perspective of, how do I make
+something that works? Versus, how do I make
+something that scales? And thinking about scale
+is actually very different than thinking about
+how you make something work in the short term,
+because in the short term, what you're thinking about
+is, how do I stack-- compute efficiency wins. How do I stack things that for
+the same fixed flop budget, give me increased results? So if I plot things IsoFLOP,
+what I would want to see is I would want to see whatever
+eval that I'm climbing or metric that I'm climbing
+actually increase for a fixed amount of flops. But what you're
+doing is effectively you're trying to measure
+this relationship of saying, OK, within a narrow flop regime,
+within a smaller flop regime, do people understand
+what I'm talking about or I can break it down further? Basically, for an
+effective amount of compute throw out a problem, can
+you improve the benchmarks you care about. So how much more could
+I improve the benchmarks that I care about while
+fixing the amount of compute? But what you should
+actually be thinking about if you're trying to build a
+world model, in my opinion, is thinking about as
+we continue to scale compute, in the forecast of
+compute, what should I be doing? And generally, things that
+are complex, kill scale. So the things that
+scale the best are the things that
+are the simplest. And that might not be
+representative of what you see at low flop regimes. But generally, what you do
+is when you stack complexity and you train a
+model, that works. But then when you try and
+make that model bigger and you train it for longer,
+at some point it breaks down. And you have to go and bisect
+why that's breaking down. And thinking about things when
+you're- once you're at a really large compute budget and you
+can't afford to make a mistake, bisecting becomes really
+hard, because you can't rerun the thing, and it's really
+hard to reason about, what part of my network
+is breaking down at scale? So generally, my answer
+to you is the architecture doesn't necessarily matter. Every lab is probably
+doing something slightly similar, slightly
+different, some variant, some different flavor. But at its core, do you
+have something that scales. And the way to
+think about that is as I train the same
+thing on some-- if I have some architecture, and I
+make it bigger and bigger, or I scale it with some design
+rule or design philosophy that I have, and I
+throw more flops at it, what does the trend look like? I mean, you can think about this
+from a chinchilla perspective, so the Chinchilla
+paper where you try and model this relationship. But at its core, the
+important question is, if I have a
+model architecture and I want to test
+it, I'm not just testing it at that one size. I'm testing it
+across sizes and I'm testing it across flat
+budgets, and it also matters what I care about. If my design constraint
+is that I'm serving bound, it's like I need
+to be able to serve this thing with a
+specific amount of QPS to end users externally, that's
+completely different from if I'm flop-bound. If I'm thinking like, oh, I
+only have these whatever, B300s, B200s for a month,
+that's very different. Because in the flop
+constraint case, I would probably just train
+the best model that I could, and I'd be I'm just going to
+train the biggest model that I can on the most data that I can,
+and that's just going to work. But in the first case,
+I would probably just overtrain a model longer, like
+I would train a smaller model and train it longer. So I guess my answer to you is,
+if you envision that these world models would be
+really large, trained on massive amounts
+of compute, then doing the thing
+that scales the most is probably generally
+the best architecturally. The question was,
+what differentiates an extraordinary
+researcher versus one who's not in a world
+of superintelligence? I'm actually pretty
+optimistic, I know I have a lot
+of other researchers in the field who
+are very pessimistic about the researcher's role
+post-superintelligence. I think it's going
+to be awesome. I think from a
+fundamental perspective, you'll just end up
+back to the answer that I gave earlier, which
+is, you'll want to learn how to work with it more. So it's like, right now,
+we have these tools, but in general, if you
+have some model that is in and of itself
+superintelligence, you would just be working
+with it more frequently. You would still be-- I guess, the way to think
+about it in my mind, and maybe this is naive, but
+it's like, you have a car, and the car keeps getting
+better and better, and then maybe you
+have autopilot, but you still want to
+tell it where to go. And at the end of the day, even
+if it's super intelligence, and you tell it, oh, go figure
+out this novel breakthrough, it's like you need
+to guide the thing, or you would want to
+be the one guiding it. And I think being
+able to guide it comes from a place of passion. It's just literally
+like, oh, I'm very passionate about
+pushing this novel frontier, and I'm going to work with
+this agent or assistant or LLM or whatever to pursue this. So I think my view is that the
+researcher's role will evolve from maybe not writing
+code, but iterating back and forth with the
+superintelligence in an area that is
+meaningful to the researcher. So I think figuring out
+what is meaningful to you, figuring out how to use these
+tools, and then in the interim, figuring out how to
+do good research. All right. On that note, thank you, Rob. Yeah, thanks.
