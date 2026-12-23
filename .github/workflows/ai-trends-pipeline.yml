@@ -28,6 +28,11 @@ on:
         description: "Optional YouTube/X link(s) to summarize, space-separated. Blank = normal channel sweep."
         required: false
         default: ""
+      verify_only:
+        description: "Verify Claude subscription authentication only (no transcript processing, Git changes or email)."
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -39,7 +44,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-claude:
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_only == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: none
+      actions: none
+    steps:
+      - name: Validate Claude subscription token configuration
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          case "$TOKEN" in
+            sk-ant-oat?*) ;;
+            sk-ant-api?*) echo "::error::CLAUDE_CODE_OAUTH_TOKEN holds an Anthropic API key. Replace it with the subscription token printed by 'claude setup-token'."; exit 1 ;;
+            *) echo "::error::Set CLAUDE_CODE_OAUTH_TOKEN in this repository's Actions secrets to the subscription token printed by 'claude setup-token'."; exit 1 ;;
+          esac
+
+      - name: Verify Claude subscription authentication
+        uses: anthropics/claude-code-action/base-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          claude_args: '--max-turns 1 --tools ""'
+          prompt: "Respond with exactly OK. Do not call any tools or access any files."
+
   pipeline:
+    if: github.event_name != 'workflow_dispatch' || inputs.verify_only != true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -300,8 +333,8 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
           if [ -z "$GMAIL_APP_PASSWORD" ]; then
-            echo "no GMAIL_APP_PASSWORD — cannot send failure alert"
-            exit 0
+            echo "::error::GMAIL_APP_PASSWORD is missing; unable to send the failure alert."
+            exit 1
           fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat > alert.txt <<EOF
@@ -315,4 +348,4 @@ jobs:
           expired or exhausted proxy credentials, or YouTube blocking the
           runner IP during the fetch step.
           EOF
-          python send_email.py "⚠️ aitrending pipeline FAILED" alert.txt || true
+          python send_email.py "⚠️ aitrending pipeline FAILED" alert.txt
