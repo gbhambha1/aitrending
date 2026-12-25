@@ -1,0 +1,36 @@
+name: SMTP authentication diagnostic (no email)
+on:
+  push:
+    branches: [diagnostics/smtp-auth-2026-12-24]
+    paths: [.github/workflows/smtp-auth-diagnostic.yml]
+permissions:
+  contents: read
+jobs:
+  smtp-auth-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Authenticate to Gmail without sending
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import smtplib
+          import ssl
+          from send_email import FROM_ADDRESS
+          password = "".join(os.environ.get("GMAIL_APP_PASSWORD", "").split())
+          if not password:
+              raise SystemExit("Actions secret GMAIL_APP_PASSWORD is missing or empty.")
+          try:
+              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30, context=ssl.create_default_context()) as smtp:
+                  smtp.login(FROM_ADDRESS, password)
+          except smtplib.SMTPAuthenticationError as exc:
+              raise SystemExit(f"Gmail rejected SMTP authentication (code {exc.smtp_code}).") from None
+          except (smtplib.SMTPException, OSError) as exc:
+              raise SystemExit(f"Unable to complete SMTP authentication ({type(exc).__name__}).") from None
+          print("Gmail SMTP authentication succeeded. No email was sent.")
+          PY
