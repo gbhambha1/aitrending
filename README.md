@@ -175,7 +175,9 @@ Settings → Secrets and variables → Actions → **New repository secret**
 | Secret | Required | What it is |
 |---|---|---|
 | `CLAUDE_CODE_OAUTH_TOKEN` | Yes | Claude subscription token (`sk-ant-oat...`) printed by `claude setup-token` |
-| `GMAIL_APP_PASSWORD` | Yes | Gmail **app password** — 16 characters, *not* your normal password |
+| `EMAIL_FROM` | Yes | Dedicated Gmail address used for SMTP login |
+| `EMAIL_TO` | Yes | Dedicated Gmail inbox where the digests and alerts arrive |
+| `GMAIL_APP_PASSWORD` | Yes | Gmail **app password** belonging to `EMAIL_FROM`, *not* your normal password |
 | `WEBSHARE_PROXY_USERNAME` | Either this pair… | Webshare **Residential** proxy username (Proxy → Settings) |
 | `WEBSHARE_PROXY_PASSWORD` | …or the key below | Webshare Residential proxy password |
 | `WEBSHARE_API_KEY` | …or this alone | Webshare API key — exchanged for the proxy credentials at startup |
@@ -188,31 +190,24 @@ Claude runs on a Claude subscription through **`CLAUDE_CODE_OAUTH_TOKEN`**, so t
 and no separate API bill. Generate the token by running `claude setup-token` in a terminal with
 Claude Code installed. It lasts one year, and the same token can be saved in more than one repo.
 
-### The Gmail app password
+### Dedicated Gmail for pipeline mail
 
-Mail is sent **from and to `gbhambha@intelliai.net`** — that address is the default for both in
-`send_email.py`, and SMTP logs in as it.
+Create a dedicated Gmail account for pipeline mail. Set both `EMAIL_FROM` and `EMAIL_TO`
+as repository Actions secrets to that account; do not put either address in source code.
+If you want mail in your everyday inbox, configure automatic forwarding in the dedicated
+Gmail account after verifying the forwarding address. The everyday address does not belong
+in this repository or its Actions secrets.
 
-> ⚠️ **Generate the app password while signed in as `gbhambha@intelliai.net`.** The SMTP login
-> address and the app password must belong to the *same* Google account. An app password created
-> under a different account fails with `535 BadCredentials` even though it is perfectly valid —
-> and being signed into several Google accounts at once is the usual way this goes wrong. Check the
-> account switcher before generating.
+1. Sign in to the dedicated Gmail account.
+2. Enable 2-Step Verification through Google Account → Security.
+3. Create an app password at https://myaccount.google.com/apppasswords.
+4. Save that app password in the repository's `GMAIL_APP_PASSWORD` secret. The script
+   tolerates Google's display spaces.
 
-1. Sign in as `gbhambha@intelliai.net`.
-2. Google Account → Security → **2-Step Verification** (must already be on).
-3. **App passwords** → generate one for "Mail".
-4. Paste it into the `GMAIL_APP_PASSWORD` secret **with the spaces removed** — it should be 16
-   lowercase letters, no digits.
-
-`intelliai.net` is a **Google Workspace** account, so app passwords additionally require that the
-Workspace admin has not disabled them.
-
-To send somewhere else, set the `EMAIL_TO` / `EMAIL_FROM` environment variables — but note that
-changing `EMAIL_FROM` means the app password must belong to *that* account instead.
-`send_email.py` prints `SMTP login as: <address>` before connecting and warns if it is sending as
-anything other than `gbhambha@intelliai.net`, so a mismatch shows up in the run log rather than as
-an opaque 535.
+The three email settings are mandatory; neither digest nor failure-alert mail is sent
+if the configuration is incomplete. SMTP logs do not print account addresses, passwords,
+or raw authentication responses. The app password must belong to the account in
+`EMAIL_FROM`.
 
 ## Adding and removing channels
 
@@ -263,7 +258,10 @@ pip install -r requirements.txt
 python fetch_videos.py                      # resolves IDs, fetches transcripts
 python build_digest.py                      # writes digest.txt + digest.html
 
-export GMAIL_APP_PASSWORD="your16charapppassword"
+read -r -p "Dedicated Gmail sender: " EMAIL_FROM
+read -r -p "Dedicated Gmail recipient: " EMAIL_TO
+read -r -s -p "Dedicated Gmail app password: " GMAIL_APP_PASSWORD; echo
+export EMAIL_FROM EMAIL_TO GMAIL_APP_PASSWORD
 python send_email.py "Test" digest.txt --html digest.html
 ```
 
