@@ -11,7 +11,9 @@
 # so no Anthropic API key is needed.
 #   CLAUDE_CODE_OAUTH_TOKEN   Subscription token from `claude setup-token`
 #                             (sk-ant-oat...). Valid for one year.
-#   GMAIL_APP_PASSWORD        Gmail app password (16 chars)
+#   EMAIL_FROM                Dedicated Gmail SMTP sender
+#   EMAIL_TO                  Dedicated Gmail recipient (forward outside GitHub)
+#   GMAIL_APP_PASSWORD         App password belonging to EMAIL_FROM
 #   WEBSHARE_PROXY_USERNAME   Residential proxy user  \  without proxy creds
 #   WEBSHARE_PROXY_PASSWORD   Residential proxy pass  /  the fetch finds nothing
 #   WEBSHARE_API_KEY          ...or supply this INSTEAD of the pair above; the
@@ -301,10 +303,12 @@ jobs:
       - name: Email the digest
         if: success()
         env:
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          if [ -z "$GMAIL_APP_PASSWORD" ]; then
-            echo "::error::GMAIL_APP_PASSWORD secret is missing — no email can be sent. Add it under Settings > Secrets and variables > Actions."
+          if [ -z "$EMAIL_FROM" ] || [ -z "$EMAIL_TO" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::error::Configure EMAIL_FROM, EMAIL_TO, and GMAIL_APP_PASSWORD in Actions secrets."
             exit 1
           fi
           set +e
@@ -323,17 +327,19 @@ jobs:
           fi
           python send_email.py "$SUBJECT" digest.txt --html digest.html --attach AI-TRENDS.md
           echo "## Email" >> "$GITHUB_STEP_SUMMARY"
-          echo "Sent: $SUBJECT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Digest sent." >> "$GITHUB_STEP_SUMMARY"
 
       # A silent failure is how a pipeline goes unnoticed for weeks — so
       # failures get their own email.
       - name: Email a failure alert
         if: failure()
         env:
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: |
-          if [ -z "$GMAIL_APP_PASSWORD" ]; then
-            echo "::error::GMAIL_APP_PASSWORD is missing; unable to send the failure alert."
+          if [ -z "$EMAIL_FROM" ] || [ -z "$EMAIL_TO" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::error::Configure EMAIL_FROM, EMAIL_TO, and GMAIL_APP_PASSWORD in Actions secrets; failure alert cannot be sent."
             exit 1
           fi
           RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
