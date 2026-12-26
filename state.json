@@ -461,6 +461,14 @@
       "url": "https://www.youtube.com/watch?v=_uakNjlJ718",
       "transcript_file": "transcripts/fireship/2026-12-02_Did AI just crack the 49 year old math that secures the internet__uakNjlJ718.txt",
       "status": "ok"
+    },
+    "aPqG5OIbiJo": {
+      "title": "Anthropic's best model now comes with a very long naughty list...",
+      "published": "2026-12-22",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=aPqG5OIbiJo",
+      "transcript_file": "transcripts/fireship/2026-12-22_Anthropics best model now comes with a very long naughty list_aPqG5OIbiJo.txt",
+      "status": "ok"
     }
   },
   "analyzed": {
@@ -738,6 +746,11 @@
       "analyzed_at": "2026-12-23T21:29:02Z",
       "title": "Native Position Reindexing for Sparse Attention [Paper Review]",
       "channel": "Yannic Kilcher"
+    },
+    "aPqG5OIbiJo": {
+      "analyzed_at": "2026-12-26T13:05:00Z",
+      "title": "Anthropic's best model now comes with a very long naughty list...",
+      "channel": "Fireship"
     }
   }
 }

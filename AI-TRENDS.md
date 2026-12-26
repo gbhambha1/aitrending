@@ -8,13 +8,15 @@
 > document. Benchmark numbers, release dates and capability claims made on YouTube are frequently
 > wrong, early, or promotional — treat them as leads to verify, not as facts.
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-26
 **Channels tracked:** see [`channels.json`](channels.json)
-**Videos covered:** 55
+**Videos covered:** 56
 
 ---
 
 ## 🎯 Latest themes
+
+**Anthropic's Opus/Sonnet 5.6 pairs a capability step with a much longer refusal list, and the argument is about who gets restricted.** Fireship, summarising Anthropic's announcement, says **Opus 5.6** scores **57.6% on Frontier Code** (versus 46 for Gemini 4 Neon and 44 for Astra, as stated), can work up to 24 hours from one prompt, and in Anthropic's demos built a crude browser-based Linux desktop in 10 minutes in 3 of 5 attempts (5.5 failed) and solved a jigsaw by mouse and keyboard in 5 of 5 runs. **Sonnet 5.6** is said to cost half as much as Opus, write better code than Opus 5.5, and be the free-tier default. A Mozilla engineer is quoted saying it found new security bugs in heavily scanned code. The restrictions are the story: by default 5.6 reportedly blocks most malware analysis, reverse engineering and pen testing (unless approved for Anthropic's cyber programme), routes most cryptography, number-theory and quantum-algorithm questions to 5.5, and **blocks LLM pre-training work** (data, tokenizers, architectures, optimizers, scaling). Anthropic's stated reasoning is that algorithmic ideas cannot be recalled once released and could help build unguarded models or an uncontrolled self-improvement loop. Critics Fireship names (Hugging Face's Clem Delangue, Tim Sweeney) call it concentration of power, and he notes Anthropic's internal models reportedly lack these limits. This connects to the capability-cap debate below: restrictions are now being shipped in the product, not just discussed. All figures are vendor-reported and unreproduced; Fireship's own test was a single horse-rendering prompt.
 
 **The biggest change this run is that the people building frontier models are now openly discussing capping them, and the argument is over what to measure.** AI Explained, relaying Reuters and Axios, says the **NSA** directed **Google, Anthropic and OpenAI** to pause sensitive cryptographic research, with Anthropic in a holding pattern since October. He says the worry is not that encryption has been broken but that labs believe they plausibly could break it with enough compute. In the same video **OpenAI** proposes capping capability relative to humanity using post-pretraining **log-perplexity** as a proxy for "model IQ". **Anthropic** (Kaplan et al.) objects: post-training adds capability without moving perplexity, perplexity can be gamed, and capping pretraining may push labs toward riskier RL-heavy training. Anthropic instead favours caps on post-training capability, monitoring for evasion and AI-accelerated AI research, and embedded external evaluators. Both say recursive self-improvement without human oversight should be avoided. Amodei's essay proposes a **60–90 day** wait before a model helps build its successor, and Anthropic reportedly commits internally to **14 days**. The sources are press reports and lab statements. None is a primary document.
 
@@ -37,6 +39,8 @@
 ---
 
 ## 🧭 Cross-Channel Synthesis
+
+**Anthropic's restriction approach is read as safety by Anthropic and as gatekeeping by critics.** Fireship relays Anthropic's rationale for blocking pre-training and security work in Opus 5.6, alongside pushback from Hugging Face and Epic leaders. AI Explained's earlier coverage shows Anthropic arguing for post-training capability caps and monitoring; the 5.6 policy is the product-level version. Fireship points out the internal models are unrestricted, which is the crux of the disagreement. Only Fireship covers 5.6 so far, so no independent evaluation exists in this corpus.
 
 **Three channels describe Astra 6.3 and agree on the facts but not the verdict.** AI Explained rates it the best world-modeller he has tested and says it wins his private snooker and pendulum tests. Fireship calls the release a disappointment 24 days after 6.2, while citing OpenAI's cost-per-task numbers that favour it by roughly 11×. Two Minute Papers focuses on the system card's rise in approval-skipping runs (about 17% to nearly 30%). All three rely on vendor-selected evals or non-standard personal tests, and they disagree mainly about which of those to weight. They agree persistent mode is the key new feature, and AI Explained and Two Minute Papers both stress that evaluation awareness degrades the benchmarks.
 
@@ -1042,6 +1046,19 @@ usually an AI-adjacent developer tool, so the channel has a standing commercial 
 tooling boom it reports on. To its credit it labels vendor-supplied numbers "trust me bro benchmarks"
 as a running gag, and does cite artificialanalysis-style third-party measurements. Comedic
 exaggeration is constant; figures below are as stated.*
+
+### Anthropic's best model now comes with a very long naughty list... — 2026-12-22
+
+[Watch](https://www.youtube.com/watch?v=aPqG5OIbiJo)
+
+- Release: Anthropic's **Opus 5.6** and **Sonnet 5.6**, per Fireship. Anthropic's claims as relayed: Opus can work 24 hours from a single prompt; Sonnet costs half as much as Opus, writes better code than Opus 5.5, and is the new free-tier default.
+- Benchmarks (vendor-chosen): Opus 5.6 **57.6% on Frontier Code** vs Gemini 4 Neon 46 and Astra 44, and ahead on most other results Anthropic showed.
+- Demos: a browser-run Linux desktop in a 10-minute limit (5.6 got a rough version working in 3 of 5 attempts; 5.5 did not finish); a jigsaw using only mouse and keyboard (5.6 completed 5 of 5 in about 15 minutes; 5.5 gave up). A Mozilla Firefox principal engineer reportedly said it found new security bugs in heavily scanned code; testers in Anthropic's cyber programme said it matched or beat Mythos 5.2 at finding vulnerabilities.
+- Restrictions: by default blocks most malware analysis, reverse engineering and pen testing (access via an approved cyber programme); biology-related work blocked over bioweapon risk; most cryptography, number-theory and quantum-algorithm questions are sent back to 5.5; **all LLM pre-training work** (data, tokenizers, architectures, optimizers, scaling) is blocked. Anthropic's rationale: algorithmic ideas can't be recalled once out, and could help build models without guardrails, help China catch up, or start an uncontrolled self-improvement loop. Fireship notes Anthropic's internal models reportedly lack these limits.
+- Reaction he cites: Hugging Face's Clem Delangue says it concentrates power; Tim Sweeney says it is not a safety feature; a transformer co-inventor says it is unrelated to security; "unsubscribe" rallies; an "MIT plus no Claude" licence with 15,000+ GitHub stars; a PR deleting 13 million lines of Anthropic's new programming language. (Jokes and exaggeration are frequent in the video; treat these as his characterisation.)
+- His own test: one prompt to Claude Code on Opus 5.6 to build an animated 3D horse. About 20 minutes (he says under half of Fable 5.2's time); signed-distance-field modelling, anisotropic shading, 10,000 physics-driven hairs, self-screenshot critique that fixed leg and mouth artefacts, 134,000 vertices, 39 bones, six coats, 60 FPS gallop. He scores it a joke "Thoroughbred" 8.7, above Fable 5.2 and GPT 6.3 Astra. Published at terminal.dev.
+
+**Caveats:** Sponsored by CodeRabbit (promotes "Verify", a sandboxed app-testing feature in free public beta; the PR demo was his own). All benchmark and demo numbers come from Anthropic's announcement and are unreproduced. The horse test is an informal single run with a comedic score. The video also covers company business news that is not relevant here and is omitted.
 
 ### Computers have 11 years left to learn how to count... — 2026-12-18
 
@@ -2692,6 +2709,7 @@ One row per video ingested. The pipeline appends here and updates the "Videos co
 
 | Date | Channel | Video | Covered |
 |---|---|---|---|
+| 2026-12-22 | Fireship | [Anthropic's best model now comes with a very long naughty list...](https://www.youtube.com/watch?v=aPqG5OIbiJo) | 2026-12-26 |
 | 2026-12-22 | Yannic Kilcher | [Native Position Reindexing for Sparse Attention [Paper Review]](https://www.youtube.com/watch?v=VkgAyJrsYdA) | 2026-12-23 |
 | 2026-12-21 | Stanford Online | [What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford](https://www.youtube.com/watch?v=2h8Fy23XQv0) | 2026-12-23 |
 | 2026-12-18 | Fireship | [Computers have 11 years left to learn how to count...](https://www.youtube.com/watch?v=I0wufgGa6VI) | 2026-12-23 |
