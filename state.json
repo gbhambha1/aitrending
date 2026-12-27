@@ -469,6 +469,14 @@
       "url": "https://www.youtube.com/watch?v=aPqG5OIbiJo",
       "transcript_file": "transcripts/fireship/2026-12-22_Anthropics best model now comes with a very long naughty list_aPqG5OIbiJo.txt",
       "status": "ok"
+    },
+    "rQktQuQajV0": {
+      "title": "Claude\u2019s New Discovery Is Not What You Think",
+      "published": "2026-12-03",
+      "channel": "Two Minute Papers",
+      "url": "https://www.youtube.com/watch?v=rQktQuQajV0",
+      "transcript_file": "transcripts/TwoMinutePapers/2026-12-03_Claudes New Discovery Is Not What You Think_rQktQuQajV0.txt",
+      "status": "ok"
     }
   },
   "analyzed": {
@@ -751,6 +759,11 @@
       "analyzed_at": "2026-12-26T13:05:00Z",
       "title": "Anthropic's best model now comes with a very long naughty list...",
       "channel": "Fireship"
+    },
+    "rQktQuQajV0": {
+      "analyzed_at": "2026-12-27T13:03:49Z",
+      "title": "Claude\u2019s New Discovery Is Not What You Think",
+      "channel": "Two Minute Papers"
     }
   }
 }

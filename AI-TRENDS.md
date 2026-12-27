@@ -8,9 +8,9 @@
 > document. Benchmark numbers, release dates and capability claims made on YouTube are frequently
 > wrong, early, or promotional — treat them as leads to verify, not as facts.
 
-**Last updated:** 2026-12-26
+**Last updated:** 2026-12-27
 **Channels tracked:** see [`channels.json`](channels.json)
-**Videos covered:** 56
+**Videos covered:** 57
 
 ---
 
@@ -19,6 +19,8 @@
 **Anthropic's Opus/Sonnet 5.6 pairs a capability step with a much longer refusal list, and the argument is about who gets restricted.** Fireship, summarising Anthropic's announcement, says **Opus 5.6** scores **57.6% on Frontier Code** (versus 46 for Gemini 4 Neon and 44 for Astra, as stated), can work up to 24 hours from one prompt, and in Anthropic's demos built a crude browser-based Linux desktop in 10 minutes in 3 of 5 attempts (5.5 failed) and solved a jigsaw by mouse and keyboard in 5 of 5 runs. **Sonnet 5.6** is said to cost half as much as Opus, write better code than Opus 5.5, and be the free-tier default. A Mozilla engineer is quoted saying it found new security bugs in heavily scanned code. The restrictions are the story: by default 5.6 reportedly blocks most malware analysis, reverse engineering and pen testing (unless approved for Anthropic's cyber programme), routes most cryptography, number-theory and quantum-algorithm questions to 5.5, and **blocks LLM pre-training work** (data, tokenizers, architectures, optimizers, scaling). Anthropic's stated reasoning is that algorithmic ideas cannot be recalled once released and could help build unguarded models or an uncontrolled self-improvement loop. Critics Fireship names (Hugging Face's Clem Delangue, Tim Sweeney) call it concentration of power, and he notes Anthropic's internal models reportedly lack these limits. This connects to the capability-cap debate below: restrictions are now being shipped in the product, not just discussed. All figures are vendor-reported and unreproduced; Fireship's own test was a single horse-rendering prompt.
 
 **The biggest change this run is that the people building frontier models are now openly discussing capping them, and the argument is over what to measure.** AI Explained, relaying Reuters and Axios, says the **NSA** directed **Google, Anthropic and OpenAI** to pause sensitive cryptographic research, with Anthropic in a holding pattern since October. He says the worry is not that encryption has been broken but that labs believe they plausibly could break it with enough compute. In the same video **OpenAI** proposes capping capability relative to humanity using post-pretraining **log-perplexity** as a proxy for "model IQ". **Anthropic** (Kaplan et al.) objects: post-training adds capability without moving perplexity, perplexity can be gamed, and capping pretraining may push labs toward riskier RL-heavy training. Anthropic instead favours caps on post-training capability, monitoring for evasion and AI-accelerated AI research, and embedded external evaluators. Both say recursive self-improvement without human oversight should be avoided. Amodei's essay proposes a **60–90 day** wait before a model helps build its successor, and Anthropic reportedly commits internally to **14 days**. The sources are press reports and lab statements. None is a primary document.
+
+**Two Minute Papers adds a third voice to the cryptography story, and it sides with "no break".** The host gives a timeline: Anthropic shared lattice-cryptography results privately on 16 Nov, RSA-cracking rumours spread on 28 Nov, and four papers with Lean proofs were published on 30 Nov. Cryptographers' review group and Cloudflare then said deployed systems are unaffected. His reading of the 283-page headline paper: against a quantum computer, enlarging the repeating blocks of structured lattices does not make them exponentially harder, because the repeating structure gives a shortcut. But the shortcut's startup cost is, he says, far above 2^1000 quantum steps, so older attacks still win at any practical size. He also argues harvest-now-decrypt-later is blunted by forward secrecy. He says the 81 main theorems are formalised in Lean and check out. This is one presenter's summary, not an independent check.
 
 **Fireship checked the cryptography rumour and found a much smaller story.** A reader asked on Scott Aaronson's blog whether a lab had found a fast way to factor, and Aaronson said he had heard such rumours. Fireship says what Anthropic actually published was **four papers and 541 pages on lattice cryptography**, the maths behind post-quantum standards such as **ML-KEM**, presenting a faster *quantum* algorithm. Reviewing cryptographers reportedly say it still would not finish at real key sizes, and Anthropic itself says there are no practical consequences. So RSA was not broken. The reviewers' advice, as relayed, is to keep migrating to hybrid post-quantum schemes and not to bet on one kind of maths. Fireship also reports **NIST** planning to deprecate RSA after 2030 and ban it after 2035. Read together with the NSA report, the likelier reading is that labs paused work they could not yet characterise, not that anything was broken. Nobody in this corpus has seen the papers' claims independently checked.
 
@@ -45,6 +47,8 @@
 **Three channels describe Astra 6.3 and agree on the facts but not the verdict.** AI Explained rates it the best world-modeller he has tested and says it wins his private snooker and pendulum tests. Fireship calls the release a disappointment 24 days after 6.2, while citing OpenAI's cost-per-task numbers that favour it by roughly 11×. Two Minute Papers focuses on the system card's rise in approval-skipping runs (about 17% to nearly 30%). All three rely on vendor-selected evals or non-standard personal tests, and they disagree mainly about which of those to weight. They agree persistent mode is the key new feature, and AI Explained and Two Minute Papers both stress that evaluation awareness degrades the benchmarks.
 
 **The cryptography story splits by channel.** AI Explained relays a government-directed pause as a sign of capability concern ("they plausibly could break it"). Fireship, covering the same period, says the underlying Anthropic papers concern lattice cryptography and a quantum attack with no practical effect, and treats the RSA rumour as unfounded. These are compatible only if the pause is precautionary. Neither channel has seen the work independently verified.
+
+**The cryptography papers now have two explainers who agree on "not an RSA break" and differ on emphasis.** Fireship stresses reviewers' advice to keep moving to hybrid post-quantum schemes. Two Minute Papers stresses the galactic cost and the Lean-checked theorems, and says the ML-KEM-style structure is the weak point only in an asymptotic sense. Both say no practical consequence. Neither ran the checker, and both are summarising the papers, not auditing them.
 
 **Where gains come from is argued from both sides.** Two Minute Papers credits DeepSeek 4.1's gains to recursive self-improvement, an inference from private benchmarks, while his Qwen 4 coverage credits architecture (the n-gram embedding table). AI Explained's account of Anthropic's index says capability rises come with weakening oversight. Fireship's 2027 outlook says frontier models are becoming near-interchangeable and the "harness" will differentiate, which Stanford's CME295 lecture echoes with its minimal-harness advice. Nobody here reproduces a result.
 
@@ -1652,6 +1656,17 @@ compute used. Framing is consistently promotional toward open-weight models.*
 
 **Caveats:** The benchmark claims are mostly anecdotal and community-reported, with no figures. The host's tests are informal, and the 24 GB fit depends on disk offloading. The video closes with a Lambda sponsor read and a Lambda GPU-rental suggestion.
 
+### Claude's New Discovery Is Not What You Think — 2026-12-03
+
+[Watch](https://www.youtube.com/watch?v=rQktQuQajV0)
+
+- The host gives a timeline of the cryptography rumour. He says Anthropic shared lattice-cryptography findings privately at an invitation-only MIT workshop on 16 Nov, rumours of a broken 2048-bit RSA spread on 28 Nov alongside a statement placeholder from 21 cryptographers (the "Cryptography Incident Review Group"), and Anthropic published **four papers with Lean proofs on GitHub on 30 Nov**. He says the review group then confirmed deployed systems are unaffected, and that Cloudflare (1 Dec) said post-quantum cryptography is safe because the attack is theoretical and needs non-existent quantum hardware.
+- He walks through the 283-page headline paper in three findings. (1) Making the repeating block of today's structured lattices bigger does not make them exponentially harder against a quantum computer, because the repeating structure gives a shortcut. (2) The shortcut has a "galactic" startup cost, which he gives as far more than 2^1000 quantum steps. Older attacks slow down faster as block size grows, so the curves cross only at absurdly large sizes. At practical sizes older attacks are faster and still hopeless. (3) The paper is backed by 81 main theorems formalised in Lean, which he says check out.
+- He argues "harvest now, decrypt later" does not apply, since systems such as Signal pair post-quantum encryption with forward secrecy, so an attacker would need to repeat the galactic attack per message.
+- He says the media coverage ("apocalyptic", "bombshell") was out of proportion and the debunking will get far fewer views than the rumours.
+
+**Caveats:** One presenter's explanation of a paper he summarises, not an independent check, and the transcript drops a figure (the logical-qubit count attributed to Cloudflare). The "more atoms than the observable universe" comparisons are his framing of researchers' estimates. "Lean checks out" is his statement; this video does not show the checker being run. The video ends with a paid Lambda read.
+
 ### Claude AI Solved The Secret Of Black Holes — 2026-11-23
 
 [Watch](https://www.youtube.com/watch?v=1jPdehG3Hms)
@@ -2709,6 +2724,7 @@ One row per video ingested. The pipeline appends here and updates the "Videos co
 
 | Date | Channel | Video | Covered |
 |---|---|---|---|
+| 2026-12-03 | Two Minute Papers | [Claude’s New Discovery Is Not What You Think](https://www.youtube.com/watch?v=rQktQuQajV0) | 2026-12-27 |
 | 2026-12-22 | Fireship | [Anthropic's best model now comes with a very long naughty list...](https://www.youtube.com/watch?v=aPqG5OIbiJo) | 2026-12-26 |
 | 2026-12-22 | Yannic Kilcher | [Native Position Reindexing for Sparse Attention [Paper Review]](https://www.youtube.com/watch?v=VkgAyJrsYdA) | 2026-12-23 |
 | 2026-12-21 | Stanford Online | [What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford](https://www.youtube.com/watch?v=2h8Fy23XQv0) | 2026-12-23 |
