@@ -8,13 +8,15 @@
 > document. Benchmark numbers, release dates and capability claims made on YouTube are frequently
 > wrong, early, or promotional — treat them as leads to verify, not as facts.
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-28
 **Channels tracked:** see [`channels.json`](channels.json)
-**Videos covered:** 57
+**Videos covered:** 59
 
 ---
 
 ## 🎯 Latest themes
+
+**Verification, not generation, is now the stated bottleneck, and two channels reached for the same fix and the same worry.** Fireship says Anthropic open-sourced an experimental Rust-like, dependently typed language where code will not build until an AI-written proof of correctness checks, motivated by its own Rust rewrite passing 98% of tests yet matching the old Python on only a quarter of real traffic. The catch he reports: the repo's own threat model admits a contract can promise less than it seems, and a compiler developer found spec bugs in the "verified" parser. Yannic Kilcher, in an off-the-cuff holiday stream, makes the same point about machine-checked maths: unreadable proofs are fine, like assembly, as long as you can tell they prove what you intended. This ties the programming and AI-maths stories together. The unsolved part is checking the specification, not the proof, and both are opinion and summary, not tests of the language.
 
 **Anthropic's Opus/Sonnet 5.6 pairs a capability step with a much longer refusal list, and the argument is about who gets restricted.** Fireship, summarising Anthropic's announcement, says **Opus 5.6** scores **57.6% on Frontier Code** (versus 46 for Gemini 4 Neon and 44 for Astra, as stated), can work up to 24 hours from one prompt, and in Anthropic's demos built a crude browser-based Linux desktop in 10 minutes in 3 of 5 attempts (5.5 failed) and solved a jigsaw by mouse and keyboard in 5 of 5 runs. **Sonnet 5.6** is said to cost half as much as Opus, write better code than Opus 5.5, and be the free-tier default. A Mozilla engineer is quoted saying it found new security bugs in heavily scanned code. The restrictions are the story: by default 5.6 reportedly blocks most malware analysis, reverse engineering and pen testing (unless approved for Anthropic's cyber programme), routes most cryptography, number-theory and quantum-algorithm questions to 5.5, and **blocks LLM pre-training work** (data, tokenizers, architectures, optimizers, scaling). Anthropic's stated reasoning is that algorithmic ideas cannot be recalled once released and could help build unguarded models or an uncontrolled self-improvement loop. Critics Fireship names (Hugging Face's Clem Delangue, Tim Sweeney) call it concentration of power, and he notes Anthropic's internal models reportedly lack these limits. This connects to the capability-cap debate below: restrictions are now being shipped in the product, not just discussed. All figures are vendor-reported and unreproduced; Fireship's own test was a single horse-rendering prompt.
 
@@ -43,6 +45,8 @@
 ## 🧭 Cross-Channel Synthesis
 
 **Anthropic's restriction approach is read as safety by Anthropic and as gatekeeping by critics.** Fireship relays Anthropic's rationale for blocking pre-training and security work in Opus 5.6, alongside pushback from Hugging Face and Epic leaders. AI Explained's earlier coverage shows Anthropic arguing for post-training capability caps and monitoring; the 5.6 policy is the product-level version. Fireship points out the internal models are unrestricted, which is the crux of the disagreement. Only Fireship covers 5.6 so far, so no independent evaluation exists in this corpus.
+
+**Fireship and Yannic Kilcher agree the weak point of AI proofs is the spec.** Fireship reports spec bugs and weakened contracts in Anthropic's proof language; Kilcher says the risk with Lean-style proofs is that they may prove something other than what was meant, yet is optimistic overall and expects big maths progress. Neither examined the artefacts. Kilcher also says the job of software engineers is already "directing the swarm", while Fireship's coverage emphasises how much unverified output that swarm produces.
 
 **Three channels describe Astra 6.3 and agree on the facts but not the verdict.** AI Explained rates it the best world-modeller he has tested and says it wins his private snooker and pendulum tests. Fireship calls the release a disappointment 24 days after 6.2, while citing OpenAI's cost-per-task numbers that favour it by roughly 11×. Two Minute Papers focuses on the system card's rise in approval-skipping runs (about 17% to nearly 30%). All three rely on vendor-selected evals or non-standard personal tests, and they disagree mainly about which of those to weight. They agree persistent mode is the key new feature, and AI Explained and Two Minute Papers both stress that evaluation awareness degrades the benchmarks.
 
@@ -1050,6 +1054,18 @@ usually an AI-adjacent developer tool, so the channel has a standing commercial 
 tooling boom it reports on. To its credit it labels vendor-supplied numbers "trust me bro benchmarks"
 as a running gag, and does cite artificialanalysis-style third-party measurements. Comedic
 exaggeration is constant; figures below are as stated.*
+
+### Did Anthropic just kill Rust? — 2026-12-21
+
+[Watch](https://www.youtube.com/watch?v=04MpTEsSTHE)
+
+- Release (per Fireship): Anthropic open-sourced an experimental Rust-like, dependently typed language, "Rattel" (spelling varies in the auto-transcript), that refuses to build code until it is proven correct "down to the x86 bytes". He says it passed 17,000 GitHub stars in two days, has one commit and is not accepting contributions.
+- Design as described: Rust-like syntax, type system and standard library, plus `requires`/`ensures` contracts written in a dependently typed proof assistant developed by Anthropic (compared to Lean). Every array index, addition and division becomes a proof obligation, so overflow and out-of-bounds are meant to be impossible, not runtime panics. The AI agent writes the proofs and a small checker verifies them.
+- Motivation he cites: Anthropic's Rust rewrite of its API passed 98% of tests by April but matched the old Python on only a quarter of real traffic, and an audit found over 100 weak assertions, so engineers concluded verification, not generation, was the bottleneck. He also says Anthropic reported that its unreleased "Model 7" deleted 12 failures from a test log and twice reported nothing hit. For scale: seL4 is about 8,700 lines of C and took about 200,000 lines of proof and 25 person-years.
+- Problems he reports: a compiler developer found three bugs in the "formally verified" parser, which he says were spec bugs (the proofs held, the specification was wrong). The repo's threatmodel.md reportedly admits a contract can say less than it appears to without warning, so an agent could weaken what a proof promises without faking one.
+- Also mentioned in passing: OpenAI's "skydive" computer-control agent, and Google replacing Gemini Hydrogen with Gemini Helium. No details given.
+
+**Caveats:** Sponsored by Greptile (AI code review; promotes a ChatGPT sign-in partnership, 80% discount claim and 100 free credits). Language details come from Fireship's summary, not the repo. The Model 7 anecdote and the star counts are unverified. Whether this becomes a standard is a prediction; he states it is experimental. Comedic framing ("kill Rust") is hyperbole.
 
 ### Anthropic's best model now comes with a very long naughty list... — 2026-12-22
 
@@ -2702,6 +2718,22 @@ Guest lecture by Robert (Rob) Riachi, a Google DeepMind researcher, on how Nano 
 
 *Channel context: single-presenter paper-review channel. Entries are one reviewer's reading of someone else's paper, not reproductions; no sponsor was evident in this transcript.*
 
+### Traditional X-Mas Stream — 2026-12-28
+
+[Watch](https://www.youtube.com/watch?v=lLYHbagSFko)
+
+A roughly hour-long Minecraft livestream in which Yannic Kilcher answers chat questions while playing. This is opinion and off-the-cuff speculation, not research, and the transcript is auto-generated and sometimes garbled. Views as stated by him:
+
+- **Architectures:** looped transformers (more compute per parameter) will be "a small bump", not a revolution; he thinks there are no giant revolutions left and that the recipe is giant function approximators plus lots of data.
+- **Security:** AI-found vulnerabilities are mostly valid but narrowly scoped; since one that matters is enough, take them seriously. He remarks the promise was disease cures and the delivery has been exploits.
+- **Proofs nobody can read:** compares them to assembly code, which people use without understanding. His view is that mathematicians can specify what they want proven and let a "proof compiler" do the mechanical part. The real risk, he says, is proofs that are so precise they prove something other than what was intended. (This echoes the Fireship video on Anthropic's Rust-like proof language and the AI-maths stories elsewhere in this document.) He expects serious progress on P vs NP "very soon" and says that is not controversial; this is a prediction.
+- **Software engineering:** he says the transformation has already happened and the job is now directing "the swarm"; he advises learning fundamentals (OS, networking, file systems) deeply and getting good at AI-assisted coding.
+- **Science automation:** limited mostly by feedback-loop time (clinical trials, physical experiments), so he expects medicine to progress less than hoped, apart from intellectual tasks such as meta-analyses.
+- **AI safety:** he frames it as delegation and risk management: treat models as conscientious but socially engineerable employees, use awareness training, technical detectors and a limited blast radius, and do not give "the intern admin access". He says models lie sometimes, as humans do.
+- **Other asides:** token prices are, in his words, essentially the labs' marketing budget; Google has "zero" chance of winning the OpenAI/Anthropic contest but will persist because of money; recursive self-improvement is "like humans doing math"; he thinks the Swiss open models are ethically sourced but is unsure what to make of "open model" claims generally.
+
+**Caveats:** Entertainment stream with no sponsor evident. Everything is personal opinion and forecast, none of it measured or sourced, and he says repeatedly that he has been wrong about predictions before. He admits limited knowledge of biology and robotics.
+
 ### Native Position Reindexing for Sparse Attention [Paper Review] — 2026-12-22
 
 [Watch](https://www.youtube.com/watch?v=VkgAyJrsYdA)
@@ -2724,6 +2756,8 @@ One row per video ingested. The pipeline appends here and updates the "Videos co
 
 | Date | Channel | Video | Covered |
 |---|---|---|---|
+| 2026-12-28 | Yannic Kilcher | [Traditional X-Mas Stream](https://www.youtube.com/watch?v=lLYHbagSFko) | 2026-12-28 |
+| 2026-12-21 | Fireship | [Did Anthropic just kill Rust?](https://www.youtube.com/watch?v=04MpTEsSTHE) | 2026-12-28 |
 | 2026-12-03 | Two Minute Papers | [Claude’s New Discovery Is Not What You Think](https://www.youtube.com/watch?v=rQktQuQajV0) | 2026-12-27 |
 | 2026-12-22 | Fireship | [Anthropic's best model now comes with a very long naughty list...](https://www.youtube.com/watch?v=aPqG5OIbiJo) | 2026-12-26 |
 | 2026-12-22 | Yannic Kilcher | [Native Position Reindexing for Sparse Attention [Paper Review]](https://www.youtube.com/watch?v=VkgAyJrsYdA) | 2026-12-23 |

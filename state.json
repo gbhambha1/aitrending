@@ -477,6 +477,22 @@
       "url": "https://www.youtube.com/watch?v=rQktQuQajV0",
       "transcript_file": "transcripts/TwoMinutePapers/2026-12-03_Claudes New Discovery Is Not What You Think_rQktQuQajV0.txt",
       "status": "ok"
+    },
+    "lLYHbagSFko": {
+      "title": "Traditional X-Mas Stream",
+      "published": "2026-12-28",
+      "channel": "Yannic Kilcher",
+      "url": "https://www.youtube.com/watch?v=lLYHbagSFko",
+      "transcript_file": "transcripts/YannicKilcher/2026-12-28_Traditional X-Mas Stream_lLYHbagSFko.txt",
+      "status": "ok"
+    },
+    "04MpTEsSTHE": {
+      "title": "Did Anthropic just kill Rust?",
+      "published": "2026-12-21",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=04MpTEsSTHE",
+      "transcript_file": "transcripts/fireship/2026-12-21_Did Anthropic just kill Rust_04MpTEsSTHE.txt",
+      "status": "ok"
     }
   },
   "analyzed": {
@@ -764,6 +780,16 @@
       "analyzed_at": "2026-12-27T13:03:49Z",
       "title": "Claude\u2019s New Discovery Is Not What You Think",
       "channel": "Two Minute Papers"
+    },
+    "04MpTEsSTHE": {
+      "analyzed_at": "2026-12-28T13:05:06Z",
+      "title": "Did Anthropic just kill Rust?",
+      "channel": "Fireship"
+    },
+    "lLYHbagSFko": {
+      "analyzed_at": "2026-12-28T13:05:06Z",
+      "title": "Traditional X-Mas Stream",
+      "channel": "Yannic Kilcher"
     }
   }
 }
