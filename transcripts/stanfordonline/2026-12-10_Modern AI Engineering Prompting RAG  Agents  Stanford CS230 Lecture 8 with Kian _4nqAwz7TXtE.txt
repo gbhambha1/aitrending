@@ -1,0 +1,1625 @@
+Title: Modern AI Engineering: Prompting, RAG & Agents | Stanford CS230 Lecture 8 with Kian Katanforoosh
+Channel: Stanford Online
+Published: 2026-12-10
+URL: https://www.youtube.com/watch?v=4nqAwz7TXtE
+------------------------------------------------------------
+Hey, everyone. Welcome to lecture 9, I think. Is that it? Wow. We skipped a couple
+this quarter, but with a couple
+of [? day offs. ?] I'm excited for this
+lecture, and thank you for coming in person
+because today, we're going to talk about
+modern AI engineering. So you've learned so much about
+models and how they're trained. We've seen pre-training faces. We've seen model
+optimization methods. We've also seen post-training
+and reinforcement learning, and so on. And now we're going to
+talk about all the things that are around the model,
+not the model itself. Before we start, I wanted
+to ask in the room who has built an AI product ever. Raise your hand if you've
+built an AI product. That's good. Some. By the end of this
+lecture, I want to give you a sense of what
+it is to build an AI product and what are all the
+methods that these AI startups and larger companies
+build in order to make agents work in the real world. Let's talk about
+modern AI engineering. And the lecture is
+going to be packed. We'll start by motivating,
+as we always do. Why do we need to augment LLMs? Why can't we just use a
+standalone off the shelf LLM for all the things
+that the economy needs? And then we'll go
+into different methods starting with
+prompt engineering, moving to fine-tuning, where
+we'll spend not too much time talking about
+retrieval-augmented generation, and then going deeper into how
+are these agents engineered. What are the tools
+they're connected with? What's an AI harness? What are execution loops? And then finally, that
+baggage will take us to how do we build AI assistants
+that can be running long horizon tasks that can be proactive and
+that can be controlled as they collaborate with a human. And then finally,
+we'll keep a section on evals and evaluating
+AI agents to make them ready for production. And if we have time
+at the end, I'll share some personal
+thoughts on the state of AI. And we can have a debate. And at multiple times in
+the lecture, we'll pause and I'll ask you a
+question and you'll have time to think and
+then submit your answers. And we'll review everyone's
+answers together anonymously so that you see what
+others are thinking. Sounds good? Super. So first question for you. You don't need to go to
+Menti for these ones. Why do you think we
+need to augment LLMs? Like, obviously, you've
+seen Claude and ChatGPT, and it feels like they
+have an LLM inside, but they're doing so
+much more around it. What are the shortcomings
+of standalone LLMs? Yes. They're pre-trained
+on a lot of things. So if you want a
+specialized performance, then you probably have to do
+some sort of policy, trying to-- Can you give an example of
+specialized performance? If you want into, like, some,
+like, financial analysis, then you probably
+need to provide examples of how to
+do that analysis on some documents or something. Yeah. Yeah. Good ones. So LLMs are trained on a
+lot of generic information from the web. That's what the
+pre-training does. But if you want to use an LLM
+standalone on a very specialized task, you give the example
+of financial modeling. It might not be
+performing as well. And therefore, we need
+to augment that LLM. That is partly why you
+see startups pop-up in AI in legal or AI in finance
+or AI for tabular data, and things like that. Because those startups are
+able to go deep and augment the standalone LLM that is
+produced by a frontier lab. Any other reasons why
+we need to augment LLMs? If you use them, you
+still have to drive them. You have to interact
+if you can automate that interaction that you need. So you mean convert
+a single step, which is asking for an answer
+into a multi-step process where the agent ideally is autonomous? Yeah. Yeah, you're totally right. Like, a lot of
+the examples we've seen when we talked
+about neurons and layers and deep
+neural networks are great to build a
+model that you can query and it sends you back something. But sometimes you want to query
+it and you want to let it work. And you might communicate
+with other agents and it might communicate with
+other databases and so on. And so that's all the
+infrastructure around the LLM that allows them to
+work in production. What else? Well, I'll give
+you another hint. Today's LLMs or chatbots that
+you use do a lot of web search. In fact, the majority
+of answers that you get check somewhere else on the web. That's an example that is not
+related to the LLM itself, but related to a
+protocol of communication that the LLM uses in order
+to search on a website or on a database and
+retrieve some information. That's an example of
+augmenting the LLMs. And LLMs are known now to be
+much more performant when they have web search capabilities. Similarly, have you
+heard of computer use? Anthropic talks a lot
+about computer use. Computer uses an example where
+you give access to an LLM-- to a computer, and it performs
+certain tasks on that computer. It's not about modifying the
+model or improving the model, although the model might be
+using computer vision or audio or whatever, depending on
+the task it's carrying. But the key to making that
+better and production ready is to give it a tool
+that it can use. That's another example of
+what we need to augment LLMs. Yeah. Maybe like tool
+search, skill search because they have a lot of tools
+and skills that they can use. Yeah, totally. So for example here, if
+you've worked for a company and for those of you who
+haven't-- you're probably going into an internship or
+something like that soon. Companies usually
+have a library of what they call skills,
+which are prepackaged prompts that have been refined
+and tested that an LLM-- that is your personal LLM can
+tap into those skills in order to perform tasks
+more reliably and safely. That's an example of,
+again, ecosystem play, infrastructure play in order
+to make your LLM better at doing stuff. And those skills are very
+personalized to each company, typically. So those are good examples. I'm going to give
+you a few more. This one is interesting. So a few years back and this is
+pre-ChatGPT and the new AI race. Microsoft had created a Twitter
+bot to learn from users. For those of you
+who hang on Twitter, you know what that can lead to. So these bots became
+quickly a racist jerk, starting to insult people
+and use very bad words and no surprise because
+people on Twitter talk like that, actually. And there's a lot of
+toxicity that was then taken into the model,
+and Microsoft had to shut it down and apologize. It was a whole thing. And so I wanted to make
+sure you're aware of that. The LLMs are very
+hard to control, even when you pre-train them. If you don't have any
+guardrails around it, it's very, very hard
+to control them. A few months back, I
+think it was in 2025, there was sort of a debate
+between Sam Altman, Elon Musk and some of the other
+frontier AI leaders that were pushing on each other. The fact that, oh, you have a
+left wing propaganda machine or you have a right
+wing propaganda machine. And the truth is, if you
+actually look at these models, they're not all answering
+a question the same way. You can ask a very controversial
+question about a region and who does it belong to. And model A will tell you
+it belongs to this country, and the other model will tell
+you it belongs to that country. And those things are facts
+that come from pre-training, unless there's
+guardrails around it. And obviously, when you
+do a toy application, you might not care about
+that in your project. But if you're actually
+putting something out there in production, you
+better have a way to control the
+model so that it can be factual and
+accurate and helpful. So LLMs are very
+difficult to control. The other thing that's
+quite difficult with LLMs is the domain specificity, which
+is what you just mentioned. And you're totally right. A model can have gaps in
+certain knowledge areas, such as medical AI,
+because medical data is subject to a lot of privacy. In the past lecture, I've talked
+about how some hospitals are able to anonymize the data set
+while retaining the learning information that's in there in
+order to be able to share it so that others can train models
+without accessing private data. But generally speaking,
+knowledge bases that are highly private
+have not made it to LLMs, and therefore LLMs
+are not as good as it, which creates an opportunity
+for the community to build specialized LLMs. An LLM can have inconsistencies
+of style or formats. We've seen it in legal AI. The lawyers speak and write
+in a very specific manner. And of course, if you go to
+ChatGPT by default, it doesn't. It would be horrible, honestly. It was talking back to you
+in legal lingo at all times. Task-specific understanding. Here is an example that
+is quite ambiguous. Let's say you are a
+biotech product company, and you are asking a
+model to categorize user reviews into negative,
+neutral, or positive. Oftentimes, the
+categorization task is going to be
+ambiguous depending on the task that you're
+defining or the company that you are, or maybe the
+region that you're in. Something that could
+look positive in a region because of how
+the language works might actually look
+negative, where it's translated into a
+different language just because of those nuances. And that's an example
+where a model would need task-specific
+understanding in order to make sure that it remains
+accurate and specific. And so, for example, here,
+to give you the concrete one, a technical product review
+might be misclassified because the model
+doesn't understand the domain-specific language. Imagine a review on a
+ring and someone says, the SpO2 sensor was flawed
+in this way and that way, the model doesn't
+understand SpO2, so it can't categorize
+the review effectively. That requires some knowledge. And then finally limited
+context handling. You might have seen
+it in your work, depending on the task
+you're giving the model, the context can
+become really big. Like, imagine you're
+doing AI for filmmaking and you need to ingest entire
+books of story plots and lines. And it becomes really
+complicated for the model to maintain context, unless
+it has an infrastructure that allows it to leverage context
+to potentially build a memory system, manage that context,
+manage that memory, all of that will come from the
+surrounding blocks of an LLM. OK, so LLMs might be
+underperforming in your task and that's why we
+need to augment them. I wanted to talk a little
+bit about context windows. Everybody knows what
+a context window is? It's essentially the
+size of the input prompt that you can
+give to your LLM. And context. Windows have grown tremendously
+over the last many years, GPT-1 had 512 tokens. Can you believe it? GPT-3, even a few years
+back had only 2,048 tokens, which is the equivalent of
+one or two pages of text. And I remember very
+well that period where you couldn't
+give much to the LLM. Well, fast forward
+a few years, if you look at the latest
+generations of models, Opus 4.6, Opus 5 as
+well, GPT-6 Astra, approximately around a million
+tokens, which for a mental model would be around 10
+books, full books. So much, much larger nowadays. But having a big context window
+is very different from actually showing that the model
+understands that context window and can work with it. There is, in fact, an AI task
+called Needle in a Haystack, where in order to test, evaluate
+these models in their context windows and their
+retrieval capabilities, researchers would
+build a data set, which is essentially inserting
+a random fact inside a very large corpus. So, for example,
+you take a book, and in the middle of
+Moby-Dick, the famous book, you write Arun and Max are
+having coffee at Blue Bottle, like somewhere in there, at
+the beginning, at the end, in the middle. And then the task is you're
+going to query the model and say, [? where were ?]
+Arun and Max having coffee and see if it
+remembers the fact. It's called Needle in a
+Haystack for a reason. In practice, it's
+actually been determined, thanks to these tests, that
+depending on where you introduce the needle, the model will
+have an easier or a harder time finding it. And models typically
+are better with needles that are at the beginning
+or at the end of the corpus, but they struggle with
+anything in the middle. And that's, again,
+I'm introducing that task in practice. The latest generation of models
+has gotten a lot better at this. And there are tasks that are
+more complicated than this one in order to evaluate retrieval
+capabilities of models. We're going to talk about
+RAG as well in this lecture, but I wanted to pull a tweet
+from [? Wufoo. ?] That's, again, from about a year ago, where
+there was an interesting debate on Twitter. And I invite you to
+look at the thread that I linked at the
+bottom, debating what if LLM had an infinite context window? And what if we had infinite
+compute and data centers? Well, technically, the model
+could remember every fact on the web, and it
+would immediately be able to retrieve as
+fast as possible, assuming it has great attention and
+great context management. In this case, of course,
+none of the methods we're going to see
+today even matter, but in practice, it
+is not even a debate. We are not able to get
+instant, low latency analysis of the world's data
+at our fingertips, and that is why we need to
+encode information and abstract it so that models can
+retrieve and so on. And that's how the
+human brain works. You don't remember everything
+throughout your life. You have a mechanism that allows
+you to store and determine through your brain
+what is worth keeping and what is not worth keeping. And so this is an
+interesting debate that I invite you to
+look at on Twitter. We talked about context windows. You have seen attention
+mechanisms that can help. In fact, models, look
+at the context window and determine where am I looking
+at according to the query, and what is the relationship
+between the input and the potential outputs. Model struggling to remember. We talked about it and then
+context capacity has improved by orders of magnitude. But the effective
+context utilization is a separate problem from how
+much context the LLM can take. And so this takes
+us to the point of this lecture, which is
+that LLMs improve across two dimensions in practice. The first dimension is we can
+improve the foundation model. The second dimension is
+we can improve the context and the tools around the model. And so you've seen
+GPT-4.5, GPT-5.6, or GPT-6 Astra this year. Those are model improvements. They are not context harnessed
+or tool improvements. And so today's lecture is not
+going to be focused on that. I think we've done
+a lot of this. Now, we're going to
+be focused on how do we improve, let's say
+the performance of GPT model by moving from basic prompting
+into prompt engineering, into context engineering,
+into two augmented agents. And finally, into the
+personal assistance that you've seen in
+the market recently. Muse, Instincts,
+Duet, Dots, et cetera. You've heard of these. So by the end of
+this lecture, I think you'll get a full understanding
+of the vertical axis on this chart. Sounds good? Let's start with the first
+line of optimization prompt engineering. I don't want you to think
+about prompt engineering here as a consumer use case. I'm not saying like,
+oh, you go to ChatGPT. You need to think so
+deeply about the prompts that you write. In practice, you need
+it a few years ago, but today, you just prompt
+it and it does the job, and if it doesn't, you
+re-prompt it, et cetera. But now, imagine you're
+building your AI startup and you need your agent to
+behave in a specific way, and the prompt is
+meant to do that. Well, that prompt has
+better be good if it's going to be used by
+millions of people. You don't want that prompt to
+leave any room for uncertainty that is not intentional. And that's where prompt
+engineering comes in. So that's the lens
+that we're going to look at prompt engineering,
+not just the consumer prompting a chatbot. So let's get started. There's interesting research
+from Dell'Acqua et al. About two years ago called
+Navigating the Jagged Frontier. And what they found is that
+AI, you could draw a circle and you would see that AI
+in certain areas or tasks that are called
+Beyond the Frontier outperforms human capabilities. And in other areas, AI falls
+short of human capabilities. And it's very hard
+to predict today which areas are on one
+side of the frontier, which areas are in the other
+side of the frontier. So great a study. For each task that
+were considered within the frontier of AI
+capabilities consultants, and there was a study
+run with the [? BCG. ?] Using AI were significantly
+more productive and produced significantly
+higher quality results when they used AI. On the flip side,
+for a set of tasks that were considered outside the
+frontier, consultants using AI were 19 percentage
+points less likely to produce correct results. There was even a say which is
+falling asleep at the wheel. There's another study
+looking at recruiters and finding that recruiters
+who overly use the AI actually fell asleep at the wheel, and
+a lot of bad things happened and a lot of candidates got
+pissed or got treated unfairly. That study separates people
+and their prompts practices into two categories
+centaurs or cyborgs. And for those of you who
+know Greek mythology, you know that a centaur
+is beast, half human. While a cyborg is
+a bionic being that is a mix of robotic parts and
+human parts, totally mixed. And so this is an analogy
+to say that they found that some consultants tend
+to delegate their tasks to AI and try to spend a lot
+of time crafting proper prompts so that the
+delegation works perfectly. And then when the
+agent comes back, it is actually serving
+back information that is accurate and expected. While other consultants
+were not wondering about how to craft
+a good prompt, they were just going and
+collaborating with the AI very, very quickly,
+making granular progress. And you might see yourself
+in one of these categories or the other of
+these categories. Or you might see
+yourself in both, depending on the mode you're in. I tend to find myself a centaur
+sometimes and in the cyborgs at other times, depending on
+what the nature of the task is. So when we look at actually
+the prompt techniques, the first one is start
+with a simple prompt. Summarize this document. Here's the document. Obviously, the model has no
+context here in your prompt about the type of
+document, the context of what you're
+trying to do that, maybe the desired
+summary length. And again, when you're using
+as a consumer an AI agent, you don't care if the summary
+is slightly higher or lower. But now think about
+millions of users that are using your product. Every one of these
+details matter. And so in practice, if
+you're engineering a product, you want to improve
+your prompts. You want to say something like,
+summarize this scientific paper on renewable energies in
+five bullet points, focused on key findings and
+implications for policymakers. Maybe the five
+bullet points matter because they're going to
+be used by another system. And so it better be
+five bullet points. And again, you could
+do an even better prompt that uses a concept
+called chain of thoughts. Chain of thoughts have shown
+to improve model performance, and the seminal paper
+is right here from 2023. You would essentially give
+very clear instruction upfront, and you would tell
+the model to approach the task by thinking step by
+step without skipping any step. And then you will give
+the steps to the model. Step 1, identify the three
+most important findings from the paper. Step 2, explain how
+these findings impact renewable energy policy
+specifically, not anything else. And then step 3, put it
+into five bullet points because I might reuse these
+points for further analysis, and I want only five. This is just a simple example
+of a prompt being improved. Getting a little
+more complex, we talked about skills
+prompt templates. GitHub has an
+amazing repo called-- I think it's called Awesome
+Prompt Templates that I invite you to look at. Let's say you're
+building your startup, and you don't want to do
+all that prompt engineering work to say, oh, I
+want one of my agents to be a great Linux engineer. That's what the
+agent is supposed to-- the role it's supposed to
+be playing, rather than just saying act like
+a Linux engineer, go to the prompt
+templates and you will find that people have
+already done that work. They've already hard coded
+prompt templates that are pretty well tested
+by the community, and it can help you
+quickly identify a prompt that can condition your
+agent on a specific persona, for example. More practically, I was
+saying in large companies, you might have a skill, which
+is the skill of time off. There's just a skill
+that allows you to determine how much time
+off you have left in the year, let's say. And that's company policy-based. It's built-in, and employees can
+use that one in order to check. And it might say first
+check on the HR system how many days they've taken. Second, based on their
+tenure, check how many days they have assigned. And then third, give the answer
+in this format, for example. Another concept that's
+important to know and you've seen a little
+bit during the class, is the difference
+between a zero shot prompt and a few shot prompt. So zero shot prompt would be
+prompts that does not require any example or prior context. It is not given anything. So classify the
+tone of the sentence as positive,
+negative, or neutral. The product is fine,
+but I was expecting more and the output is neutral. But maybe some of you would say,
+hey, this is not really neutral. My bar is higher. This is definitely a
+negative product review. I would argue you're
+probably right. But the model might
+not know your bar. And so instead, you
+move these to a few shot prompt where the model is given
+examples of output behaviors being asked in order
+to generate a new one. So same task. But here, we add a
+paragraph that said, here are some examples
+of tone classification. These exceeded my expectations
+completely-- positive. It's OK, but I wish it had
+more features-- negative. The service was adequate,
+neither good or bad-- neutral. Now, classify the
+tone of the sentence. The product is fine,
+but I was expecting more and the model now says negative. The reason is because
+the second example, which felt a little bit like the
+prompt example said negative. And so you have calibrated
+effectively your model to your liking. This is widely used, by the way. I'll give you an example. You've seen the
+Workera product and you see that some questions
+are open-ended and there's rubrics
+behind it that determine if someone
+gets it right or wrong or partial credit. Well, some of these rubrics
+do not work off the shelf. And so we are able to use
+human annotated few shots that show an example of
+the last five users that have responded
+to this question, and what the human expert
+thought in order for the model to align with the human expert
+through a very simple few shot learning mechanisms. Does that make sense? Anybody wants to give
+another example of why few shot being important, a
+practical example that you've seen from your field? Yeah. I did like a project where I was
+trying to [INAUDIBLE] to make [INAUDIBLE] do well in,
+like, localizing an image. I made a few [INAUDIBLE] traces
+that a doctor might follow [INAUDIBLE]. Good. So you worked with
+doctors to understand what are the procedures
+that they're following and you use that in order to
+build your chain of thoughts and potentially use
+few shots as well. OK, great. Yeah. That's a good example. Actually, talking
+about medical AI. There was a project
+a few years back where it was a radiology project
+where a model was given an X-ray and somehow the model was
+trying to find pathologies, but was making mistakes in
+certain odd out of distribution examples. And then the person actually
+looked into it with the doctor, and found out that
+every human that had kept their necklace
+on the X-ray, which I imagine you're
+not supposed to do, was being considered
+a pathology. And then that problem can be
+resolved in many different ways. You can go after
+the model weights and say, we're going
+to retrain the model, we're going to refine the model,
+et cetera, with more examples from these type of situations. Or in the case of
+an agentic AI, you could actually have a chain
+of thoughts which says, first, check if there's
+any objects on the image, and if those objects are
+here, please ignore them, then go and classify. So there's different ways to
+solve that types of problems. Yeah. OK. Thanks for sharing. Which takes us to
+chain of thoughts-- or sorry, prompt chains, which
+is slightly different than chain of thoughts. As you get into more complex
+prompts in your startup, it is helpful to decompose the
+prompts into multiple prompts. And the reason is not
+always performance as much as it is testing your prompts. So I'll give you an example. Here's a complex prompt
+in a single step. Read this customer review and
+write a professional response that acknowledges their concern. Explain the issue,
+offer a resolution. Here's the customer review. I ordered a laptop. It arrived late,
+blah, blah, blah. And here's the output
+that the model suggests. Dear customer, we
+apologize, blah, blah, blah. Something pretty generic. Instead, you could
+break down the problem into smaller pieces such as
+piece one, extract key issues. Identify the key
+concerns mentioned in the customer review. Here it is. Second, create a
+response structure using these issues
+draft an outline for a professional response
+that acknowledges concerns, explains possible reasons,
+and offers a resolution. And prompt 3, write
+the full response. And then you end up with
+something that is tighter, more aligned with what
+you're looking for. The advantage is not
+immediate performance boost is that you can actually test
+those prompts independently from one another,
+and you can determine where is the model failing. Is it failing at
+identifying the key issues? Is it failing at creating
+a response structure that follows our ways of writing
+and our values as a company? And then third, does
+it just write poorly when it brings it all together? Each of these prompts
+can be tested separately. They can be improved separately. So think about
+the second prompt. The second prompt could
+move into a few shot prompt where you actually paste. Here are the best emails. The best performing email
+responses that we've seen across our database. Let me give you 10
+examples so you know what a good response looks like. Adapt it to this case. You could also say a company's
+communication principles might change over the years. Every three years, you
+update your communication. Maybe this word is
+now called that word. You've seen that
+happen in companies. The word transformation might
+be called change management or whatever. Something changes in
+the corporate lingo. Well, you could directly
+go to prompt number two and say, by the way,
+here's how we talk here. Here are the words we
+use in our company. Please use those
+independently from the rest. If you hadn't broken
+down this problem, you would be creating a
+massive, complex prompt here and you wouldn't be able
+to determine what is causing a friction or an issue. And so this is what a
+prompt chain looks like. A prompt one is
+working on task 1 and outputting something that
+might be used by prompt 2, which is working on task 2
+and outputting something that might be used for task
+3, and so on, until you get actually something that
+is exactly what you wanted. Prompt chains are
+very common as well. Now, you can guess when
+you're using an AI product. Are they using a prompt chain? Are they using a
+chain of thought? Are they using blah, blah, blah? You can actually tell. You can always
+test your prompts. And so this is an example
+of a very simple test on a summarization task. You have four tests. The first two is comparing
+a refined summarization prompt with a baseline
+summarization prompt, same for the last two. And then here, the
+test case is given. So summarize this and then
+you get the generated output. And you can actually use
+either quantitative measures or qualitative
+measures called evals. We'll talk about them. There's software that can
+allow you to do that at scale very quickly. So for example, Workera uses
+something called Promptfoo that allows us to test every
+new model at the same time on a single task and say, oh,
+GPT-5.6 [? all ?] outperforms on this process all the
+previous models that we've used, but on those processes,
+it falls short of it. And of course,
+each company would try to build their eval
+set for their own purposes. The whole point is
+that you are the best in the world at what you do. So in the case of the
+legal AI companies might imagine they have a full
+AI eval set on M&A activities, or things like that, or
+employment agreements or things, where the summarization
+actually has to match what a legal expert has done. Sometimes those evals
+can be quantitative, where you can actually
+score very simply. We've seen an example
+in the last lecture with coding graders. Sometimes it's qualitative. And in the previous
+case, actually, it's qualitative where
+there is a score that might be given by a
+human qualitatively or that might be given by
+what we call LLMs as judges that are very popular. I'll give you three
+examples of LLM as judges, and I'll give you a practical
+use case from Workera. So figure 5, which is all
+from this Chatbot Arena LLM as judge paper and MT-Bench. So the first one shows a prompt
+for an LLM as a judge that is a pairwise comparison. So it says, please
+act as an impartial. This is an agent that's
+meant to be providing scores to evaluate your own agent. So it's a separate agent. Please act as an impartial
+judge and evaluate the quality of the responses
+provided by two AI assistants to the user. You should choose
+the assistant that follows the user's instructions,
+answers the user's question better, and your
+evaluation should consider factors such as
+helpfulness, relevance, accuracy, depth, creativity,
+blah, blah, blah. And then I want you to
+output in this format. A, if the assistant A is
+better with the brackets. B, if the assistant B is better. And C, in brackets for a tie. So here, you have a few examples
+of what we talked about. One, you want structured
+outputs and you want to make sure that your
+model is able to output things in structure. There are LLMs that are really
+good at structured outputs that you might use here. You've heard of Jeff and
+structured outputs from OpenAI as well, probably. But the point here
+is that you're going to start
+answering this question and your judge will determine
+which one of the pair is better. Here is a slightly
+different one, which is the default prompt
+for a single answer grading. So here, no comparison. We want you to
+output a rating based on certain factors such as
+relevance, accuracy, depth, et cetera. And the third one
+there on figure 8 is a reference guided pairwise
+comparison, where we're actually providing a rubric
+or a reference that the LLM has
+judged can use in order to score across
+different dimensions. So all of that. There's many more
+examples in the paper, but I wanted to show you
+a few examples of prompts for LLM judges. And they are meant
+to apply generically to all sorts of tasks
+so you can try them. OK. That was the first line of
+optimization prompt engineering. By now, you should be an expert
+at all these methods on prompts. Not too complicated, right? So fine-tuning. If you know me, you know that
+I'm not a fan of fine-tuning. I've done fine-tuning
+in the past life when I was a grad student, but I just
+will tell you why I'm not a fan. Or maybe you tell
+me what you think, but why would
+fine-tuning be annoying, or why would you
+not use fine-tuning? So remember, fine-tuning
+is like we take a model and we train it further
+on a specialized data set sometimes in order to
+sometimes actually modify the weights of the
+model or add a head and modify the
+weights of that head in order to perform
+a task better. But why is that cumbersome? Yes. It might take a long
+time to do fine-tuning, and you have to worry about--
+you don't know what abilities you want to keep and
+you can sometimes regress whenever
+you're training, like fine-tuning [INAUDIBLE]. Great, yeah. Great points. You wanted to add something? Yeah. [? It takes long ?]
+to create a data set. Yeah. Totally right. It takes a long time to
+create a good data set. Yes. You might find yourself
+just repeatedly fine-tuning once,
+like, [INAUDIBLE] once, but then your application
+changes a little to do it again. So you might find yourself
+fine-tuning again and again because your task might change. But also, maybe the next
+foundation model that's coming is actually beating your
+previous foundation model fine-tune. So you just fine-tune the old
+model and your fine-tuning does not apply to the new model. You need to restart, [? which ?]
+is more compute, possibly more data. Yeah, totally. Yes. So I don't have an answer. I have a question on this. So given that we can take
+such big problems, what will be the difference
+between fine-tuning and me dropping the context
+and feeding it to the [? lab ?] and saying, OK, this is going
+to be your context [INAUDIBLE]. Great question. So to repeat, what is the
+difference between why would we fine-tune versus actually use
+the context management methods by saying instead of using data
+in order to modify the model weights, use data as context. We insert it in the right moment
+so that the model is aware of it in context learning. I totally agree with you. That's exactly the point
+of this slide is now that we have a plethora of
+methods around the model, we might not need
+fine-tuning anymore. In fact, look at the
+few-shots example. Few-shot prompting is so
+much easier than fine-tuning. You could use those examples
+to fine-tune a model and modify its
+weight, but you would run into a few issues,
+the one you mentioned, which is catastrophic
+forgetting. If you modify the weights,
+it might make you better in one area, but make
+you worse in another and you wouldn't notice. Second, few-shot prompts apply
+to any generation of models, so when Astra 6 comes,
+you can use your few-shot prompt on Astra immediately. If you fine-tuned, you will
+need to go back and fine-tune. You would not even be able
+to fine-tune it oftentimes. So there's a lot of reasons why
+you wouldn't do fine-tuning, and you would use the
+methods we see today instead. So, yeah, those
+were my bucket list of why I would not
+fine-tune, or I would stay away as much as
+possible from fine-tuning. Not saying it's not useful,
+but it's a big decision to go into fine-tuning. Like, you're going to have
+to maintain the model, retrain the model, collect data. It's a lot. So fine-tuning requires
+substantial labeled data, as you said earlier. Second, fine-tuning
+models may overfit to specific data losing
+general purpose utility, which means using it's catastrophic
+forgetting essentially. And then time and cost
+intensive, especially if the base model are
+still getting better. Now, if the models
+by the frontier labs and the open
+source community were not getting better, I
+would argue go and fine-tune because you have time. It's not getting better anyway. But if they're getting better,
+probably, not worth it. There are certain areas
+where fine-tuning makes sense if the task requires
+repeated high precision output, legal writing,
+scientific explanation. So if you look at
+Harvey and Legora, like those startups
+that do legal AI, they do a lot of post-training,
+which is fine-tuning, essentially, kind of. But it would be worth it because
+of the size of their business, because of their investments
+into post-training. So for them, it makes sense. And legal AI is very
+specific, although one would argue that the next
+few years will tell us if it makes sense. And then general
+purpose LLM can struggle with domain specific
+language, although it's getting better as we speak. Now, I want to show you a funky,
+fun example of an employee at a company or researchers that
+had the interesting idea to try to fine-tune a foundation model,
+in this case, GPT-3.5 Turbo, in order to replicate
+himself at work. So he took on 140,000 Slack
+messages that he dumped into a database, I think,
+cleaned it, et cetera, and decided to modify the
+weights of the network in order to fine-tune it. And funny enough,
+here's what happened. So it then tried
+to query that model and say, write a 500 word blog
+post on prompt engineering, thinking that the model will
+now take care of my work. I can peace out so I don't
+need to work anymore. But the model responded, I shall
+work on that in the morning, which it learned
+from the data set. Then it said it's morning
+now and the model responded. I'm writing it right now. It's 6:30 AM here. Write it now. OK, please. OK, I shall write it now. But I don't know what you
+want me to do, essentially. So this gives you
+a funny example of why so much
+effort in fine-tuning might have actually learned
+the inherent salient features of the data sets,
+but it's not doing what you intended it to do. Yeah. OK. Which takes us to RAGs,
+Retrieval-Augmented Generation. And so we've seen
+some of the challenges of standalone LLMs
+such as context windows are not unlimited. So models can only remember
+a certain amount of input. There's knowledge gaps. Training cutoff has
+gotten better recently, but it's still not perfect. So sometimes when you ask an
+agent about the news today, it's actually not
+built inside the agent. It's not the native
+understanding of the agent. It is using a browser web
+search, using a web search API that allows it to say,
+oh, there is currently a shortage of ice
+cream in the world, blah, blah, blah because
+I've seen it in the news. So that's not native to the
+LLM, that's a web search tool. But LLMs are being
+trained constantly, so the cutoff date moves. So for example, if I forgot
+the last generation of model might have a cutoff
+date in September 2026. And so anything that happened
+before that, technically, the model should know a
+little bit of historical facts about it. But anything that happened
+after, it's just not aware at all. In an ideal world, we have
+unlimited context windows, but we also have continuous
+online machine learning, which is the models are
+learning as they go. As people are producing
+data on the web, labs are staying away
+from that because it can create drifts and big issues. So they don't want to serve a
+bad product because the model has started to drift. So in practice,
+that's why they use the cutoff dates because data
+is being cleaned, reviewed, evaluated, et cetera. Ideally, happens continuously. Hallucinations, which is
+output might be incorrect or not grounded in reality. And also, oftentimes,
+I don't know about you, but when I ask something
+to the assistant, I like to have sources
+to be able to go and see, OK, what is the actual source? What's was the research paper? What's the blog or
+article that you're referencing so that I can see
+the first party information? And a standalone LLM without
+any infrastructure around it is not able to provide
+the source oftentimes. That comes from something else. And RAG is solving those
+problems by doing a few things. Integrating external knowledge
+sources such as databases, documents and APIs. Ensuring answers are more
+accurate, grounded in reality and up to date. And also, they
+give more developer control, allowing
+for customization without training the model. The second point is
+particularly important. And can you think
+of fields or domains where maybe there's a lot of
+new stuff happening constantly? And being accurate is
+extremely important because it could be a
+life or death situation. Can you imagine where you would
+have some documentation produced by humans? Any ideas? What's the domain with the
+life or death situations? Medical field. Medical field. Yeah, think about
+pharmaceuticals or the medical field. But why would this
+be useful in pharma? Well, what I'm thinking
+is side effects, because sometimes the
+cure detected late into the application of a
+medicine or something like that. Like GLP-1s have
+some accommodation. We just knew about it now. Yeah, think about-- so
+I repeat what you said and add a little bit
+like there's always new medicine coming
+to the market, right? Those medicines
+follow regulations and there are documents
+that are produced that describe the effects
+of that medicine that has been tested. Let's say you're a
+patient and you're using an assistant in health mode. Well, a hallucination
+is very costly. You don't want to tell a
+patient to take something that they haven't been--
+they should not take. It's very, very important. You do not want to give
+guidance on a medication that is inaccurate. It is a life or death situation. So RAGs are particularly
+important in that space because you can ground
+your LLM into documents that have been vetted. So these are the documents
+on the new medicine. And now we have two new
+GLP-1 coming into the market. We're adding two documents
+to that database. You only refer to that database. You always tell what
+sources you've been using. And in fact, if we discover
+one adverse effect of one of these medicine, we
+can update the documents and the model will
+immediately-- next time, it queries the document,
+know that it's been updated. So those are examples of fields
+where RAGs are important. So now, let me give
+you a quick overview of how RAGs work in practice
+on a question answering task. So the user queries, what are
+the side effects of drug X? And we've said that
+there is a knowledge base of medical
+documents that have been highly curated by experts. Those knowledge base documents
+are embedded into vectors. We have seen that
+together in the class. The query is also embedded using
+the same LLM embedding approach. Of course, for faster search,
+we store in a vector database the embeddings similar to
+what we did with FaceNet when we looked at those vectors
+and we performed a search. Remember when someone was
+getting in the gym or not. And then those are compared,
+thanks to a distance metric. And the goal is to
+find the documents that are the most relevant
+based on embedding distance to the user's query. Finally, once we
+found those documents, we want to augment
+the initial prompt. So we would say add retrieve
+data to the user's query. So the ultimate prompt
+becomes answer user's query based on docs. If answer is not in the
+doc, say, I don't know. And that allows you to
+control the LLM much better because you've
+said, here, the user is asking about the
+side effects of GLP-1. You've found the documents that
+describes the current ground truth for GLP-1, and you've
+used that in your prompt and you've answered it, and you
+can source back to the document. Does that make sense? That's Retrieval-Augmented
+Generation. And it's called like that
+because you have a retrieval step. You have an augmentation step. And then you
+generate the output. Yes. When you add it
+to the user query, are you converting it back
+to its original format or is it still using
+just like the embedding? Oh, for the doc? Yeah. Yeah, you're using
+the doc itself. The embedding is used only
+for the retrieval steps to be able to identify,
+because those knowledge bases can be very big. You want to perform an efficient
+search, find the right document. Then the document
+is pasted as is. Of course, if the documents--
+that's a good question, actually. When we look at
+improvements to RAGs, if the documents are really
+big, you might actually have hierarchical embeddings. So you're able to
+embed the document. You might embed each
+chapter separately. You might embed each paragraph
+separately, potentially. So that when the
+retrieval is performed, you're actually finding the
+document, finding the chapter, finding the paragraph, and
+then using the paragraph only in your prompt
+hierarchical search. Another thing that
+could go wrong is that user queries are usually
+much smaller than documents. Those documents
+can be very long. User queries are
+usually very simple, so the embeddings might look
+different because of that. So one method is to generate
+a hypothetical document using the user query. So there's an additional step. The user query is what are
+the side effects of drug X. The model actually generates
+a fake hypothetical document. It's OK if it's fake
+because we're not going to use the
+document practically. We're only using
+it for retrieval, generates documents on the side
+effects of drug X randomly, and then uses an embedding of
+that to find the right document in the database. That's a technique that's
+been used by RAG researchers. There's many, many techniques
+over the last few years in RAGs. But I'm not going
+to see them all, but I'll give you a paper that
+has surveyed the field if you want to dive deeper into
+Retrieval-Augmented Generation. Any question on RAGs? Yes. So why do you do
+the embedding stuff instead of doing a search
+across your corpus of documents? Like, why is the embedding
+alignment, the right way to go about it? Yeah, why do we use
+embeddings instead of doing a corpus search? It's because the size
+of the knowledge base. Usually, it's so big
+that you need embeddings. Yeah, it's faster search. Yeah. Have you seen any other uses
+of RAGs in practice in products that you've used? Can you guess which
+products use a RAG? Yeah. NotebookLM. NotebookLM. Yeah. How? Why? I think it only
+uses the versions that you generate answers to. Yeah, so NotebookLM
+is an example where you can actually
+tell the model what sources you want to ground itself into. And it might use a
+RAG in certain cases, but it might also-- depending
+on the size of that, it might not even need a RAG. It might just do in context. It might load it into the
+context and constantly retrieve. Yeah. Sorry, I know there's
+something called WikiChat, and basically, it's
+like a system where you're asking the questions
+and it will only give you grounded answers [INAUDIBLE]. Yeah, WikiChat, I don't
+know specifically this tool, but I can imagine that even if
+you put a chat on Wikipedia, I would imagine Wikipedia
+would benefit from a RAG so that you can
+embed each document. And then the user
+asks a question, it finds the document and its
+answers based on the source very well. The memory feature
+of any chatbot. The memory feature
+of any chatbot. No, but we're going to
+dive deeper into memory, and we'll see why
+RAGs might not always be the best for the memory
+feature of a chatbot. It might actually correct. You'll correct me
+because there's a portion of memory systems that
+uses RAGs, but not all of it. Yeah. OK, good. Thank you. So we've seen so
+far better prompts, prompt chains,
+fine-tuning, retrieval. But how could we extend
+the capabilities of LLMs from performing
+simple tasks, which is the majority of what
+we've seen together right now into handling multi-step
+workflows, long horizon tasks with autonomy
+and proactivity? That's the point of the
+next three sections. So we're getting very
+close to the frontier now. OK, let's start
+with definitions. Here, we're talking about
+engineering AI agents. OpenAI says agents are systems
+that independently accomplish tasks on your behalf. A workflow is a
+sequence of steps that must be executed
+to meet a user's goal. To give you a concrete example
+between what we've seen before and what we're talking about
+now, a user can query a chatbot and say, what is
+your refund policy? And the response
+via RAG is refunds are available within
+30 days of purchase. RAGs are really
+useful in that case, because the company wants
+to maintain its policy into documents,
+and it only wants the LLM to answer based
+on what's in the document. It doesn't want the
+LLM to go rogue. So RAGs are very used
+in that situations. But now you want to extend
+that so that the user can ask, can I get a refund for my order? And in this case, an AI agent
+will retrieve the refund policy using a RAG, will
+ask back, can you provide me your order number? We'll get the order number. Query the API to check the
+order detail and confirm you. Your order qualifies
+for a refund. The amount will be processed
+in three to five business days. That would be an agent
+because it's multi-step, because it's very fuzzy. It can decide what actions
+to take in between. There's a lot of
+specialized agents. I mean, you've seen cognitions,
+AI software engineer, you've seen Sierra
+customer support, Harvey. You've used Workera where
+the agent determines what's the question I should
+ask someone in order to maximize my confidence about
+their skill and move from there. There's countless examples
+of specialized agents that are popping out everywhere,
+where companies are trying to be really good at one thing. McKinsey also has an
+interesting study from 2024, where they worked with
+the financial institution, and they looked at a workflow
+which involved a relationship manager and a credit
+analyst, and they saw that the relationship
+manager was trying to create a credit risk memo. And the process followed
+four or five steps where it was gathering sources
+on borrowers loan types. It was working with the credit
+analyst to analyze the data. It was spending 20 plus
+hours writing the memo and then the RM
+reviews the memo, provides feedback,
+and the credit analyst continues to work on
+it until it's done. It passes the bar. They saw that with AI agents,
+the RM can prompt directly the Gen-AI agent so not work as
+closely with the credit analyst. And then at the end, the credit
+analyst and the relationship manager review the memo,
+give feedback to the agents, and have reduced by 20%
+to 60% the workflow. And these are
+workflows that have been running for
+decades at companies that are now being reduced. And reduction saves time
+and money for the company and allows people
+to actually raise the bar on the quality
+of their project. So this is what
+McKinsey found out. Now, how does it
+work in practice? We've seen simple building
+blocks of an agent. And I want to use in
+the next few slide the flight booking example
+because it's an easy one. But the user says, book me
+a flight to New York City. The LLM says, here are some
+airlines you should try. That's all he can say for
+now, because it's just an LLM. OK. So questions for you. What capabilities do we need to
+give the LLM to actually book the flight? What do you think? What capabilities would we
+need to give the LLM to book the flight? And how does the LLM
+communicate with those things? It also needs access to your
+credit information [INAUDIBLE]. So it needs access to
+the web to do search. I agree, although I don't
+know if it needs access to the whole web. There might be more
+specialized tools that it could use because
+it might be overwhelming. But I agree it needs your
+credit card information as well in order to pay on your behalf
+if you wanted it to do so. Yes. [INAUDIBLE] it will need access
+to some tools and program that interact with the
+environment and get reasoning from the feedback. And apart from that,
+we need a base model to do all these things. So you said base model can
+be using a harness that would interact with
+the environment, have execution loops, get
+reasoning and feedback and then iterate. Totally right. We're going to see that. What are examples of tools that
+the travel agent specifically would be using? [INAUDIBLE] maybe the MCP and
+maybe get access to the website or-- I'm not [INAUDIBLE]. So you mentioned MCP. MCP APIs are
+protocols that allow us to gather data or information
+which we are going to use. But what are concrete examples
+that the booking travel agent needs to have in order to be
+doing what it needs to be doing? It needs credentials
+to access the site. OK. So for example, it
+needs credentials to access the site
+potentially, maybe some sites don't need access. Again, you're going from
+level 1 to level 5 autonomy, let's say, by saying, yes, if
+it had everything about me, it should be able to book. But let's start simple. How does a standalone LLM even
+get to actually showing you the flight it wants to book? Yeah. You have to be able to
+pull a list of flights. OK, from where? From the website [INAUDIBLE]. OK. So flight API. It needs a flight
+API or an MCP that can say what are the flights
+available from SF to NYC. Also, it doesn't know
+that you're in SF. Remember, the query. Just say book a flight to NYC. So it probably
+needs your location. That's another
+tool-- geolocation. So geolocation is one tool. Flight API is another
+tool so that it can query what flights are available. What else does it need? Yeah. Access to your calendar just
+when you would want to go. Yeah, access to your
+calendar so that it can look at what are you up to. And maybe on your calendar,
+you have Thanksgiving in New York with your family. And so it guesses that, OK, are
+you talking about these dates? You're right, that
+would be helpful. The calendar API or
+the calendar MCP. What else? What user preferences? Maybe you have a preferred
+alliance of airlines because you have your miles. Maybe you have a
+preferred airline. Maybe you have a
+preferred class of flight. Maybe you have a preferred time
+of the day that you need to fly. Maybe you hate red eyes because
+you can't sleep in a plane. All of these things will also
+need to be accessible somewhere. So long story
+short, we will need to give the LLM a lot of
+tools and some examples that you mentioned, search
+flights, read calendar, and then book flights if you
+have the credentials. All of these would allow
+you to build a travel agent, so would need to
+make tools available. What does a tool called
+look like in practice? It could look as easy as
+the tool that we're using is search flights. And we're giving a few
+arguments such as SFO to JFK, Max price of $800 and
+then non-stop equal true. It's a simple tool called
+to a search API for flights. Same thing would apply
+to booking hotels. OK, now let's move
+forward a little more. Suppose the search returns
+no flights under $800. What should happen? Currently, LLM is stuck. [INAUDIBLE] case to make
+progress and get a user feedback. Can you afford that? So we needed to be able
+to go back to the user and maybe ask for more budget. That's possible. Yeah, totally. Yeah. Very good. [? Good ?]
+check if there's any flight that isn't like
+a lot over above $800. And then tell the
+user about that. Yeah. You want it to have
+some flexibility because it might-- another
+example of what you said is it can look at
+nearby airports. Maybe instead of SFO, it can
+look at Auckland airports, which is not so far. And then maybe it
+finds a better flight. Like, it needs the flexibility
+in order to do that iteration. And that is what you would
+call the execution loop here. For those of you who have heard
+about the ReAct framework, reason then act and repeat. That's exactly what's
+happening here. You are giving an ability to the
+LLM to think, reason, and react. And act again. And so what it looks like
+in practice is LLM calls the search flights, tool
+returns no matching flights, LLM decides to search
+nearby airports, tool returns three alternatives
+that meets the specifications and then presents the
+options to the user. The user accepts those another
+tool call to pay on your behalf. And then you're done. What could go wrong if we let
+the LLM execute these actions without any control? Yeah. Well, you're letting it go all
+the way to booking a flight, then you could book a
+flight to [INAUDIBLE] they could book a flight that
+you didn't confirm and save it. There's people
+like you don't know if you have a stopping
+condition [INAUDIBLE] stop. But if you don't properly
+have that set up, [INAUDIBLE]. Totally. What you're saying is that
+out of all the tasks we've seen together, the mini tool
+calls, et cetera, some of them are more sensitive than others. In fact, the payment
+is pretty sensitive because it could be booking a
+flight without you having agreed to that flight, which is very
+cumbersome because not only you might be overpaying, but you
+might also be put on a flight that you hadn't even
+looked at the seats or it's not matching the
+time you want to leave. So we need to have guardrails
+around that type of stuff, even if it's just flight
+booking and it's not medical AI. And so the question is what
+decisions should the LLM make and which should be
+enforced by software? And this is the type
+of stuff that you would put also in your harness. So that's the
+definition of a harness. You mentioned it
+earlier is essentially the infrastructure that
+runs and controls the agent. So the execution loop runs here
+with the LLM at the center. It is able to
+perform some tools. And then the harness adds
+context such as memory about your preferences,
+some special instructions, such as you're allowed-- or
+permissions such as you're allowed to retry failed calls. You can enforce spending
+limits you have to enforce, so you cannot buy anything
+above 800, you're not allowed. Or track the execution
+state, so you always maintain a state within
+the harness that tells you, have I been working
+for 10 hours? And what are the logs
+of what I've been doing? And then finally, always require
+human approval for the booking. Those are things that the
+harness will bring in. So that's where we get to. We have been able now with all
+these methods and tool calls, to engineer AI agents. And I'm not going to get
+into the details of designing a good tool. There's a lot of
+good resources that tell you how to design a good
+MCP, how to design a good tool, how to make it as
+token-efficient for LLMs or agents that are
+communicating with your tool. We could get into those
+details at some point. Any questions on basic tools,
+harness execution loop? Nope? Good. Is the harness anything
+beyond just a set of prompts that it's continually
+referring back to what is there more advanced engineering
+going on there, or is it more just like a skill,
+or it's like a set of prompts? Yeah, is the harness a basic
+set of prompts or is it more complicated than that? It depends. Harness can be
+basic in practice. It depends on the
+company building. It can get really complicated. I'll give you an example
+that someone at Workera built where if you go at
+the end of an assessment, when you get your score, after
+being assessed on your skill sets, you have the
+opportunity to appeal a score. You can say, hey, agent, I
+disagree with how you rated me. It was unfair for XYZ reason. That is an entire
+workflow that runs on top of the model that is
+part of the broader harness, if you will, where another agent
+will be reviewing the appeal. And if the confidence
+is extremely high that the appeal was right,
+it might actually immediately respond to the user
+through that workflow, but also update the
+state of the harness, saying that, by the
+way, we've caught an issue with this question, and
+that question has been updated. And here's the new version. And just to remember that. So this is an example of a
+slightly complex workflow that would fall under
+the broader harness. So things can get
+very complicated, as you might imagine. The same workflow can
+send something to a human. And there could be
+another workflow that determines which human
+expert is the right person to review that appeal. Do we need a machine
+learning expert because this was a machine
+learning assessment? Do we need a
+communication expert because it was a behavioral
+assessment on communication that adds another layer
+of complexity, and that falls under the
+harness that gives permissions? You have permission to do these
+three things, but these four things, you have to check,
+and these are the humans that can approve you. So it can get very
+complicated really quickly. Yeah. How does the agent know
+how to use tools like, are the tools just
+described in the talk? And there are a lot of tools
+that just create context flow. Yeah, very good question. How do agents determine
+what tools to use, when to use a tool, et cetera? Yeah, so that's
+part of tool design. It's like you want to design a
+tool that uses a model context protocol, the protocol that
+Anthropic introduced and is widely used today where
+in your-- it's very similar to designing an API. But essentially,
+you want to say here is what I need from you if
+you want to use our tool. Here's the information I need. And so go back to
+your user if you don't have the whole information. So let's say I
+tap into that tool and it says I need the amounts
+that the user wants to pay. Go back and get it so that I
+can actually send you my output. That's part of it. The other part is
+when to use it. It's like this is actually
+the purpose of this tool. This tool is built for giving
+you the flights within 24 hours. And you need to give the
+geography, the budget, the preferred airline
+that is the required field and the optional fields. So we designed those tools in
+order to be clear for any agent that those tools
+are used like that. And then in practice, tools are
+not loaded natively into an LLM. If you use a model, you might
+have to turn on the connectors to go to connectors and
+say log in on my behalf so that it keeps your login
+when it wants to use it or connect it, or
+allow or disallow with permission or
+without permission. All of that is part
+of the design of MCP. I wonder what is the similarity
+between fine-tuning and harness, or how do people choose? Similarities between
+fine-tuning and harness. The main difference is that
+fine-tuning affects the model weights. Harness does not modify
+the model weights. So fine-tuning, we
+would push the weights in order to meet
+the new training data to increase the loss or
+decrease the loss function. In this case, we're
+literally just adding context to the model. The difference is that this
+would be more token-intensive. So for example, in the
+flight booking example, you see the harness had
+some memory and preferences of the user. So imagine the model
+is keeping a file that where it can read and
+write to that file, the memories it kept about the user. So the user told me that
+it hates this airline. Let me remember that
+it hates that airline. That memory is loaded into the
+current session as context, and so it is increasing
+token costs immediately. If you were to use
+fine-tuning instead, you might actually create a
+data set where it describes the preferences of a user and
+then train the model on that, and the model will
+know natively. But again, we run into issues
+of catastrophic forgetting and things like that, which is
+why we wouldn't use fine-tuning for that reason. Yeah. This is a more specific
+version of my earlier question for permissions
+specifically, like, are you just giving the model
+prompts of what it can and can't do, or is there any
+and hoping that it reads the prompts correctly,
+or is there some kind of hard coding somehow? Yeah, yeah. Good question. On permissions, is it fuzzy
+or is it deterministic? It can be both. It can be for
+payments, you are not allowed to pay unless you put a
+signature that shows me you've asked the user. It can be as simple as that. It's deterministic software. Or it can be based
+on your confidence. Give you an example
+like-- another example, I mean, from Workera because
+that's where I spend my time. But we have one of
+these product loops where let's say a user
+reports a bug on the platform. There's plenty of ways
+to report the bug. There's an agent that's going
+to review that bug, right? If the agent determines that the
+bug is cosmetic, it's a typo, let's say. Well, we shouldn't need
+to slow down the process and have a human review that
+typo if it's as silly as a typo. So based on
+confidence thresholds, we might actually let the
+agent do it themselves, and that might be
+more of a fuzzy rule. Again, you would
+need to have evals. That test is the
+agent good, actually, at categorizing whether
+this is a low stake problem or high stake problem. And you wouldn't want
+to take a risk if it's a high stake issue at scale. Does that make sense? So this takes us
+to personal agents. So I find them
+quite interesting. I've been using
+some of them a lot. And I invite you to do so. And what's special
+about them is you can chat with them on
+a chat-based system. And they do a lot of the
+work in the background, so you don't even see all the
+trains of thoughts, and so on. They just give you the output. So I assume you're
+familiar with some of them and you've used them. We're going to move
+to Menti and I want to think about this question. What additional capabilities on
+top of what we've seen together are needed to turn a
+task oriented agent into a persistent personal-- OK, some people have
+already answered. --into a personal assistant. OK, let's look at some answers. So web, yes, for sure. Web search is very important. User preferences. User info. Yes, imagine it
+didn't have a state or it didn't have access to
+your preferences at all times in memory. Imagine how many times it
+has to come back to you. This is not about this. This is about autonomy. So we need it. Shared memories, personal
+info, caring totally, memory about user
+preferences, access to tools, resources customized
+to the user. I like this one. Scheduled events. For automatic execution, we're
+going to talk about that. It's like I use
+instant a lot and I like to ask it like,
+every day at noon, give me a list of top 10 GitHub
+repos and product hunt stuff. Just like [INAUDIBLE]. So you told your instincts
+every day at noon, perform these tasks. And this is a scheduled
+run that finds the GitHub repos that you like. And it knows your preferences. And it probably refines
+itself day by day. Yeah, amazing. Yeah, good example. Yeah, general decision
+making tendencies. Yeah, honestly. Maybe it has a file
+that says, hey, this is where [? Keon ?]
+allows me to go by myself and make the decision. I've noticed that. And I've actually
+checked with him. And these are the areas where
+he loves to get checked in on. So you can see that. Stricter safety guidelines
+to avoid serious mistakes. Yes, totally. So a lot of permissioning
+built in the harness. Calendar reminders, [INAUDIBLE]
+harness, long-term memory. We'll talk about
+memory, but I like that you are separating
+short-term and long-term memory. Yeah, why do we need to
+differentiate long-term memory from short-term memory? Because I feel like
+long-term memory, we need to know about the
+power of our original task or our object. And if we've done
+something wrong, I finally go back
+to the first one to make sure that we can
+accomplish the original task. So first thing, yeah, it's
+like as you experience as an agent-- as an agent
+experiences new conversations and logs, it should determine. Is this experience something I
+will need immediately or often, in which case, I will put
+in the short-term memory? Or is this something I might
+need to query from time to time, like, a user's birthday? Do I need a user's
+birthday every single day? Probably not. Let me put it in the
+long-term memory. And the reason is
+that short-term memory is token costly because it gets
+loaded every time pretty much. And so we want to make
+sure we have a hierarchy between those two things. Yes. So other people have
+said the same thing. More react loops, yeah,
+probably, honestly. Probably more react loops. Probably subagents
+behind the scenes that are doing a lot of
+specialized work potentially. That is true unspoken rule. So it needs to be-- I like this one. Yeah, I like it, because what's
+good with this assistance is they are proactive. And for example, your
+passport might be expiring and you did not say to
+the assistant that's, oh, go and make sure I put a
+reminder or blah, blah, blah. But because saw it,
+it might actually sometimes if you
+notice, be proactive and say, oh, don't forget
+to update your passport. Renew your passport. OK, this is a good
+answer as well, for sure. Task tracking security. Very good answers here. OK. Good. I like it, I like it. Thank you. So we're going to go
+into those topics now, starting with proactivity
+and long running tasks. Long horizon agents. So the point is that the agent
+can initiate work on their own or based on a schedule. Someone discussed it here and
+carry it through over time. So the first concept is
+the concept of proactivity, which is when to act. You've given an example. Proactivity can
+be user-initiated. So hey, check the flight
+now, I'm prompting you. Or it can be put on
+a schedule every day at noon do x, y, and z. For those of you who
+are software engineer, this is an example of a
+cron job that's running. So it's actually not agentic,
+it's a software systems. We know how to do it. But the interesting thing
+is that there is also-- so by the way, there's
+also event driven triggers, which, again, in
+a software world, it's a webhook for those of
+you who are software engineers. So it's not a new concept. It's a concept that software
+engineers have worked for a long time, maybe
+rebranded for agentic AI, but it is software. The interesting
+thing, though, is that an agent might be keeping
+a file of all the webhooks that it's looking at, like,
+hey, these are the events. If anything happens,
+trigger something. So it is constantly looking
+in a database for things that it can trigger. And sometimes this thing is
+user-driven every day at noon do this. Sometimes it's the agent
+that actually says, I've noticed the passport
+is expiring in December. Put an event trigger
+so that I can remind the user without them asking. It's kind of beautiful. Yeah. The second piece
+is long-horizon. We want to carry out tasks
+that take hours and days and preserve the state
+and resume later. And of course, this takes
+some infrastructure. So we need filing systems
+that preserve the state. We need the
+infrastructure ability to have permissioning built-in. When do I need human approval? Can I do and perform
+long-horizon tasks without checking? Is the checking
+stopping everything I'm doing and pausing it? Or can I do other things
+while I'm checking? Can I plan around it? All of these things are
+infrastructure plays. And then a resume reliably,
+like, think about it. One of the things that Anthropic
+has done really well with Claude Managed Agents. And they have a
+really nice article talking about how the brain,
+so the model and the harness, which they call the brain, has
+to be separate from the hands. The hands being the
+environments or the sandboxes that an agent might
+be able to use. Because if the
+sandbox breaks, you don't want the agent to break. You want the agent to notice
+and then open another sandbox or open another machine. And so it's very important from
+an infrastructure standpoint to have the brain and
+the hands separated according to Anthropic. This is brand new, by the way. This is all 2026 in
+the last few months. But I think it's interesting to
+know that because you cannot run long-horizon tasks if
+you're not thinking about the infrastructure behind it and
+allowing the separation between church and state, sort of. You see what I mean? So example with our
+proactive travel agent, we're making it better. So day zero set up daily flight
+search with a $500 target. And in the background, you're
+checking, you're checking, you're checking when something
+you're doing that proactively. Sometimes you find
+something for $480 and ask the user,
+book this flight because in the
+permissioning the user wanted you to check with him. So he does that and
+then gets the approval resumes and completes. So now we have made
+our travel assistant proactive and long running. In practice when you talk
+to one of these assistants, they have computers of their
+own with their own credentials and they can run stuff on it. OK, so proactivity decides
+when an agent starts long-horizon execution,
+lets it maintain progress, wait when needed, and
+reliably finish the task. And then, again, you
+finish a certain task. You might shut down that
+machine and you're done here, but you might reopen another
+machine for something else, or you might spend some agents
+that are working in parallel. So it's very important to
+have a brain on one side, a hands on the other side. And potentially, many brains
+and many hands at the same time. OK, I want to get into
+memory, which I personally find fascinating. And I think that memory is
+very interesting research area. I want to ask you
+a question first. Let's say you've built an
+AI assistant that had 1,000 conversations with a user. How would you design
+its memory so it can remember what's important,
+retrieve relevant information and improve over time? Let's do it in a
+minute, if you can. I want you to go
+deeper than telling me short-term and long-term
+memory, because we've seen that together. What are the mechanisms? Think about human memory. OK. Momentum to decide what to keep. Very important. Imagine you are
+keeping too much. Imagine how unworkable
+would your memory be if you were trying
+to remember everything. So actually, deciding
+what not to remember is very, very important. Yeah, fast retrieval
+of short-term memory versus long-term
+memory, dynamic memory. So memory should be able
+to overwrite itself. Oh, I got this wrong. The birthday of the
+user was the birthday of his sister or her mom. Let me rewrite that now
+that I'm correcting myself. OK, new memories need to
+be assessed for relevance against the current memory. OK, I like this. Insert the store memories. So maybe in one, you can be
+very prescriptive with the agent by telling the agent, here's
+how you should structure memory. And maybe you're not. Maybe you just say,
+hey, agent, I'll give you 1 gigabyte
+of storage for you to remember whatever you want. Just use it as you want. Could be both interesting. Yeah, and agent MD oftentimes,
+that's a memory file for sure. OK. Yeah. Prioritize subjects that
+are most often used. Make the model pay attention
+to certain phrases. Yeah, be selective. Totally. OK. I like it hierarchical
+memory was mentioned as well. OK, let's look at it together. So I'm going to use the
+Anthropic components of agent memory, which is brand new. It's from literally
+two weeks ago, but it's just an illustration
+of some of the things that are happening
+in the market. Google has great
+work on it as well. And in fact, Google
+has done a lot of work analyzing human memory and
+understanding, for example, how humans remember
+things through sleep. So let me describe
+what Anthropic does. So Anthropic says that first, in
+order to build a memory system, you need to have at least
+a transcript of everything happening across sessions. So you have session 1. You capture everything
+that's happening. Session 2, you add
+everything that's happening. So we have a constant
+log of transcripts. Then we want to be
+able to determine what's important to remember. And so Anthropic builds what's
+called Memory Nodes, which allows Claude to remember
+certain facts or things that it determines is
+important to remember. There's no hierarchy right now. There's just things that it
+feels it should remember. It's a bunch of
+nodes that abstracts a very complex transcript that
+is very long in a shorter form. Those nodes can be written in
+real-time as you're interacting during a session, or
+it can also be done offline in between sessions. So in fact, one
+thing that's special about these personal agents
+is that in the background, they might be dreaming. It's called dreaming. And it's broadly inspired
+by the human brain because if you're familiar
+with non-REM sleep, deep sleep and REM sleep, for
+example, you might know that your brain
+at night during REM sleep, during non-REM sleep
+sort of increases the strength of certain connections. And I'm not a biologist by any
+means, but I like sleeping. It can allow you to strengthen
+some of your memory. Or REM sleep, Rapid
+Eye Movement can allow you to revisit
+some memories and actually find
+new connections and create-- be creative. And REM sleep happens
+earlier in the morning and deep sleep happens
+before that, et cetera. So I'm not an
+expert, but there's a great book from
+Matthew Walker on why we sleep that I recommend. Anyway, so their
+salient observation that are written by
+Claude in memory notes. There is also memory
+representations, which are files and
+interconnected files. So think about it as Claude
+is allowed to write a wiki. Some of these nodes and those
+information in the transcripts will make it to a wiki that
+keep certain strategies, facts, and are very well organized so
+that the model can retrieve it whenever it needs it
+and update the wiki. And finally, there
+is also injected context that also comes from
+the memory representations and the transcript,
+which is the memory that is loaded into a session. That is where token
+costs can get high. So typically, the injected
+context stays very small, 25 kilobytes, I think for them. It's very small. Because you don't want to inject
+in your prompts too many tokens. You just want the absolute-- most important memory,
+maybe what you're currently working on, so that you
+don't lose track of the tasks that you're performing. And then the next
+session happens. And then within
+the next session, you have the new memory
+representation, memory notes. But the key is that
+this concept of dreaming is happening offline. OK. I'll give you a
+really good example because Claude has been
+tested on Pokémon Red, which I played as a kid. Some of you might
+have played Pokémon . It's interesting because
+Pokémon requires memory. If you remember, you have
+to remember your objective. Which gym are you going to go
+and beat the chief of the gym? What are certain areas where
+you find certain Pokémon? Maybe when to use a
+master ball or hyperball, or a basic Poké ball, depending
+on the strength of the Pokémon. I mean, I don't
+know if everybody's familiar with the
+game, but those are things that
+require some memory, and that's why a good player
+can remember the locations to go to and the routes to take. And so, they actually
+tested Claude Sonnet 3.7. So a lower-performing model,
+with a stronger model, Fable 5, and looked at,
+what are the things that differ when it's managing the
+memory using these concepts. So let me give you
+a few examples. One thing that Fable 5 did
+really well in the article was it failed seven times
+with a Poké ball trying to find a Magikarp and capture,
+and it succeeded after. And then it kept in memory
+that what it did to succeed, and it varied the time where
+it pressed the button when the Poké ball is kind of
+capturing the Pokémon, and it kept that in memory. Not sure if it's the
+truth, but actually, it remembered that it
+failed multiple times and it kept in
+memory that strategy or that gameplay that helped it
+so that it can use it next time. Similarly, there is at
+some point in Pokémon where you have to go
+through mountain moon and you have to
+go through a cave. Maybe you remember
+that, maybe not. And there is a Poké
+Center on the west side, and you have to get to
+whatever city on the east side, and it's very complicated. There's traps in the
+cave and it can reset. And it turns out that both
+models fell in the trap and got sent back to the
+entrance of the cave. But one of them
+was not good enough at memorizing that, OK, I
+should not do that again. And so it kept going in loops
+and it never finished the game. While Fable was able
+to dream at night. So offline, as
+it's experimenting, it's also dreaming
+offline asynchronously and looking at the screens
+and being like, oh, actually, I noticed I took
+this route, but there was something in the corner
+or something like that. It's not described
+in the article, but I'm just
+abstracting for you, which allowed it to come
+up with a new strategy and then succeed in
+getting through the cave. And so they show how a different
+model capabilities can also affect how the memory is used. This chart is also interesting
+because it shows that Claude Sonnet, in its wiki, maintained
+over 100,000 characters across the first 10,000 steps
+of its experience, while Fable 5 just organized
+itself in three folders, 10 files less than
+50,000 characters. And in fact, Fable
+finished the game. Sonnet did not finish the game. What they noticed is
+that the better model was able to not only organize
+its files better by saying, I want to remember
+locations, and I want to remember
+gameplays strategies, and I want to have
+a global MD that keeps track of what
+are my objectives and what am I working on, which
+gym am I going and try to beat. And this simpler
+approach ended up being beneficial because Claude
+Sonnet spent a lot of time thinking and memorizing
+and not playing, in fact. So this is just a nice story
+to wrap it up on memory and see the different things
+between asynchronous long-term memory updated through dreaming
+and other types of memory. Now, we got into
+autonomy as well. So autonomy is those
+permissions where if I go back to
+my travel agent, I could say that for searching
+flights, if you want to use that tool, do it autonomously. I don't need you
+to check with me. It's low risk. It's read-only. But maybe some things
+can be conditional. If you want to add an
+itinerary, like you didn't find a non-stop flight,
+you want to put a stop, check with me because
+I might not be OK. I might rather change
+the dates of the flight than to take a
+flight with the stop. So conditional. Email my travel companion. Yeah, maybe you can
+ask me, or maybe I'm comfortable if I've
+tested you enough. In my case, oftentime,
+my scheduling is actually done autonomously,
+and I'm fine with it. Worst case, the person
+says it's scheduled wrong and then I wasted 30
+minutes in a meeting. But the purchase is oftentimes
+requires human approval because there are
+financial consequences. So the three technical mechanism
+is permissions at the two level policy enforcement with certain
+rules and human in the loop, when to escalate to a human,
+when not to escalate to a human. And that, again, wraps
+it up for autonomy, the one on one
+framework for autonomy. OK, I want to get
+into evaluation. We don't have too much time. I actually had a
+really cool question I wanted to ask you
+here, let's do that. How comfortable
+would you be letting an AI agent platform
+perform-- sorry, an AI agent perform
+each task for one week without your approval? I'm just curious. 1 to 10. Sorry, 0 to 10. Not comfortable for 0 and
+10 is your very comfortable. OK. Oh, wow. So generally, people lean
+not comfortable, I guess. Managing my inbox
+50/50 pretty much. I guess you would argue some
+emails can be sensitive, so I would not give it 100%
+autonomy, which is totally fair. Manage my calendar. People are more comfortable
+with scheduling, scheduling, and canceling meetings. Book my travel, not
+comfortable yet. One person, I think said 9. Manage my investments,
+not comfortable. Write and deploy code,
+[? some ?] comfortable. There's actually a two
+distributions here. People that said 8, 9, and
+people that said 0, 1, 2, 3. Interesting. Landing at 5 right in the middle
+and making hiring decisions, not comfortable. Although, some people said 7, 8. OK. Very good. Well, leaning uncomfortable. Let's see next year. Who knows? We'll see. But that's good. Now, we're getting
+into the last part, which is evaluating AI agents. I just want you to think about
+this question and write down-- take 30 seconds. It's OK if you don't
+fully answer it. You have built an AI
+agent that books flights on behalf of users. How would you test whether
+it's ready to be deployed to thousands of customers? Give me one or two
+tests that you would do. Testing user feedback. Correct. So you might actually release
+it in alpha, in closed beta, in beta, and then in GA, general
+availability when you actually feel comfortable that the
+user feedback has been good. Also test on simulated users. Very good. Actually, a company
+that specialized or really good at being
+an AI travel agent would have a lot of LLM as
+judges or synthetic users that actually reflect human
+preferences and human behaviors. Use fake, [INAUDIBLE] use
+smoke and mirrors, per se, what Uber did in the early
+days, where you would order and the car would
+be on the screen, but it's actually not the car. It's just a simulated car. Yeah, someone can do that. Beta users, user
+feedback, test edge cases. Yes, good one. So edge cases can
+be very interesting. Like, for example,
+different currencies. Let's say you're buying a
+flight in a currency that has high volatility. And the currency
+can change so fast that the price of the
+flight changes drastically by the time you pay
+from another currency. Edge case, but still important
+if you're deploying globally. Retrospective data. Compared with the
+competitive human agent and compare on latency,
+compare on availability, compare on task completion. Totally. Test metrics over time. Or first, what's the
+user NPS over time? And maybe what's the
+average price spent on the platform over time? And yeah. And then test as well,
+like, are certain flights getting chosen more and
+is that intended or not? Yeah, I like it. Scale slowly. Yes. OK, so I'm going to put
+a framework around it. But I think about evaluation
+as three dimensions. One is did the
+agent get it done? It's the outcome. It was the flight
+booked under $500. That's it. That's a very black
+and white measure. Second one, did the agent
+take the right steps and use the right
+tools process quality? So for example, did the
+agent ask for approval when paying or not? Because it could have
+done it, but it could not have had the right trajectory. It actually was too
+autonomous which introduces risks in production. I don't want users to
+come back and say, oh, your agent is great, but
+it didn't even check on me, and I feel very
+uncomfortable, and I'm not using it anymore
+because I'm scared it's going to spend
+more money on my behalf. So that's the
+trajectory analysis. And then finally, does
+it do it consistently and within permission? Can it recover from failures? Can it respect
+budgets, et cetera? So example of that
+would be, let's say the search API is broken. Maybe the outcome said no,
+the outcome was not achieved. But you want to know why. And so you want to do a
+component-based analysis. Let's look at each
+tool call and say, which ones was the
+highest latency? Which ones broke the flow? And so you need to go deeper
+and do component-based analysis as well. So it could be like that. I'm doing a few things and, oh,
+turns out at a component level, step number four was missed. And how do we grade the agents? Code-based grader,
+model-based grader. The LLM has judges that can be
+open-ended quality assessments. So an LLM judge can look at the
+full conversation with the user and rate it against
+certain criteria. And then a human grader can add
+another layer of safety as well and evals. And so those are
+very important things for an AI startup or an
+AI company to develop, so that you are able to assess
+whether your agent is working. Super. We've seen a lot of
+methods together today. I hope you feel like you have
+better understanding of AI agents by now. RAGs and long-horizon tasks
+and proactivity, and so on. And maybe to wrap it up, just
+during the last two minutes, I wanted to give you
+a few thoughts for you to think about as you're
+going into the workforce or as you're working on
+your projects further. One interesting thing is
+token cost and scaling. We've seen the
+scaling loss together, which said that more data,
+more compute, bigger models are going to drive
+productivity and performance. Is it true for a long-term? We don't know. In fact, some people
+are arguing that there's a plateau where now the
+next frontier of AI research is going to be
+finding architectures that can compact that
+learning in a different way. Because the human brain is not a
+data center, it's much smaller. It's much faster at
+learning certain things. It doesn't have as much memory,
+but it can do other things that models can't. So there's a lot of
+architectural search that I think is going
+to happen as well. AI is going to be judged
+on owning outcomes and its trajectories,
+and I think that's going to be something
+pervasive in the economy. You're going to see a
+lot of software systems that are judged on the
+outcomes that they deliver, for example, as opposed
+to maybe a subscription or something like that. So these are also happening
+and will take some time. The boundary between
+training and inferencing is interesting because
+today, companies spend a lot of money
+on training and then they just serve the model. But there's been recent, a lot
+of eyes on test time compute, which is during inference. What can we do to make
+inference more efficient? But actually, put
+more of the work on thinking at inference
+time and models getting a lot better through thinking,
+not through training. So it feels like
+recently, there's been a shift of performance
+improvement overall, not through the
+training improvements, but to the test time
+compute improvement. Does intelligence need
+to think like a human? I mean, we talked
+about memory, which is inspired from human memory. Neurons are inspired from human
+neurons, although broadly. But I think in the
+next few years, you're going to see different
+research areas, some that are going to take us down. The human like approach
+where, oh, a kid requires supervised learning because
+the moment that are saying good, bad, good, bad. And then it requires
+unsupervised learning, it's just going and exploring
+and reinforcement learning. It's actually
+running into a wall, hurting themselves,
+getting negative reward. So a kid uses all these methods. So these methods make sense
+from a human-like perspective. But then you think
+about memory, a machine can have unlimited memory
+compared to a human. Like, the brain is constrained
+in the physical world, machines are not. So there's other areas where
+maybe the branch of research that is non-human-like will
+actually win and go further. So there's a really
+interesting research area here for you to think about. And the only thing
+I'll leave you with, because it's the last
+lecture for me this year, is the importance of
+continuing to learn. You've seen the examples
+today in the lecture. Many of them are
+from November 2026. It's like brand new. So if you don't keep
+up by the next year, all you've learned here
+is the durable skills that give you the
+foundation, but the work is on you to keep up to date
+and to plug-in the new sources. I liked what you said around
+the scheduled agents that keep you up to date
+on the perfect repos. So I would encourage you
+to think about your skills as something that needs to be
+continuously updated, especially if you want to be
+in the AI ecosystem. OK. Well, thank you, everyone. It's great to see you. Ciao.

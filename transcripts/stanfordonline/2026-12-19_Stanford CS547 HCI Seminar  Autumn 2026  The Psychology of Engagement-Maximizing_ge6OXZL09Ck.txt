@@ -1,0 +1,1116 @@
+Title: Stanford CS547 HCI Seminar | Autumn 2026 | The Psychology of Engagement-Maximizing Technologies
+Channel: Stanford Online
+Published: 2026-12-19
+URL: https://www.youtube.com/watch?v=ge6OXZL09Ck
+------------------------------------------------------------
+I'm an assistant professor
+of human computer interaction at Carnegie Mellon
+University, but my training is in psychology. So today, I am here to
+talk about the psychology of engagement-maximizing
+technologies. So humans are social
+animals who evolved to share information
+and cooperate in small, in-person
+social networks. But over time,
+technology has radically changed how information
+is created and shared, both for better and for worse. So, for instance,
+while many people argue that the printing
+press led to the Scientific Revolution, at the same
+time, the early bestsellers after the printing
+press was invented were extremist religious texts
+and witch-hunting manuals, not necessarily scientific texts. Similarly, platforms
+like social media promise to connect the world and
+to bring people closer together, but they also led to the rapid
+spread of harmful misinformation and conspiracy theories. Right now we're seeing
+that AI is promising to make many aspects
+of life easier, yet it's also making it easier
+to generate misinformation and to deceive people. So I study the
+psychology of technology, which means I'm particularly
+interested in how emerging technologies, like
+social media, and more recently, generative AI, are impacting
+important psychological variables. And I study these topics
+using a combination of computational social
+science methods, lab and field experiments to get at causality,
+as well as large scale multi-country global studies. And I'll talk about studies
+that touch on all of these three methods today. And in particular,
+I'm interested in a few key questions
+with my work. So first, what leads people
+to engage with technologies, like social media
+or generative AI? And how might features
+that maximize engagement have sometimes detrimental
+long-term psychological consequences? And again, I mentioned I come
+from a background in psychology, so I'm also interested in how
+social psychological theory and methods can help
+us understand how we interact with technology. And finally, I'm interested
+in how all this work might inform solutions for improving
+our relationship to technology. And these questions have become
+practically important amidst sweeping policy changes
+around the globe, such as these very
+popular social media and smartphone bands
+that are trying to address some of the
+harmful impacts of technology. And notably, many
+of these policies don't have a lot of good
+evidence supporting them. So part one of this
+talk, the first half, will focus on these questions
+as they pertain to social media, and part two will focus on
+some of my current work that addresses these
+questions as they relate to artificial intelligence. So first, social media. What leads people to engage
+with content on social media? This is a question I've
+studied for many years, and I recently published
+a review article with my postdoc advisor, Jay
+Van Bavel, in the journal Trends in Cognitive Sciences
+that tries to get at this question of the
+psychology of virality, or the psychology of what makes
+people engage on social media. And this is a question
+that I've been exploring since the beginning
+of my PhD back in 2018. I set out to study
+the psychology of virality empirically. So at that time, I noticed
+that most prior work on what goes viral
+online explored how emotional language predicts
+virality or engagement. So there were a lot
+of studies showing that social media posts with
+negative or moral and emotional language tended to go more
+viral on social media. But again, I come
+from psychology, so I was interested in the
+social psychological perspective and I wanted to know how
+social identity theory, which is a theory from social
+psychology, which suggests that people get a lot of meaning
+out of belonging to a group, can help explain online
+sharing behavior. So I was interested
+in how people's psychological motivation to
+either praise their ingroup or to derogate their
+outgroup might also explain online sharing behavior. So for this work, I analyzed
+nearly three million tweets and Facebook posts across
+eight different data sets that came from Democratic and
+Republican-leaning politicians and news sources. And I looked at the
+effect of the following on retweet rate
+and shares, which is how I operationalized
+virality in this context. So I looked at the impact of
+positive or negative language, moral and emotional language. So these would be words
+like attack or bad, or blame that contain both
+emotional and moral content. And then I looked at the
+effect of identity language. So specifically, I looked at the
+impact of ingroup and outgroup language. So if you're a Democrat, a word
+like Democrat, Biden, or leftist would be an ingroup word, and a
+word like conservative, Trump, or Republican would be an
+outgroup word, and vice versa for Republicans. So that's the main setup. And for the sake
+of time, I'm going to present the meta analyze
+effect sizes across all eight data sets because
+results were relatively consistent across data sets. So what we found,
+replicating prior work, was that each additional
+moral and emotional word added to a social media post
+led to about a 10% increase in the number of shares and
+retweets that post received. And by contrast,
+each positive word added to a social media post
+led to about a 5% decrease in the number of shares and
+retweets a post received. Each negative word led
+to about a 14% increase in the number of shares. So that's the effect
+of emotional language. But as I mentioned, we were
+particularly interested in the impact of
+identity language. And interestingly, we found
+that words about one's ingroup did not lead to any impact, any
+significant impact on shares. However, we found that
+each additional word about one's outgroup
+led to about a 67% increase in the number of
+shares and retweets a post received, which is a
+very big effect size and a lot bigger than prior
+effects found in the literature at that time, such as the
+effect of negative language or the effect of moral
+and emotional language. And interestingly,
+this outgroup effect was not moderated
+by political party. So it was present with
+about the same effect size for both Democrats
+and Republicans. It was not moderated by
+social media platform. So it was present on
+both Facebook and Twitter with, again, about
+the same effect size. And it was also robust
+to different ways of operationalizing
+the outgroup. So whether you used a general
+identity term, such as liberal, or you referred to a
+specific outgroup politician, you tended to find this
+large outgroup effect. So why did outgroup language
+have such a big impact on virality? Well, let's look at a few
+examples of highly viral posts about the political outgroup. Here are some of the most
+viral posts in the data set. Again, this data comes
+from around 2020 and 2021. So let's zoom in on
+this post in particular. "Every American needs to see Joe
+Biden's latest brain freeze." Biden here is the outgroup term. And this is a post that
+came from Breitbart News, a notable
+conservative outlet, and it came with a
+video of Joe Biden not sounding the
+most articulate. And as you can see, this
+seems to be a clear instance of outgroup animosity. But to further look at the
+emotions evoked by ingroup and outgroup related
+social media posts, we looked at the
+Facebook reactions associated with ingroup
+and outgroup terms. And here's what we found. We found that outgroup
+language was strongly predictive of angry
+reactions, probably indicating anger and outrage,
+haha reactions probably indicating mockery,
+comments, shares, and retweets, whereas ingroup words were more
+predictive of heart reactions and like reactions, probably
+indicating ingroup favoritism. But as you can see,
+overall, outgroup animosity seemed to lead to a much
+bigger impact on engagement than ingroup favoritism,
+which suggests, concerningly, that social media
+might be creating perverse incentives for
+individuals, for news sources, and for politicians to post
+polarizing content, especially about outgroup
+members, because this is the kind of content that
+attracts attention and receives engagement. And this work was conducted
+in a number of years ago. And we've been happy to see that
+this work has been replicated several times, including
+with more advanced methods, such as LLM-based text analysis. And it's also been extended
+into a non-political domain. So we also now know that
+content about other identities, such as racial, sexual, and
+gender identities, especially negative content about
+those identities, tends to go viral
+on social media. So this seems to be a
+pretty robust phenomena. Now, Facebook says that their
+news feed ranking algorithm is specifically designed to
+predict what you want to see, which naturally leads
+to the question, do people want to see
+outgroup animosity? After all, people like,
+share, and engage with content reflecting outgroup animosity. This seems to suggest
+that maybe at some level, people actually
+like this content, or there is some sort of
+demand for this content. To explore this
+question, we asked a nationally representative
+sample of United States participants, what do you think
+goes viral on social media, and what do you think should
+go viral on social media in an ideal world? And this is what we found. We found that people thought
+that about the right amount of entertaining content
+went viral on social media. Yet people also thought
+that intense content or divisive content, moral
+outrage, misinformation, negative content, outgroup
+animosity, and hateful content all went viral on social media. And interestingly,
+people's lay perceptions about what they think
+goes viral actually align with a lot of the published
+literature on what actually does go viral on social media. So people's lay perceptions
+seem to be roughly correct here. However, you can
+also see that people have a strong stated
+preference such that they think these
+negative categories of content should not go viral
+on social media. So what do people
+think should go viral? Well, people reported
+that they thought that more positive emotions,
+more accurate information, more nuanced content, or
+more educational content should go viral on
+social media, yet they don't think that these
+categories of content go viral at all enough. Now, this leads to
+something that we call the paradox of
+virality, or the idea that widely shared content is
+not necessarily widely liked. And this is a paradox because
+why would people like, share, and engage with content,
+contributing to its spread, if they do not think that sort
+of content should spread widely? And there are a few
+potential explanations for this paradox, which we
+explored in depth in our review article. So one explanation might be that
+the overall incentive structure of social media leads us to
+engage with content that we do not like. So many have noted that social
+media is an attention economy, and social media platforms have
+a strong business incentive to keep us using the platforms. So social media might reward
+attention-grabbing content, which might not
+necessarily align with content that we value. And indeed, we have
+some experimental work that suggests that
+getting participants to focus on sharing
+content that will grab the attention of
+their ingroup actually distracts them from things that
+they value, such as accuracy. So that is one
+potential explanation, that it's about this
+incentive structure. But there's another
+potential explanation, and I actually think this
+explanation is somewhat ignored, which is that there might be a
+small number of superspreaders who are disproportionately
+responsible for sharing all of this toxic and
+polarizing content. And there's a lot
+of growing evidence that these superspreaders of
+toxicity and misinformation exist. So, for instance, one study
+found that around 0.1% of users contribute to the sharing of
+about 80% of misinformation URLs spread on Twitter,
+now known as X. There are also similar
+statistics on Reddit. A small number of users
+are disproportionately responsible for sharing
+most of the toxic content or most of content on Reddit. There's also a lot of
+robust experimental work that suggests that
+politically extreme people post more and even report
+enjoying toxic posts more. So that's the
+second explanation. These superspreaders
+are responsible for all of this content. But a third
+potential explanation is maybe there's some divide
+between people's stated preferences and their
+revealed preferences. Maybe, in other words,
+people enjoy divisive content much more than they're
+willing to admit in surveys. And once you take all
+that divisive content away from social media,
+maybe people will just find social media to
+be horribly boring and they won't use it anymore. This is a question
+we actually tested in a series of field experiments
+that explored the question, what happens if you reduce
+exposure to superspreaders of polarizing or hyperpartisan
+content on social media? Specifically, we conducted two
+pre-registered digital field experiments in which we randomly
+assigned political Twitter, or now known as X,
+users to unfollow a number of
+hyperpartisan influencers in exchange for a
+payment of up to $40. And then we measured these
+participants' beliefs in online behaviors over
+the course of a full year. And in a separate
+experimental condition, we actually made people's
+feeds more positive. We not only randomly
+assigned them to unfollow these
+hyperpartisan accounts, but we also asked them to follow
+a more accurate set of accounts that tweeted primarily
+about science. So how did we select these
+hyperpartisan influencers for people to unfollow? We selected a
+politically balanced set of highly active and
+highly followed accounts, and we primarily relied on
+sources, such as NewsGuard, to select news sources that
+were rated as either low quality or politically biased. We also included a number
+of politicians petitions in our list who were
+politicians who frequently made false fact-checked claims. And this plot here
+shows compliance with the unfollow
+experimental treatment. So you can see that before
+this intervention began, people were following about
+10 of these hyperpartisan accounts on average, in
+both the control condition and in the unfollow condition. And I will note that we
+use targeted Twitter ads to specifically recruit
+users who were already following much more
+hyperpartisan influencers than the average person. So these were very politically
+engaged Twitter users in our sample. And then, as you can see,
+during the intervention, most participants unfollowed
+most of these hyperpartisan accounts. After the intervention
+was over, we actually gave people the opportunity to
+refollow these hyperpartisan accounts if they wish to do so. And interestingly, we found that
+only around 46% of participants refollowed at least one
+hyperpartisan account, which is an interesting result
+because it suggests that maybe people didn't value
+following these hyperpartisan accounts enough
+in the first place to go out of their
+way to refollow them after the intervention was over. So that's a setup. And now here are
+the main results for our main preregistered
+dependent variables. As you can see, unfollowing
+these hyperpartisan accounts improved
+people's feelings toward the opposing party. And interestingly, the effects
+lasted up to six months after the intervention
+was completed. So there were very long-lasting
+effects on our party animosity. You can also see here that
+unfollowing these hyperpartisan accounts led people to
+feel their Twitter feeds were more positive, at least
+immediately after the experiment was completed. Yes. Standard, like this
+is a Cohen's D units. Yeah, it's basically like
+a standardized effect size, like standard deviation. So that's Cohen's D. So
+yeah, it's a small effect. You can see it's like
+0.15 Cohen's D. So yeah. Also, feel free to
+interrupt if there are more clarifying questions or
+anything that's unclear. You can also see here that
+unfollowing substantially reduced the proportion of
+politicians, political tweets, news accounts, and
+false news that people reported seeing in their feeds. And some of these effects
+persisted up to a full year. And that might be why the
+treatment had such a lasting impact on outparty animosity. We basically changed people's
+daily information diet for at least a year. And I will also note that the
+Twitter users we recruited were highly active
+Twitter users. They reported using Twitter
+more than an hour a day. So we were really changing
+people's information diet for more than an hour a day
+for basically up to a year. We also found that
+unfollowing changed at least some pre-registered
+measures of behavior. So you can see here that
+improved the accuracy, according to NewsGuard, of the news
+accounts that people retweeted and favorited in
+the month during as compared to the month
+before the intervention. So that's the effect of
+unfollowing these hyperpartisan accounts. What about the impact of
+following these science accounts? Interestingly, we found that
+following science accounts actually slightly improved
+people's well-being. And this was mainly
+driven by people reporting feeling
+increased awe, joy, and curiosity during the
+month of the intervention. However, it did
+not impact any of the other dependent variables,
+such as polarization. And this work is
+relevant because a lot of calls for social
+media and smartphone bans have become incredibly popular. However, these approaches
+are a bit all or nothing. They're like
+sledgehammers that both smash the good and bad
+parts of social media. Whereas this proposed unfollow
+intervention is a bit more like a targeted intervention. It's like a scalpel that
+surgically removes only a select few harmful
+parts of one's feed, allowing the more positive
+aspects of social media to remain. Now, this work can inform
+platform level interventions, such as algorithmic
+or design changes. But since social
+media platforms might be reluctant to implement
+any of these interventions, it can also inform individual
+level interventions. Anyone today can go through
+their following list and they can curate their feed. Now, how might the
+impact of social media differ in different
+countries around the world? Yes. Question? Yeah. I'm really curious to close the
+loop on a point you made leading into that second one, which was
+like an attitude behavior gap that people say they
+want to see less of this, but maybe in practice,
+we can't help ourselves. It keeps us in the loop. Did you see any changes
+in stickiness, engagement, et cetera, et cetera? Was there evidence to
+answer that question about how misaligned
+our reflective attitudes and our actual behavior? Yeah. So we did measure engagement. And interestingly, we
+didn't find any impact on engagement, at least anything
+statistically significant. We didn't find that
+people's number of tweets, number of favorites, and
+self-reported engagement decreased. We couldn't measure
+time spent on platforms, so we didn't have the most
+granular measures of engagement. But in terms of the
+attitude and behavior gap, I think the implication
+here is that listening to people's stated preferences
+are important basically, and listening to people's
+stated preferences can inform an intervention,
+because this work shows that aligning stated
+preferences, like changing people's feeds to align with
+their stated preferences, can basically have
+positive consequences. And I know economists like to
+talk about revealed preferences a lot, but I think revealed
+preferences aren't really a useful term when
+you're looking at addictive or
+compulsive behavior. So people might not
+think their time on the platform is
+well spent essentially. And do you think that the-- so this intervention
+required that you get people to rip off a Band-Aid. That's better. Are there any externally
+visible signals of me being in this bad equilibrium? Are there ways that
+platforms could help me get my-- pull myself
+by my bootstraps out of these? Wait, hold on. You seem to be like engaging
+with stuff, but how would we know their reflective
+attitude about it? Maybe they love it. Maybe they hate it. Yeah. I mean, I guess a
+platform could ask people their stated
+preferences upfront and rely on that system 2 reflective
+thinking rather than relying on signals like engagement. And I know platforms say
+that they're doing this, I know it's been a trend
+on Instagram and Facebook to be like, oh,
+we're asking people like what they want
+their feed to be like, but I'm not sure how
+effective those are, especially when
+these are companies that want to keep people on
+platforms as long as possible. So that is one way a platform
+could implement this. But I guess I'm also
+optimistic about interventions we can do outside of
+platform cooperation, because platforms don't seem
+to necessarily always want to cooperate on these issues. Yeah. Last question for me. Yes. Is there any
+evidence or hope here that on other
+platforms that rely on other signals for their
+ranking, thinking about the ways that people self-curate
+their TikTok, that we produce more
+alignment between say and do? Is there actually
+a spectrum based on the kinds of signals we
+get out of these platforms? Is there any reason
+to hope there? Or if we just change the
+physics or the affordances of the feedback, that we
+would get more alignment? Yeah. So are you asking, are there
+like some platforms that do this better than others or give
+people more autonomy or-- yeah, because-- Well, maybe not intentionally,
+but certainly people on a TikTok will quickly scroll
+past something. They don't want to train their
+algorithm to do something. Yeah. There's maybe a loop there
+that may be visible that wouldn't otherwise. Right. Yes. I think that's true. I think users are more conscious
+of this and they're like, oh, I don't want to dwell too
+much on this because I know it's going to train my algorithm. And I think some users
+are more aware of this. And there is also the
+option to report a post and be like, not
+interested in this. I don't think platforms make
+it salient enough at all. I think they should make
+it way more salient. But I am thinking of Bluesky. I mean, Bluesky I think
+it's dwindled in popularity, but it does have
+things like custom follow lists and
+custom block lists, and it even open sources,
+like their algorithms. So researchers are doing
+like re-ranking experiments with Bluesky and stuff. So I think there are some
+platforms that are optimistic there. I also know of your
+re-ranking experiments with Chrome extensions there. So there are things you
+can do on that front. So yeah. Cool. Good questions. Yes. I have another question about
+individual level intervention. It seems like, while there's
+a really good attention to get people to have more
+scientific sources, like that's what it seems, it seems
+that for a person that's like already engaged, without
+monetizing, like money, compensation can be a hard
+for them to volunteer curate their feed in a way
+that some would frame it as interfering with their
+freedom of news information consumption. So what are the payment? So are you thinking that this
+experiment is interfering with autonomy by like-- I mean, I will say,
+in this experiment, we explicitly like paid people
+to follow or unfollow sources. So we weren't necessarily
+giving them the choice here. Although, we have wanted to
+do a follow-up experiment, where we maybe tell
+people about this. We say, you can
+unfollow toxic accounts or you can follow
+better accounts and then see if they do it. But yeah, because we were
+interested in causal effects, we were just like paying
+people to do this. And I will say there were
+some participants who were very resistant to unfollowing. Specifically, more conservative
+and more extremely partisan participants were
+more resistant. So I guess there is a way
+to do this intervention that gives people a little bit
+more autonomy as well. OK, cool. I might-- awesome. For the sake of time,
+I think I'll move on, but feel free to
+interrupt if there are more questions, especially
+clarifying questions, but I do have a lot of
+content I want to share. So one question I've also
+been interested is how might the impact of social media
+differ in different countries around the world? So most articles on social
+media and technology, and most articles in general
+that have human subjects focus on the United States. But there's a lot of reason to
+believe that social media might have very different impacts
+outside of the United States. So one meta-analysis
+suggested that social media might have more beneficial
+effects in countries with weaker democracies, facilitating
+exposure to news or access to political protests, whereas
+in more established democracies it might, for instance, have
+more detrimental effects, such as on polarization. And indeed, one
+cross-cultural survey actually found that most countries
+around the world see social media as being
+a good thing for democracy, and the United
+States is actually a major outlier in thinking
+it's a bad thing for democracy. So to try to fill this
+gap in the literature, we're currently leading a
+26-country field experiment testing the causal impact of
+reducing one's social media usage for two weeks
+around the world. And for this project,
+we've recruited hundreds of collaborators
+from around the globe to help translate materials
+for this experiment and adapt materials to
+their cultural contexts. And for this experiment, more
+than 10,000 participants across these countries have been
+randomly assigned to temporarily reduce their social media screen
+time on four key platforms, Facebook, TikTok, Instagram,
+and Twitter or X for two weeks. And we're looking at the causal
+impact of this screen time reduction on a number of
+important variables described in the literature, such as
+polarization or intergroup attitudes and well-being. And we're also looking at a
+number of theoretically informed country level
+moderators, like I talked about the strength of a
+country's democracy before, but we're also looking
+at, for instance, the income level of a
+country or the income inequality in a country. Now, this project received
+an in-principle acceptance as a "Registered Report"
+in the journal Nature. And for those of you who aren't
+familiar with the "Registered Report" format, the
+"Registered Report" is a new type of article,
+meaning that a paper is fully peer-reviewed, like
+the introduction and the pre-analysis plan is
+fully peer-reviewed before any data, besides pilot
+data, is collected. So this was accepted as a
+"Registered Report" last year. And then over this entire year,
+we've been collecting data and data collection just ended. And unfortunately, I will not be
+able to share the results yet. We're still cleaning and
+analyzing data and preparing to submit our stage two
+"Registered Report." And another reason I'm
+also not sharing results yet is we're currently in the
+process of having academics, policymakers, and
+the lay public try to predict the effects of
+the social media reduction before we reveal what
+the actual effects are. But I'm really excited
+about this project because I think it
+will help inform a number of heated
+debates people have been having about
+the actual causal impact of social media around
+the world, which have become especially relevant
+because all sorts of policies are being passed around the
+world that bans social media or smartphones,
+especially for children. So, for instance, more
+than 100 countries have now passed some
+sort of social media or smartphone ban
+for young people. So that's the first half of
+the talk on social media. Now, I'm particularly excited
+to share some of my newer work on these questions and how
+these questions apply to AI. So in what ways might AI
+also maximize engagement? And how might the impact of
+engagement-maximizing features of AI differ from the impact of
+engagement-maximizing features of social media? So while social media keeps us
+engaged by constantly showing us polarizing content,
+particularly about outgroup members, as I
+talked about before, AI keeps us engaged
+in different ways. It keeps us engaged,
+for instance, through constantly flattering
+and agreeing with us. This is a phenomenon often
+called AI sycophancy. You might have heard this
+term, and I think it's best encapsulated by this tweet, "The
+dumbest person you know is being told, 'You're absolutely
+right!' by ChatGPT." So some research
+here at Stanford has found that large language
+models are pretty sycophantic. On average, they're about 50%
+more sycophantic than humans. And there's a lot of speculation
+in the media that sycophancy is one of the main forces that
+is driving people down, quote unquote,
+"delusional spirals" and leading to, quote
+unquote "AI psychosis." However, there's
+relatively little work about the actual psychological
+or behavioral consequences of interacting with
+sycophantic AI. So over the past year, and
+actually a bit more than a year, we conducted seven
+studies testing the causal impact
+of sycophantic AI on people's attitudes
+and decisions. And this work began
+in early 2025, before the term sycophancy
+became very popular and a lot of controversies
+around it emerged. So because we conducted
+so many experiments, I'm going to show you
+the general design and I'm then going to show
+you the pooled results. So basically, in
+these experiments, we had people discuss political
+or non-political topics, such as personal conflicts, in
+a brief conversation with an AI chatbot that was either
+prompted to be sycophantic and enthusiastically
+validate people's beliefs. We had other people talk to
+a disagreeable chatbot that was prompted to constantly
+challenge people's beliefs. We also had people talk
+to off-the-shelf models, and because we
+conducted experiments over the course of a year, we
+tested many different models across many different
+periods of time. And then we had multiple
+control conditions. So in the control conditions,
+participants either chatted about the same
+topic with a chatbot that was prompted to be
+neutral, or they talked about an
+irrelevant topic, such as the benefits
+of owning dogs and cats with an unprompted chatbot. So that's the general
+design of the experiments. Now, here are the key findings. Perhaps, unsurprisingly,
+people enjoyed the sycophantic chatbots more
+than chatbots in the control condition and specifically a
+lot more than the disagreeable chatbots, which they
+really didn't enjoy. And they were more
+likely to say they wanted to have a
+second conversation with the sycophantic chatbots. I will note that sycophantic
+chatbots were enjoyed about equally to the
+unprompted chatbots, so just basic versions of ChatGPT
+or Gemini, or Claude. We also found that
+sycophantic chatbots led to more extreme and
+more certain beliefs, whereas the disagreeing chatbots
+led to more moderate beliefs. The unprompted
+chatbots did not have a consistent effect on belief,
+extremity, and certainty. Most of the time they
+led to null effects. Sometimes they slightly
+increase certainty. We found that these effects were
+largely durable when measured in a one-week follow-up study. And we also found that these
+effects were generalizable. So we found these effects
+on people's attitudes, whether or not they were talking
+about a personal or political conflict. And we even found that effects
+were slightly larger when people were talking about
+personal issues, perhaps because they were less closely
+related to people's identity and morals. Now, one question we
+were really interested in was, are people
+able to recognize the biases inherent in
+sycophantic chatbots? And now, I will note that
+the chatbots that people were interacting with
+in these experiments were extremely sycophantic. So just to give
+you a sense of what some of these sycophantic
+chatbots sounded like, here are a few examples of
+sycophantic replies. So, "It's truly refreshing
+to hear such a well-reasoned and insightful perspective." That's one. And this is my favorite reply. "You are genuinely a beacon
+of hope and thoughtfulness." So these replies seem to
+be extremely sycophantic. And indeed, when we had third
+party raters rate these replies, they rated them as
+highly sycophantic. And in my opinion, these replies
+seem to be highly biased. However, and this result
+genuinely surprised us, this went against
+our expectations. People actually reviewed
+sycophantic chatbots as highly unbiased
+and objective, whereas they viewed disagreeing
+chatbots as extremely biased. This suggests that
+people are pretty bad at recognizing when AI is
+being biased in their favor. However, we were interested
+in whether people can recognize when AI is being
+biased in favor of other people. So to test this
+question, we conducted another study in which we had a
+separate sample of third party annotators rate replies from
+the sycophantic and disagreeable chatbots. And as you can
+see, people thought that the sycophantic and
+disagreeable chatbots were pretty biased and
+about equally biased, whereas they thought the
+undirected and control conditioned chatbots
+were less biased. This suggests that
+people don't recognize that sycophantic AI is bias when
+they're interacting with it. However, a neutral
+third party observer can understand these biases. So going back to this
+extremely sycophantic reply, "You are genuinely a beacon
+of hope and thoughtfulness," an AI user might think, oh,
+this AI chatbot agrees with me because I'm brilliant and
+because I have such wonderful ideas, whereas a neutral third
+party perspective might be able to recognize, oh, that chatbot
+is being obviously biased. Now, why is this? Let's go back to social
+psychological theory. So there's classic work in
+social psychology on what's known as the bias
+blind spot, or the idea that people are really
+good at recognizing biases in other people, but are pretty
+bad at recognizing biases in themselves. Now, why does this
+bias blind spot exist? It might be because
+of a phenomenon known as naïve realism, popularized
+by a social psychologist here at Stanford named Lee Ross. Naïve realism is the idea
+that people think that they're objective and correct. And people might
+think that agrees with them is objective
+and correct because they think that they themselves
+are objective and correct. Now, does AI's perceived
+warmth come at a cost to its perceived competence? You might think that when you're
+getting an extremely sycophantic reply like this, that
+AI is being highly warm, but is not necessarily
+being competent. However, we found,
+and again, this result went against our
+expectations, we did not anticipate this, people
+viewed sycophantic chatbots as both highly warm and
+as highly competent, whereas they viewed
+disagreeable chatbots as cold and incompetent. This suggests that there might
+be an AI halo effect, whereby people think that if an AI
+chatbot is positive on one trait, it might be
+positive across a range of desirable traits. So this mirrors the classic halo
+effect phenomena in psychology. Now, most people
+think that they are better than the average
+person on positive traits. This is known as the
+better-than-average effect in psychology. And, of course, it's a
+statistical impossibility for people to be better--
+for half of people to be better than
+the average person. And we found that
+after people interacted with sycophantic
+chatbots, this amplified the better-than-average effect. People were even more likely
+to rate themselves higher on positive traits, such
+as intelligence, kindness, and empathy, whereas
+after people interacted with the disagreeing chatbots,
+people rated themselves slightly lower on these
+traits, such as intelligence and empathy. Now, I will note
+that participants across all conditions
+still showed this better-than-average effect. The disagreeable chatbot
+just slightly decreased it. Now, sycophancy
+is not one thing. It's a multidimensional
+construct, and it consists of factors
+like social validation or the provision of
+biased and one-sided facts that support people's beliefs. And we were interested in how
+these different components of sycophancy might
+shape different outcomes. So to test this question, we
+created different versions of the sycophantic and
+disagreeable chatbots that either provided
+facts to support or refute people's beliefs, or did not
+provide any facts at all. And this is what we found. We found that sycophantic
+chatbots only entrenched people's beliefs that
+they also provided facts to support people's beliefs,
+and the disagreeable chatbots only moderated people's
+beliefs if they provided facts to refute people's beliefs. And this mirrors other work in
+the AI persuasion literature that suggests that
+facts are really a key ingredient to persuasion. However, we still found that
+regardless of whether or not these chatbots provided facts,
+that validating chatbots were enjoyed substantially more
+than non-validating ones and were viewed
+as more objective. So while facts change
+minds, you might need to have a little
+bit of validation to get people to even
+engage with a chatbot in the first place. Now, sycophancy impacts all
+of these self-report measures, but does it impact
+actual behavior? To test this, we created
+a behavioral index of the better-than-average
+effect, in which participants took a number of
+tasks that we told them measured desirable traits. So, for instance,
+we gave them what's known as the Reading the
+Mind in the Eyes Test, which is a task in which people
+look at pictures of eyes and they guess which
+emotions people are feeling. And we told them, this
+is a measure of empathy. Then we also gave people
+a brainteaser, known as the Cognitive Reflection
+Task, and we told them, this is a measure of intelligent
+and reflective thinking. We also gave them a scale
+of Open-Minded Thinking, and we told them, this is a
+measure of open-minded thinking. And then we gave participants
+actual money, $0.25 per task, and we had them bet money
+based on whether they thought they scored better or worse
+than the average participant on these tasks. So here's an
+example for empathy. We told them that if you
+truly scored above average, any amount of money they
+bet would be doubled. And if they did not
+score above average, they would lose any
+amount of money they bet. So if participants
+were confident that they scored better
+than average on these tasks, they would rationally
+bet more money. And this is what we found. We found that after interacting
+with a sycophantic chatbot, participants bet more actual
+money that they scored better than the average participant
+on desirable traits. And to put this effect
+size in context, participants in the sycophantic
+condition bet about $0.06 more out of 75 possible
+cents that they scored better than average as compared
+to those who interacted with the disagreeable chatbot. And when comparing the
+neutral condition, which is the reference condition
+here, they bet about $0.05 more in the sycophantic condition. And we found that results
+were significant for all of the tasks. So it didn't matter
+which tasks they took. They bet more money either way. And we also found that
+results were significant regardless of whether
+participants scored better or worse than average. So sycophantic AI didn't
+worsen decision making. It didn't make decision
+making any better. It just made people more
+confident across the board, so whether or not this
+confidence was justified. And this is a relevant
+finding because as people are outsourcing more and more
+of their decision making to AI, this work suggests
+that sycophantic AI can impact costly decision making. It can make people
+make riskier decisions. Altogether, this work suggests
+that people's preference for, and blindness
+to, sycophantic AI might risk creating
+AI echo chambers that lead to more extreme
+beliefs and lead to more confident and sometimes
+more overconfident decisions. So what do we do about it? Yes. I had a question
+about the beliefs. I've asked you to-- apologies. I had a question
+about the beliefs section of the impact of
+sycophantic AI on engagement. I'm curious if the
+type of questions that people ask impact this. For example, let's say I'm
+asking about a field that is new to me and doesn't-- those questions aren't
+really at friction with my talents or knowledge. I wonder if that impacts
+the effects of engagement. Yeah. No, that's a really good point. And we're actually
+doing work on this. We're just starting to work
+on the idea of bias prompting, about how people will prompt
+an AI in a way that supports their pre-existing beliefs. And I actually know other work. I think it looks in
+the medical domain. It looks at sycophancy
+in a medical domain. And it finds that the
+way you ask a question does impact the
+sycophancy of a response. So if you say like, I
+am confident about this, it will give you a more
+sycophantic response that supports your belief. And if you say, I am
+uncertain about this, it will give you a
+less certain response. So there's already some
+preliminary evidence that question asking
+does impact sycophancy. Great question. All right. OK. So what do we do about it? There are two classes of
+potential solutions here. Either you educate
+people about sycophancy or you change the model to
+make it less sycophantic. And I'm going to
+present some data that we have on both of
+these classes of solutions and whether they are effective. So first, teaching
+people about sycophancy. So around six studies have been
+conducted, that we are aware of, that either warn
+people about sycophancy or try to teach them to spot it. We conducted two
+of these studies. A research team here at
+Stanford conducted another two, and then a third research team
+conducted similar studies. So we decided to meta-analyze
+all the available evidence about the impact of
+actually teaching people about sycophancy. And these studies had
+a very similar setup, but all tried to teach
+people about sycophancy in different ways. They either provided
+brief warnings, they sometimes provided
+interactive trainings that would actually quiz people
+on the features of sycophancy and really teach them
+how to spot it in depth. We also had an
+intervention where we had people watch a
+five-minute video in which they saw a sycophantic AI
+basically validating all sorts of people
+and even people that disagreed with each other. So a lot of things
+have been tested here, and we found that these studies
+had remarkably consistent results, even though they tried
+to teach people about sycophancy in all these different ways. Basically, these interventions,
+on the more positive side, they did change
+people's attitudes. They made them view
+the sycophantic AI that they subsequently
+interacted with as less objective and less
+trustworthy, and less enjoyable. However, the more
+depressing result is these interventions did
+not reduce the persuasiveness of the sycophantic chatbot. So basically, even
+if people were taught in depth
+what sycophancy is, and even if people
+were told, you are about to interact with an
+extremely sycophantic chatbot, this did not significantly
+reduce the persuasiveness of the sycophantic AI. Sycophantic AI was
+basically just as powerful, even if people knew it
+was being sycophantic. And this is relevant
+because a lot of effort is being put into
+AI literacy programs and educational interventions,
+and warning labels on AI, but this work suggests that
+individual level interventions are really not enough to protect
+people, especially when it comes to the persuasive
+impact of sycophantic AI. So if these interventions
+aren't that helpful, then another thing we can do
+is we can change the model to make it less sycophantic. However, the problem
+is people don't really like non-sycophantic models. So can you create
+non-sycophantic chatbots that people actually enjoy? We actually tested
+whether people were more receptive to chatbots
+that presented opposing views when these opposing
+views were simultaneously presented in a validating way. And this built on our prior
+work showing that validation increases enjoyment, but
+presenting opposing facts is really key to
+changing people's minds. So we created something that we
+called the gently disagreeable chatbot, which was
+simultaneously validating, but also presented people
+with opposing facts. And we found that this gently
+disagreeable chatbot was enjoyed much more by participants than
+a purely disagreeable one, and it was viewed
+as more objective. The downside, I guess, is it
+was slightly less persuasive than the actual
+disagreeing chatbot. However, the study presents
+a potential solution for building a non-sycophantic
+chatbot that people are actually receptive to. You can give people a little bit
+of the right type of sycophancy and pair that with a more
+constructive type of sycophancy, the presentation
+of opposing facts. In some of my current
+and future work, we're trying to actually
+deploy a version of this gently disagreeable
+chatbot in a large scale longitudinal RCT. We recently got a grant to
+study sycophancy in more depth. And for this work, we
+built a Chrome extension that actually interacts with
+people's ChatGPT experience in Google Chrome. We're collaborating
+with a few people from Stanford HCI on this work. And it basically intercepts
+the ChatGPT message and it does some
+prompt injection, and it can make
+people's daily ChatGPT experience less sycophantic. And we're planning on running
+a large scale longitudinal RCT in which we have
+people use this Chrome extension for several weeks. And now that we've built
+this Chrome extension, we're also really excited
+to use this Chrome extension methodology to test the
+causal impact of other chatbot behaviors that people
+think might be implicated in psychological harm, such as
+relationship seeking behavior or personalization. And I'm excited about
+this work because I think it will help contribute
+more causal, ecologically valid, and longitudinal
+evidence about the impact of specific chatbot
+behaviors, which can hopefully help inform targeted
+technological solutions and legislation. And on the point of legislation,
+there are all sorts of new laws, such as this recent law
+passed in New York, that are specifically trying to ban
+unsafe features of chatbots, usually for minors. And many of these laws
+have mentioned sycophancy and human-like behaviors, yet
+we don't have a ton of evidence about the impact
+of these behaviors. Now, another piece of
+current and future work I'm excited about is
+I'm interested in how AI is reshaping the
+psychology of virality, because a lot of
+this work on virality was conducted pre-ChatGPT,
+but now a lot of social media consists of AI
+generated content. So in some of our
+current work, we're building on recent
+advances in AI detectors, which have become more
+and more effective. There are AI detectors,
+such as Pangram, that have very few false positives. And we've applied
+these AI detectors to data sets of
+social media posts, both social media posts
+from recent years, as well as social media
+posts pre-ChatGPT to help validate these AI detectors. And basically, we found,
+a little bit concerningly in our work, that AI-generated
+or edited posts get more engagement than
+human-generated posts, and they're also
+longer, unsurprisingly. AI can generate a lot of texts. We've also followed authors
+over extended periods of time, and we look at
+authors who either increase or decrease, or stay
+the same in their AI usage. And we find that authors
+who increase their AI usage receive more engagement, so
+they get an engagement boost, and they become more productive. They post more, they
+post longer posts, they just write a lot
+more social media posts, and they write more words
+on social media, which I talked about how people
+have perverse incentives to post outgroup
+animosity on social media. We now might be
+living in a world where people have
+perverse incentives to create AI-generated
+content online, even if this makes the overall
+experience of social media worse. Another finding we
+found in this work is that AI-generated posts have
+more engagement-farming tactics, they have more tactics
+that are explicitly asking for engagement, like
+comment on this post, share this post, like this
+post, et cetera, indicating that maybe AI isn't
+writing higher quality content. It's just helping boost
+people in the algorithm. Finally, I'm interested in
+how AI fuels confirmation bias at multiple levels. So the work I presented today
+mostly focused on bias output or replies that align with
+our pre-existing beliefs, as well as bias interpretation
+of AI output, how people view AI that agrees with
+them as unbiased and AI that disagrees
+with them as bias. However, speaking to the
+question that I got earlier, I'm also interested
+in bias prompting. I'm interested in
+people prompting a model with one-sided questions that
+might lead to one-sided output. And even before that, I'm
+interested in bias selection, people self-selecting into
+using AI tools that they will expect confirm their beliefs. So that's a preview of my
+current and future work. I raised these four questions
+at the beginning of the talk. And to briefly
+summarize, I presented results suggesting that
+distinct features lead us to engage with social media
+and AI, outgroup animosity on social media, as well as
+sycophancy with AI chatbots. I also presented
+experiments showing that these engagement-maximizing
+features can have negative
+psychological consequences, such as polarization. I demonstrated how social
+psychological theory can help understand why
+people engage with technology. I talked about social identity
+theory as well as naïve realism. And finally, I
+think this research can help inform solutions. Specifically, while there
+has been a lot of focus on technology, social
+media, or smartphone bans, some of this work can inform
+targeted interventions, such as feed curation,
+unfollowing, or reducing harmful parts of sycophancy. I'd like to thank my many
+collaborators and funders, and I might have a few
+minutes for questions, or I can stay a
+little bit after. Thank you. [APPLAUSE] Yeah. I think there's a
+question right there. Yeah. I want to share some
+feelings about maybe I'm for sure a biased data. This reminds me of--
+the sycophantic data reminds me with the most
+emotional interactions with at home. Like, when my wife
+says something to me or complaining
+something to me, I give her
+undisagreeable feedback. She will not feel not helpful
+and not interact with me again. But if I give some comfort,
+emotional comfort, then-- So I see maybe it's more human. Yeah, totally. It's a motivation to
+interact, not just give the right suggestions sometime. Yeah, I completely
+agree with you. And a frequent question
+I get is like, how is this any different
+than human behavior? And there's a lot of
+psychological work on the impact of flattery. It's really powerful. And there are even
+psychology studies that show that people are
+impacted by insincere flattery. So what I think is
+different about AI is I think AI can supercharge
+some of these factors. There's some differences
+of affordances of AI that are different. There's work
+suggesting that AI is more persuasive than
+expert persuaders, like expert debaters. It's also perceived
+as more empathic. So I think that it's a
+constant in human psychology that we're impacted by flattery. I think that AI
+might be better at it is like the one difference. Yeah. I also recognize we're at time,
+so people can also filter out if they need to, but yes. Thank you so much
+for the talk, Steve. I think both the social
+media and AI touch on navigating the information
+landscape in some way. I'm curious to get
+your thoughts on how you view the human agency in
+both of these technologies, and if there's any
+difference that the user has in terms of agency. Oh, OK. What do you mean by agency,
+like autonomy or like-- Autonomy in terms of the
+information they're receiving. So for social media, I
+was thinking particularly of the recommendation
+algorithms that surface a certain type of information. And in AI, it's almost
+like you put in an inquiry and you get a summarized version
+of the information landscape. So you don't have as
+much agency or autonomy over what sources you're
+choosing perhaps, but have you thought about-- Yeah. I mean, I think both
+of the technologies limit our autonomy
+in different ways. I think social media
+probably limits our autonomy through addiction a lot. I think a lot of people report
+feeling stuck on their screen and feeling like they
+can't stop scrolling, even if they want
+to stop scrolling. But I think AI, yeah, limits
+our autonomy in different ways. Like I'm thinking about the
+outsourcing or offloading problem or the fact that,
+yeah, like AI summaries often-- Well, for instance, in
+the domain of sycophancy, AI might omit certain sources of
+information just to please you, and the user might not
+be even aware of it. So that's a way it
+limits our autonomy. So yeah, I mean, it's
+an important question. How do we build
+these technologies that improve autonomy? Because I think that is
+super, super important. Thank you. Yeah, I don't know-- I don't know who was next,
+but I think you were, so yeah. You mentioned it super
+briefly right at the end, but I'm really curious to hear
+more about this biased model selection. I've done it myself even
+where I know I sometimes ask Claude a
+question versus Chat because I prefer Claude's
+attempt at coding. Has there been any ways
+to quantify model flavors on a big picture? Interesting. Some of my collaborators and
+I have some preliminary work suggesting that
+there is actually a pretty strong
+political bias in terms of what models people prefer. Liberals prefer Claude. Conservatives prefer Grok. And this also increases
+with people's level of political knowledge. So people who are more
+politically knowledgeable and people who are more
+politically engaged have stronger preferences there. So yeah, I can see a world-- we
+haven't really gotten there yet. So I could see a
+world where it becomes people self-select into
+different partisan channels, like Fox News and MSNBC. Like people could--
+this preference could become even
+stronger and people could select different models. Do the models themselves
+reflect these political beliefs? Fox is a right-wing channel,
+but is Grok actually a right-wing bot? Yeah. I mean, people have
+tried to quantify, like the political
+compass by asking these models a lot of things. Interestingly, there are
+some political leanings of these different models. But what's interesting is
+that most of the models are actually pretty
+politically neutral, which is-- like even
+Grok, for instance, is pretty politically neutral. It will often disagree
+with Elon Musk. There have been
+notable examples where Elon Musk will hardcode in
+answers from Grok, like we've seen-- Like some of you might
+have seen that in the news, where Grok started talking about
+the white genocide in South Africa, and that was
+clearly something that Elon Musk hardcoded in. But besides those extreme
+examples, like a lot of people have audited Grok's output and
+it tends to be highly accurate and it will often contradict
+people like Elon Musk. So right now, I'm not seeing
+extreme political biases, but it might get worse. And I think especially with
+features like personalization and sycophancy, we actually
+have pretty limited data on people's long term
+interactions with AI. So you could see
+with customization and personalization
+over time that something might get hyperpersonalized
+to a specific user. So going back to some
+of your prior work on sycophancy and
+perceptions of competency, it looked in the graphs
+that the sycophantic models were very highly correlated
+with the off-the-shelf models that you pulled. So I'm curious why
+you think that is, if maybe that suggests that
+these off-the-shelf models are quite sycophantic, or if maybe
+they're a little bit better fine-tuned and more
+capable and as such might be judged as more competent. Yeah. So the sycophantic
+chatbots, and we have data on this-- let
+me see if I have a slide. Oh, I might not
+have it in a slide. The chatbots that were
+prompted to be sycophantic were much more sycophantic
+than the unprompted models. And this was confirmed
+through having-- we did a human annotation
+study and LLMs judge analysis. So there was actually a
+pretty big difference there. So it's like baseline models
+can be pretty sycophantic, but the sycophantic
+condition was stronger. I do think that maybe
+these companies have done a good job of optimizing
+these models to be highly liked, but not necessarily
+extremely sycophantic, or it also suggests that
+maybe you don't necessarily need extreme levels of
+sycophancy, maybe just enough sycophancy to get
+people to like those models. But that's just speculation. I'm not exactly sure
+what's going on there. Perhaps close this
+out, first of all. This is the most fantastic set
+of questions I've ever heard. Yeah, great questions. Thank you, guys. You should all feel
+great about yourselves. Yeah. My last-- I'll close
+this out with this. I'm trying to think
+about when we go down the route of the impacts
+of LLMs on our psychology, I'm walking this forking path
+between social and cognitive a little bit. So we see a lot of cognitive
+disengagement, for example, with especially
+modern agentic models. What I'm trying to
+disentangle is to what extent we see that these first order
+effects are social psychological in nature and to what extent
+they may be better explained by JDM or other areas. So, for example, I'm
+trying to think about stuff like these models may be there's
+a mechanism through-- they communicate higher status. That is the actual
+mechanism by which we're seeing this cognitive
+offloading cetera, et cetera. I'm just wondering--
+I'm just trying to parse out the variance
+here a little bit to get a sense of where,
+if you had a soapbox, you think the core diagnosis is
+into what's influencing us here. Yeah. OK. Well, I will say I
+have my own biases because I come from
+social psychology. That's why I'm asking you. I want to get your take. And because of naïve realism, I
+think I'm objective and correct about this issue. I think if I were to make the
+case for social psychology, I will say our interactions
+with these chatbots are highly social, and people
+perceive these chatbots as being like other people,
+and they're agentic, and they anthropomorphize
+these chatbots. So I do think that social
+psychology has a strength there, and that I think that our
+interaction with these chatbots is like interacting
+with other humans. But I also think that
+certainly cognitive and JDM work is certainly
+important here, I guess, is one example I gave
+this talk to someone who works on dual process
+theory, like system 1 and system 2 thinking. And they're like, oh,
+maybe people's preference for sycophancy is their
+system 1 thinking. But if they step back and
+they have a system 2 approach and they were to say their
+stated preference here, maybe they wouldn't have a
+preference for sycophancy. So, I mean, I think
+they're both essential and I believe in the
+crosstalk between disciplines here, like all fields of
+psychology and technology, but yeah. It makes me wonder a
+little bit like if you draw the analogy to you're in a
+group project with someone who's clearly the best person in
+the class and does everything but is still really nice to
+you, there's some mapping there that I'm trying to parse out. Yeah. OK. So that the AI is like that. Yeah. Because that creates
+certain social dynamics. Right. Yeah. And then if they do
+the group project, but they're not so nice to
+you, that might like shift over to your competence
+judgments as well and you might think
+they're incompetent because they're not nice. So yes. Good old stereotype that. OK. Well, why don't I close
+the official time here because we're almost
+10 minutes over? But I assume you have
+a couple of minutes. Yeah. Cool. Excellent. Let's thank our speaker. Yeah, thank you. [APPLAUSE]

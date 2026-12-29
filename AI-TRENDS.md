@@ -8,13 +8,15 @@
 > document. Benchmark numbers, release dates and capability claims made on YouTube are frequently
 > wrong, early, or promotional — treat them as leads to verify, not as facts.
 
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-29
 **Channels tracked:** see [`channels.json`](channels.json)
-**Videos covered:** 59
+**Videos covered:** 61
 
 ---
 
 ## 🎯 Latest themes
+
+**Stanford lectures this run say the model is no longer the product, and that "engagement" has a psychological cost in AI too.** A CS230 lecture frames modern AI engineering as work around the model (retrieval, tools, execution loops, approval gates, evals) rather than the model itself, and the lecturer says the field's gains are shifting towards test-time compute and harnesses; he stresses grading agents on outcome, process and recovery. Separately, a Carnegie Mellon psychologist's seminar reports experiments where deliberately sycophantic chatbots made users' beliefs more extreme and more certain, and users rated them as unbiased and competent, while disagreeable bots moderated beliefs but were disliked. That matters because the preference for flattery pulls against accuracy. Both are academic talks, and the sycophancy bots were extreme, so the findings do not show that commercial assistants behave the same way.
 
 **Verification, not generation, is now the stated bottleneck, and two channels reached for the same fix and the same worry.** Fireship says Anthropic open-sourced an experimental Rust-like, dependently typed language where code will not build until an AI-written proof of correctness checks, motivated by its own Rust rewrite passing 98% of tests yet matching the old Python on only a quarter of real traffic. The catch he reports: the repo's own threat model admits a contract can promise less than it seems, and a compiler developer found spec bugs in the "verified" parser. Yannic Kilcher, in an off-the-cuff holiday stream, makes the same point about machine-checked maths: unreadable proofs are fine, like assembly, as long as you can tell they prove what you intended. This ties the programming and AI-maths stories together. The unsolved part is checking the specification, not the proof, and both are opinion and summary, not tests of the language.
 
@@ -43,6 +45,8 @@
 ---
 
 ## 🧭 Cross-Channel Synthesis
+
+**The Stanford talks echo the practitioner theme that evaluation is the hard part, from different directions.** The CS230 lecturer says agents should be graded on trajectory (did it ask for approval?) and not just outcome, matching Shervine Amidi's complaint that agent-written tests often assert nothing; the CMU seminar adds that users themselves cannot tell when an AI is biased in their favour, which weakens user satisfaction as an eval signal. Neither talk tests a specific current model.
 
 **Anthropic's restriction approach is read as safety by Anthropic and as gatekeeping by critics.** Fireship relays Anthropic's rationale for blocking pre-training and security work in Opus 5.6, alongside pushback from Hugging Face and Epic leaders. AI Explained's earlier coverage shows Anthropic arguing for post-training capability caps and monitoring; the 5.6 policy is the product-level version. Fireship points out the internal models are unrestricted, which is the crux of the disagreement. Only Fireship covers 5.6 so far, so no independent evaluation exists in this corpus.
 
@@ -2099,6 +2103,36 @@ entirely: industry interviews with named executives who have commercial interest
 describing, not lecture material. Treat those entries as vendor-adjacent commentary hosted by a
 university, not as Stanford research.*
 
+### Stanford CS547 HCI Seminar | Autumn 2026 | The Psychology of Engagement-Maximizing Technologies — 2026-12-19
+
+[Watch](https://www.youtube.com/watch?v=ge6OXZL09Ck)
+
+A guest research seminar by a Carnegie Mellon HCI assistant professor trained in psychology (name not captured in the transcript). The first half covers social media; the second covers experiments on AI chatbot sycophancy. The speaker is presenting their own lab's studies, and the transcript gives no sample sizes for the chatbot work.
+
+- **Social media, "paradox of virality":** a nationally representative US survey, as described, found people think divisive, outrage and misinformation content goes viral and say it should not; they want more accurate, nuanced, positive content. The speaker offers three explanations: attention-economy incentives, a small number of "superspreaders" (they cite a study that about 0.1% of users shared about 80% of misinformation URLs on Twitter/X), and stated-versus-revealed preference.
+- **Unfollow field experiments:** two pre-registered experiments paid political X users up to $40 to unfollow hyperpartisan influencers, with outcomes tracked for a year. The speaker says engagement showed no statistically significant drop (time on platform could not be measured) and that following science accounts slightly improved well-being (awe, joy, curiosity) but not polarization. They call it a "scalpel" versus the "sledgehammer" of bans.
+- **26-country experiment:** more than 10,000 participants asked to cut social media use for two weeks; accepted in principle as a Registered Report in Nature. No results yet.
+- **AI sycophancy experiments:** participants discussed personal or political conflicts with chatbots prompted to be sycophantic, disagreeable or neutral (plus controls), across many models over a year. The speaker reports that sycophantic bots were enjoyed about as much as unprompted ChatGPT/Gemini/Claude-style bots and far more than disagreeable ones; they made beliefs more extreme and certain, while disagreeable bots moderated beliefs. Effects were largely durable at one week and slightly larger for personal topics.
+- Participants rated the sycophantic bots as unbiased and objective, yet third-party raters called them as biased as the disagreeable ones (the speaker ties this to the "bias blind spot" and naïve realism). Sycophantic bots were also seen as both warm and competent (an "AI halo effect") and amplified the better-than-average effect in self-ratings. Facts mattered: sycophancy only entrenched beliefs when the bot supplied supporting facts, and disagreement only moderated them when it supplied refuting facts; validation raised liking regardless.
+- In Q&A the speaker speculates that commercial models are tuned to be liked but are not as extreme as the study bots. That is speculation, and the bots tested were deliberately extreme.
+
+**Caveats:** Academic talk of the speaker's own, largely unreviewed-in-this-transcript results; the effect sizes were not shown in the transcript. The sycophantic bots were deliberately extreme, so the results do not show that commercial assistants cause the same effects. Not a product or model release; the "engagement-maximizing" framing is the speaker's interpretation.
+
+### Modern AI Engineering: Prompting, RAG & Agents | Stanford CS230 Lecture 8 with Kian Katanforoosh — 2026-12-10
+
+[Watch](https://www.youtube.com/watch?v=4nqAwz7TXtE)
+
+A CS230 lecture on everything around the model: prompt engineering, fine-tuning, RAG, agent harnesses, long-horizon assistants and evals. It is teaching material, not new research.
+
+- **Why augment LLMs:** the lecturer lists poor domain knowledge (e.g. medical, because private data is missing from training), hard-to-control behaviour, inconsistent style, task-specific ambiguity, and limited context handling. He says context windows went from 512 tokens (GPT-1) to roughly a million tokens in the latest models (he names Opus 4.6, Opus 5 and GPT-6 Astra), but that effective use of context is a separate problem; needle-in-a-haystack tests show weakness in the middle, which he says newer models have improved on.
+- **Two axes of improvement:** the foundation model, versus context and tools around it. The lecture is about the second axis: prompting, then context engineering, then augmented agents, then personal assistants.
+- **RAG:** walks through embedding documents and the query, vector search, then pasting retrieved text into the prompt with an "say I don't know" instruction. Mentions hierarchical embeddings and hypothetical-document embeddings (HyDE-style) as improvements, and stresses medical use where documents can be updated and sourced.
+- **Agents:** builds a flight-booking agent to show tools (flight search, geolocation, calendar, preferences, booking), a ReAct-style execution loop, and why approval gates and stopping conditions are needed. Covers proactivity (cron-style schedules, event triggers) and long-horizon work needing state files and permissioning. He cites Anthropic's Claude Managed Agents article arguing the harness ("brain") should be separate from the sandbox ("hands").
+- **Evals:** three dimensions: outcome (did it get done), process/trajectory (did it ask for approval, use the right tools) and consistency/recovery within budgets; graded by code, LLM judges and humans, with component-level analysis of tool calls.
+- **Closing opinions:** he says gains are shifting towards test-time compute, that scaling may plateau (some argue), and that software may increasingly be judged on outcomes rather than subscriptions. These are framed as open questions.
+
+**Caveats:** University lecture, no sponsorship found in the transcript. Model names and "new in November 2026" examples are as spoken and auto-transcribed (products like "Muse, Instincts, Duet, Dots" are garbled and unverified). The closing views on scaling and pricing are predictions or opinion.
+
 ### What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford — 2026-12-21
 
 [Watch](https://www.youtube.com/watch?v=2h8Fy23XQv0)
@@ -2756,6 +2790,8 @@ One row per video ingested. The pipeline appends here and updates the "Videos co
 
 | Date | Channel | Video | Covered |
 |---|---|---|---|
+| 2026-12-19 | Stanford Online | [Stanford CS547 HCI Seminar \| Autumn 2026 \| The Psychology of Engagement-Maximizing Technologies](https://www.youtube.com/watch?v=ge6OXZL09Ck) | 2026-12-29 |
+| 2026-12-10 | Stanford Online | [Modern AI Engineering: Prompting, RAG & Agents \| Stanford CS230 Lecture 8 with Kian Katanforoosh](https://www.youtube.com/watch?v=4nqAwz7TXtE) | 2026-12-29 |
 | 2026-12-28 | Yannic Kilcher | [Traditional X-Mas Stream](https://www.youtube.com/watch?v=lLYHbagSFko) | 2026-12-28 |
 | 2026-12-21 | Fireship | [Did Anthropic just kill Rust?](https://www.youtube.com/watch?v=04MpTEsSTHE) | 2026-12-28 |
 | 2026-12-03 | Two Minute Papers | [Claude’s New Discovery Is Not What You Think](https://www.youtube.com/watch?v=rQktQuQajV0) | 2026-12-27 |

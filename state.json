@@ -493,6 +493,22 @@
       "url": "https://www.youtube.com/watch?v=04MpTEsSTHE",
       "transcript_file": "transcripts/fireship/2026-12-21_Did Anthropic just kill Rust_04MpTEsSTHE.txt",
       "status": "ok"
+    },
+    "ge6OXZL09Ck": {
+      "title": "Stanford CS547 HCI Seminar | Autumn 2026 | The Psychology of Engagement-Maximizing Technologies",
+      "published": "2026-12-19",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=ge6OXZL09Ck",
+      "transcript_file": "transcripts/stanfordonline/2026-12-19_Stanford CS547 HCI Seminar  Autumn 2026  The Psychology of Engagement-Maximizing_ge6OXZL09Ck.txt",
+      "status": "ok"
+    },
+    "4nqAwz7TXtE": {
+      "title": "Modern AI Engineering: Prompting, RAG & Agents | Stanford CS230 Lecture 8 with Kian Katanforoosh",
+      "published": "2026-12-10",
+      "channel": "Stanford Online",
+      "url": "https://www.youtube.com/watch?v=4nqAwz7TXtE",
+      "transcript_file": "transcripts/stanfordonline/2026-12-10_Modern AI Engineering Prompting RAG  Agents  Stanford CS230 Lecture 8 with Kian _4nqAwz7TXtE.txt",
+      "status": "ok"
     }
   },
   "analyzed": {
@@ -790,6 +806,16 @@
       "analyzed_at": "2026-12-28T13:05:06Z",
       "title": "Traditional X-Mas Stream",
       "channel": "Yannic Kilcher"
+    },
+    "4nqAwz7TXtE": {
+      "analyzed_at": "2026-12-29T13:05:04Z",
+      "title": "Modern AI Engineering: Prompting, RAG & Agents | Stanford CS230 Lecture 8 with Kian Katanforoosh",
+      "channel": "Stanford Online"
+    },
+    "ge6OXZL09Ck": {
+      "analyzed_at": "2026-12-29T13:05:04Z",
+      "title": "Stanford CS547 HCI Seminar | Autumn 2026 | The Psychology of Engagement-Maximizing Technologies",
+      "channel": "Stanford Online"
     }
   }
 }
