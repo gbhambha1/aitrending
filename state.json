@@ -509,6 +509,14 @@
       "url": "https://www.youtube.com/watch?v=4nqAwz7TXtE",
       "transcript_file": "transcripts/stanfordonline/2026-12-10_Modern AI Engineering Prompting RAG  Agents  Stanford CS230 Lecture 8 with Kian _4nqAwz7TXtE.txt",
       "status": "ok"
+    },
+    "gDui2Yjezmo": {
+      "title": "Jensen's worst month just got even worse...",
+      "published": "2026-12-16",
+      "channel": "Fireship",
+      "url": "https://www.youtube.com/watch?v=gDui2Yjezmo",
+      "transcript_file": "transcripts/fireship/2026-12-16_Jensens worst month just got even worse_gDui2Yjezmo.txt",
+      "status": "ok"
     }
   },
   "analyzed": {
@@ -816,6 +824,11 @@
       "analyzed_at": "2026-12-29T13:05:04Z",
       "title": "Stanford CS547 HCI Seminar | Autumn 2026 | The Psychology of Engagement-Maximizing Technologies",
       "channel": "Stanford Online"
+    },
+    "gDui2Yjezmo": {
+      "analyzed_at": "2027-01-02T13:03:57Z",
+      "title": "Jensen's worst month just got even worse...",
+      "channel": "Fireship"
     }
   }
 }

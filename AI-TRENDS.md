@@ -8,13 +8,15 @@
 > document. Benchmark numbers, release dates and capability claims made on YouTube are frequently
 > wrong, early, or promotional — treat them as leads to verify, not as facts.
 
-**Last updated:** 2026-12-29
+**Last updated:** 2027-01-02
 **Channels tracked:** see [`channels.json`](channels.json)
-**Videos covered:** 61
+**Videos covered:** 62
 
 ---
 
 ## 🎯 Latest themes
+
+**DeepSeek's latest release reportedly used Huawei chips alongside Nvidia, but how much they did is unknown.** Fireship says DeepSeek's 4.1 Flash update (1214) is the first to list Huawei Ascend hardware next to Nvidia GPUs as training hardware, after an earlier attempt to train only on Huawei reportedly stalled on immature software (CANN versus CUDA). If true, it suggests the software ecosystem, not raw chip speed, is the barrier to non-Nvidia training. That fits Two Minute Papers' report that DeepSeek is benchmarking kernel-writing for non-NVIDIA chips. The evidence is one changelog line relayed by a sponsored channel, and DeepSeek gives no share of work done on Huawei. Fireship also puts the model at about 15 cents per million input tokens, and his single horse-animation test produced a flawed but elaborate result.
 
 **Stanford lectures this run say the model is no longer the product, and that "engagement" has a psychological cost in AI too.** A CS230 lecture frames modern AI engineering as work around the model (retrieval, tools, execution loops, approval gates, evals) rather than the model itself, and the lecturer says the field's gains are shifting towards test-time compute and harnesses; he stresses grading agents on outcome, process and recovery. Separately, a Carnegie Mellon psychologist's seminar reports experiments where deliberately sycophantic chatbots made users' beliefs more extreme and more certain, and users rated them as unbiased and competent, while disagreeable bots moderated beliefs but were disliked. That matters because the preference for flattery pulls against accuracy. Both are academic talks, and the sycophancy bots were extreme, so the findings do not show that commercial assistants behave the same way.
 
@@ -45,6 +47,8 @@
 ---
 
 ## 🧭 Cross-Channel Synthesis
+
+**DeepSeek 4.1 Flash 1214 is described by two channels with different emphases.** Two Minute Papers focuses on its computer-use training, private self-improvement benchmarks and non-NVIDIA kernel work. Fireship focuses on the Huawei Ascend training claim, low pricing and a single flawed coding demo, and notes accusations of benchmark-maxxing. Neither has public numbers for the model's private benchmarks, so the claims of rapid gains rest on the vendor and on presenters' impressions.
 
 **The Stanford talks echo the practitioner theme that evaluation is the hard part, from different directions.** The CS230 lecturer says agents should be graded on trajectory (did it ask for approval?) and not just outcome, matching Shervine Amidi's complaint that agent-written tests often assert nothing; the CMU seminar adds that users themselves cannot tell when an AI is biased in their favour, which weakens user satisfaction as an eval signal. Neither talk tests a specific current model.
 
@@ -1058,6 +1062,18 @@ usually an AI-adjacent developer tool, so the channel has a standing commercial 
 tooling boom it reports on. To its credit it labels vendor-supplied numbers "trust me bro benchmarks"
 as a running gag, and does cite artificialanalysis-style third-party measurements. Comedic
 exaggeration is constant; figures below are as stated.*
+
+### Jensen's worst month just got even worse... — 2026-12-16
+
+[Watch](https://www.youtube.com/watch?v=gDui2Yjezmo)
+
+- DeepSeek release (per Fireship): a quiet docs update to its cheapest model, named "V4.1/1214" (DeepSeek 4.1 Flash), with no version bump. Fireship says the changelog's first line states it was trained on both Nvidia GPUs and Huawei Ascend chips (transcribed "910 DT"). DeepSeek reportedly does not say how much of the work Huawei hardware did, and he says the chip is still about a generation behind Nvidia.
+- Background he gives: Beijing reportedly told DeepSeek to train its next model on Huawei chips, and the attempt reportedly failed mainly on software, because Huawei's CUDA alternative (CANN) lacked what DeepSeek needed. He says DeepSeek then went back to Nvidia GPUs (he alleges illegally obtained ones), and cites a Bloomberg report from about three months earlier that DeepSeek could not train on these chips at all.
+- Export controls: he cites a Reuters report that Nvidia is pausing legal chip shipments to China, and argues the controls may have pushed China to build its own CUDA-equivalent software stack. This is his framing, not a measured result.
+- Pricing and quality: he says the model costs 15 cents per million input tokens (off-peak Chinese hours), about 98% below GPT-6.3 Astra, and that its coding scores jumped enough in two months that people accuse it of benchmark-maxxing.
+- His own test: Codex pointed at DeepSeek 4.1 Flash on his recurring "animated horse" prompt took 14m44s and produced a detailed but flawed result (horse walks in place, silent, build-size warning limit simply raised). He reports a 3.4 on his "Thoroughbench", just behind Kimi. This is one prompt and a self-made benchmark.
+
+**Caveats:** Sponsored by Switch AI (open-source "Switch Rooms" for sharing coding-agent context in chat apps; Switch Buddy and a Switch Cloud beta). The Reuters and Bloomberg reports, the allegation about illegal GPUs, and the changelog wording are relayed secondhand. Whether Huawei hardware did meaningful training work is undisclosed. The "China builds its own Nvidia" point is a prediction. Comedic framing throughout. The pricing comparison is vendor list price, not a quality-adjusted cost.
 
 ### Did Anthropic just kill Rust? — 2026-12-21
 
@@ -2790,6 +2806,7 @@ One row per video ingested. The pipeline appends here and updates the "Videos co
 
 | Date | Channel | Video | Covered |
 |---|---|---|---|
+| 2026-12-16 | Fireship | [Jensen's worst month just got even worse...](https://www.youtube.com/watch?v=gDui2Yjezmo) | 2027-01-02 |
 | 2026-12-19 | Stanford Online | [Stanford CS547 HCI Seminar \| Autumn 2026 \| The Psychology of Engagement-Maximizing Technologies](https://www.youtube.com/watch?v=ge6OXZL09Ck) | 2026-12-29 |
 | 2026-12-10 | Stanford Online | [Modern AI Engineering: Prompting, RAG & Agents \| Stanford CS230 Lecture 8 with Kian Katanforoosh](https://www.youtube.com/watch?v=4nqAwz7TXtE) | 2026-12-29 |
 | 2026-12-28 | Yannic Kilcher | [Traditional X-Mas Stream](https://www.youtube.com/watch?v=lLYHbagSFko) | 2026-12-28 |
